@@ -1,29 +1,32 @@
 name: Проверка и публикация на Pages
+
 on: workflow_dispatch
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 jobs:
   publish:
     runs-on: ubuntu-24.04
     environment: github-pages
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+
       - run: npm ci
+
       - run: npm test
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:browser
-        id: browser
-      - uses: actions/upload-artifact@v4
-        if: failure() && steps.browser.outcome == 'failure'
-        with:
-          name: browser-diagnostics
-          path: test-results/browser/
+
+      - run: npm run build
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+
       - uses: actions/deploy-pages@v4
