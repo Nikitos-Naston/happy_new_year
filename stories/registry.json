@@ -5,7 +5,7 @@
     "publicId": "amber-post",
     "localPreview": true,
     "lamp": 1,
-    "status": "draft"
+    "status": "ready"
   },
   {
     "id": "story-02",
@@ -13,7 +13,7 @@
     "publicId": "silver-moon",
     "localPreview": true,
     "lamp": 2,
-    "status": "draft"
+    "status": "ready"
   },
   {
     "id": "story-03",
@@ -21,7 +21,7 @@
     "publicId": "cocoa-night",
     "localPreview": true,
     "lamp": 3,
-    "status": "draft"
+    "status": "ready"
   },
   {
     "id": "story-04",
@@ -29,7 +29,7 @@
     "publicId": "winter-lace",
     "localPreview": true,
     "lamp": 4,
-    "status": "draft"
+    "status": "ready"
   },
   {
     "id": "story-05",
@@ -37,7 +37,7 @@
     "publicId": "snow-trail",
     "localPreview": true,
     "lamp": 5,
-    "status": "draft"
+    "status": "ready"
   },
   {
     "id": "story-06",
@@ -45,7 +45,7 @@
     "publicId": "small-comet",
     "localPreview": true,
     "lamp": 6,
-    "status": "draft"
+    "status": "ready"
   },
   {
     "id": "story-07",
@@ -53,7 +53,7 @@
     "publicId": "misty-pine",
     "localPreview": true,
     "lamp": 7,
-    "status": "draft"
+    "status": "ready"
   },
   {
     "id": "story-08",
@@ -61,7 +61,7 @@
     "publicId": "warm-lantern",
     "localPreview": true,
     "lamp": 8,
-    "status": "draft"
+    "status": "ready"
   },
   {
     "id": "story-09",
@@ -69,7 +69,7 @@
     "publicId": "blue-scarf",
     "localPreview": true,
     "lamp": 9,
-    "status": "draft"
+    "status": "ready"
   },
   {
     "id": "story-10",
@@ -77,7 +77,7 @@
     "publicId": "star-bridge",
     "localPreview": true,
     "lamp": 10,
-    "status": "draft"
+    "status": "ready"
   },
   {
     "id": "story-11",
@@ -85,7 +85,7 @@
     "publicId": "snowy-path",
     "localPreview": true,
     "lamp": 11,
-    "status": "draft"
+    "status": "ready"
   },
   {
     "id": "story-12",
@@ -93,14 +93,14 @@
     "publicId": "frost-bell",
     "localPreview": true,
     "lamp": 12,
-    "status": "draft"
+    "status": "ready"
   },
   {
     "id": "story-13",
     "hero": "13_petrova",
     "publicId": "pine-glow",
     "lamp": 13,
-    "status": "draft",
+    "status": "ready",
     "localPreview": true
   },
   {
@@ -108,7 +108,7 @@
     "hero": "14_morozov",
     "publicId": "northern-sky",
     "lamp": 14,
-    "status": "draft",
+    "status": "ready",
     "localPreview": true
   }
 ]
