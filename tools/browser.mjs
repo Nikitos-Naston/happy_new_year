@@ -146,7 +146,7 @@ try{
     await episodeScene('adventure',1)
     await film.locator('#screen[data-scene="adventure"][data-action="control"]').waitFor({state:'attached'})
     await controlsActive(film)
-    if(mobile)await film.getByText('Пропустить',{exact:true}).tap()
+    if(mobile)await film.locator('#answers').getByRole('button',{name:'Пропустить',exact:true}).tap()
     else await holdKeyUntil(film,'ArrowUp',()=>film.locator('#pad[hidden]')
       .waitFor({state:'attached',timeout:6000}))
     await film.locator('#screen[data-scene="adventure"][data-action="camera"]').waitFor({state:'attached'})
