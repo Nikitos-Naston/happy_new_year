@@ -581,6 +581,7 @@ try{
       await readParty(scene.actions)
     }
     await party.locator('#progress').filter({hasText:'0/3'}).waitFor()
+    await readParty(partyScene('arrival').actions)
     if(mobile){
       const meeting=partyScene('meeting').actions.find(a=>a.op==='gather')
       for(const index of [1,2,0]){
