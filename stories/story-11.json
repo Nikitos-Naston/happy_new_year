@@ -1,0 +1,486 @@
+{
+  "version": 1,
+  "id": "story-11",
+  "hero": "11_shakirov",
+  "title": "Сигнал сквозь метель",
+  "scenes": [
+    {"id":"arrival","next":"problem","actions":[
+      {"op":"location","name":"baikal_village","x":282,"y":183},
+      {"op":"show","actor":"hero","x":105,"y":287,"dir":2},
+      {"op":"weather","intensity":89,"ms":0},
+      {"op":"music","file":"personal/11_shakirov/fx/blizzard.wav"},
+      {"op":"steam","x":278,"y":136},
+      {"op":"steam","x":112,"y":66},
+      {"op":"companion","actor":"neighbor","name":"festival_host","source":"walk","x":341,"y":273,"height":30},
+      {"op":"companion","actor":"walk_neighbor","name":"wanderer","source":"walk","x":448,"y":309,"height":29},
+      {"op":"camera","x":274,"y":173,"ms":0,"zoom":66},
+      {"op":"fade","to":0,"ms":1300},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"Далеко среди заснеженных сибирских лесов стоял небольшой посёлок. Его жители готовились встречать Новый год, но в этот вечер природа решила устроить им настоящее зимнее испытание.","voice":"personal/11_shakirov/01_arrival.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":172,"y":252,"ms":3850,"zoom":85},
+          {"op":"camera","x":301,"y":242,"ms":3000,"zoom":79},
+          {"op":"camera","x":518,"y":85,"ms":4690,"zoom":104}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"hero","x":200,"y":289,"ms":4950},
+          {"op":"move","actor":"hero","x":292,"y":283,"ms":3590},
+          {"op":"wait","ms":3000}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"neighbor","x":365,"y":287,"ms":4100},
+          {"op":"move","actor":"neighbor","x":397,"y":278,"ms":3100},
+          {"op":"wait","ms":4340}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"walk_neighbor","x":389,"y":308,"ms":5600},
+          {"op":"move","actor":"walk_neighbor","x":333,"y":300,"ms":5940}
+        ]}
+      ]},
+      {"op":"wait","ms":900},
+      {"op":"fade","to":1,"ms":850}
+    ]},
+    {"id":"problem","next":"adventure","actions":[
+      {"op":"location","name":"baikal_hall","x":392,"y":219},
+      {"op":"show","actor":"hero","x":271,"y":309,"dir":2},
+      {"op":"companion","actor":"woman","name":"wanderer","source":"walk","x":356,"y":261,"height":28},
+      {"op":"companion","actor":"child","name":"festival_musician","source":"walk","x":446,"y":287,"height":22},
+      {"op":"companion","actor":"keeper","name":"festival_host","source":"walk","x":484,"y":271,"height":31},
+      {"op":"companion","actor":"phone","name":"phone","source":"item","x":366,"y":252,"height":15,"follow":"woman"},
+      {"op":"companion","actor":"card","name":"radio_postcard","source":"image","x":455,"y":279,"height":12,"follow":"child"},
+      {"op":"silence"},
+      {"op":"label","text":"Нет\nсоединения","x":425,"y":134,"size":6,"foreground":true},
+      {"op":"camera","x":379,"y":210,"ms":0,"zoom":90},
+      {"op":"fade","to":0,"ms":800},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"Из-за сильной метели посёлок остался без связи. Для кого-то это означало отсутствие интернета. А для кого-то — невозможность услышать голос самого близкого человека.","voice":"personal/11_shakirov/02_problem.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":420,"y":164,"ms":4200,"zoom":112},
+          {"op":"camera","x":380,"y":231,"ms":6350,"zoom":98}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"hero","x":325,"y":292,"ms":3900},
+          {"op":"move","actor":"hero","x":383,"y":281,"ms":3000},
+          {"op":"wait","ms":3650}
+        ]}
+      ]},
+      {"op":"move","actor":"phone","x":363,"y":239,"ms":700},
+      {"op":"parallel","actions":[
+        {"op":"caption","speaker":"Женщина","text":"Он обещал позвонить перед Новым годом. Наверное, теперь и не получится."},
+        {"op":"camera","x":361,"y":237,"ms":2700,"zoom":117}
+      ]},
+      {"op":"parallel","actions":[
+        {"op":"caption","speaker":"Ребёнок","text":"А я хотел показать папе нашу ёлочку."},
+        {"op":"camera","x":453,"y":248,"ms":2550,"zoom":115}
+      ]},
+      {"op":"caption","speaker":"Житель посёлка","text":"После метели станция связи перестала работать. До утра помощи ждать неоткуда."},
+      {"op":"fade","to":1,"ms":420},
+      {"op":"location","name":"baikal_village","x":470,"y":190},
+      {"op":"show","actor":"hero","x":426,"y":271,"dir":3},
+      {"op":"weather","intensity":78,"ms":0},
+      {"op":"music","file":"personal/11_shakirov/fx/blizzard.wav"},
+      {"op":"camera","x":468,"y":179,"ms":0,"zoom":77},
+      {"op":"fade","to":0,"ms":560},
+      {"op":"camera","x":517,"y":108,"ms":1550,"zoom":99},
+      {"op":"wait","ms":520},
+      {"op":"say","actor":"hero","text":"Давайте попробуем разобраться."},
+      {"op":"fade","to":1,"ms":650}
+    ]},
+    {"id":"adventure","next":"diagnosis","actions":[
+      {"op":"location","name":"baikal_village","x":373,"y":258},
+      {"op":"show","actor":"hero","x":342,"y":288,"dir":2},
+      {"op":"companion","actor":"keeper","name":"festival_host","source":"walk","x":376,"y":274,"height":31},
+      {"op":"companion","actor":"lamp","name":"radio_lantern","source":"image","x":371,"y":266,"height":17},
+      {"op":"companion","actor":"thermos","name":"thremos","source":"item","x":383,"y":266,"height":16},
+      {"op":"weather","intensity":80,"ms":0},
+      {"op":"music","file":"personal/11_shakirov/fx/blizzard.wav"},
+      {"op":"camera","x":362,"y":263,"ms":0,"zoom":107},
+      {"op":"fade","to":0,"ms":650},
+      {"op":"parallel","actions":[
+        {"op":"move","actor":"lamp","x":353,"y":279,"ms":820},
+        {"op":"move","actor":"thermos","x":353,"y":286,"ms":930}
+      ]},
+      {"op":"caption","speaker":"Житель посёлка","text":"Возьми фонарь и термос. Тропа к станции идёт вдоль столбов."},
+      {"op":"fade","to":1,"ms":500},
+      {"op":"location","name":"baikal_trail","x":300,"y":321},
+      {"op":"show","actor":"hero","x":299,"y":367,"dir":3},
+      {"op":"companion","actor":"lamp","name":"radio_lantern","source":"image","x":310,"y":360,"height":18,"follow":"hero"},
+      {"op":"companion","actor":"thermos","name":"thremos","source":"item","x":288,"y":362,"height":16,"follow":"hero"},
+      {"op":"weather","intensity":88,"ms":0},
+      {"op":"camera","x":300,"y":317,"ms":0,"zoom":91},
+      {"op":"fade","to":0,"ms":800},
+      {"op":"prop","id":"trail_a","name":"fair_board","x":370,"y":258,"height":29,"depth":269},
+      {"op":"prop","id":"trail_a_arrow","name":"fair_arrow","x":370,"y":251,"height":19,"angle":-90,"depth":270},
+      {"op":"prop","id":"trail_b","name":"fair_board","x":274,"y":141,"height":29,"depth":152},
+      {"op":"prop","id":"trail_b_arrow","name":"fair_arrow","x":274,"y":134,"height":19,"angle":-90,"depth":153},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"Путь оказался непростым. Но Данил знал, что где-то за этой метелью люди ждут возможности поговорить со своими близкими. И этого было достаточно, чтобы продолжать идти.","voice":"personal/11_shakirov/03_journey.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":301,"y":318,"ms":4300,"zoom":91},
+          {"op":"camera","x":303,"y":264,"ms":6200,"zoom":93}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"hero","x":298,"y":333,"ms":2900},
+          {"op":"wait","ms":7600}
+        ]}
+      ]},
+      {"op":"sound","file":"personal/11_shakirov/fx/snow_steps.wav"},
+      {"op":"control","actor":"hero","text":"Иди к первому указателю вдоль столбов.","goal":{"x":300,"y":240},"area":{"minX":284,"minY":227,"maxX":333,"maxY":353}},
+      {"op":"move","actor":"hero","x":300,"y":240,"ms":850},
+      {"op":"parallel","actions":[
+        {"op":"lantern","x":300,"y":220,"radius":43,"ms":1050},
+        {"op":"camera","x":306,"y":191,"ms":1050,"zoom":94}
+      ]},
+      {"op":"sound","file":"personal/11_shakirov/fx/snow_steps.wav"},
+      {"op":"control","actor":"hero","text":"Перейди по мостику и поднимись к станции.","goal":{"x":310,"y":109},"area":{"minX":288,"minY":96,"maxX":337,"maxY":249}},
+      {"op":"move","actor":"hero","x":310,"y":109,"ms":900},
+      {"op":"fade","to":1,"ms":750}
+    ]},
+    {"id":"diagnosis","next":"deed","actions":[
+      {"op":"location","name":"baikal_station","x":289,"y":230},
+      {"op":"show","actor":"hero","x":283,"y":367,"dir":3},
+      {"op":"companion","actor":"lamp","name":"radio_lantern","source":"image","x":294,"y":360,"height":18,"follow":"hero"},
+      {"op":"companion","actor":"thermos","name":"thremos","source":"item","x":272,"y":362,"height":16,"follow":"hero"},
+      {"op":"weather","intensity":74,"ms":0},
+      {"op":"camera","x":286,"y":240,"ms":0,"zoom":79},
+      {"op":"fade","to":0,"ms":850},
+      {"op":"parallel","actions":[
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"hero","x":225,"y":326,"ms":2250},
+          {"op":"move","actor":"hero","x":213,"y":288,"ms":1520}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":270,"y":222,"ms":2300,"zoom":83},
+          {"op":"camera","x":219,"y":245,"ms":1470,"zoom":100}
+        ]}
+      ]},
+      {"op":"fade","to":1,"ms":550},
+      {"op":"location","name":"baikal_equipment","x":369,"y":199},
+      {"op":"show","actor":"hero","x":287,"y":295,"dir":3},
+      {"op":"silence"},
+      {"op":"prop","id":"console","name":"radio_panel","x":384,"y":129,"height":94,"depth":191},
+      {"op":"label","text":"Питание","x":376,"y":103,"size":9},
+      {"op":"label","text":"Локальная сеть","x":385,"y":119,"size":9},
+      {"op":"label","text":"Внешнее соединение","x":391,"y":135,"size":9},
+      {"op":"prop","id":"status_0","name":"radio_indicator_red","x":311,"y":103,"height":14,"foreground":true},
+      {"op":"prop","id":"status_1","name":"radio_indicator_red","x":311,"y":119,"height":14,"foreground":true},
+      {"op":"prop","id":"status_2","name":"radio_indicator_red","x":311,"y":135,"height":14,"foreground":true},
+      {"op":"camera","x":350,"y":197,"ms":0,"zoom":84},
+      {"op":"fade","to":0,"ms":650},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"Любая сложная неисправность начинается с простого вопроса: что именно перестало работать? Данил не стал гадать. Он начал последовательно проверять систему.","voice":"personal/11_shakirov/04_diagnosis.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":370,"y":184,"ms":3350,"zoom":92},
+          {"op":"camera","x":384,"y":161,"ms":6000,"zoom":100}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"hero","x":361,"y":282,"ms":2450},
+          {"op":"react","actor":"hero","kind":"scan","ms":1750,"target":{"x":385,"y":131}},
+          {"op":"wait","ms":5150}
+        ]}
+      ]},
+      {"op":"prop","id":"schematic","name":"radio_route","x":385,"y":157,"height":31,"foreground":true},
+      {"op":"label","text":"Посёлок","x":325,"y":155,"size":7,"foreground":true},
+      {"op":"label","text":"Станция","x":385,"y":155,"size":7,"foreground":true},
+      {"op":"label","text":"Внешний мир","x":445,"y":155,"size":6,"foreground":true},
+      {"op":"effect","x":324,"y":168,"ms":1320,"to":{"x":386,"y":168}},
+      {"op":"effect","x":409,"y":156,"ms":770,"color":"#f5a37d"},
+      {"op":"wait","ms":1600},
+      {"op":"fade","to":1,"ms":650}
+    ]},
+    {"id":"deed","next":"connection","actions":[
+      {"op":"location","name":"baikal_equipment","x":384,"y":173},
+      {"op":"show","actor":"hero","x":361,"y":282,"dir":3},
+      {"op":"prop","id":"console","name":"radio_panel","x":384,"y":129,"height":94,"depth":191},
+      {"op":"label","text":"Питание","x":376,"y":103,"size":9},
+      {"op":"label","text":"Локальная сеть","x":385,"y":119,"size":9},
+      {"op":"label","text":"Внешнее соединение","x":391,"y":135,"size":9},
+      {"op":"prop","id":"status_0","name":"radio_indicator_red","x":311,"y":103,"height":14,"foreground":true},
+      {"op":"prop","id":"status_1","name":"radio_indicator_red","x":311,"y":119,"height":14,"foreground":true},
+      {"op":"prop","id":"status_2","name":"radio_indicator_red","x":311,"y":135,"height":14,"foreground":true},
+      {"op":"camera","x":384,"y":180,"ms":0,"zoom":84},
+      {"op":"fade","to":0,"ms":650},
+      {"op":"choice","text":"Питание не работает. Что может дать питание на время ремонта?","answer":1,"auto":true,"options":[
+        {"label":"Дождаться сети","feedback":"Сначала нужен запас питания для самой станции.","actions":[
+          {"op":"wait","ms":0}
+        ]},
+        {"label":"Включить резервный аккумулятор","actions":[
+          {"op":"sound","file":"personal/11_shakirov/fx/relay_click.wav"},
+          {"op":"label","text":"Резерв включён","x":386,"y":161,"size":8},
+          {"op":"effect","x":385,"y":167,"ms":625,"color":"#ffdc8c"}
+        ]},
+        {"label":"Повернуть антенну","feedback":"Антенну проверим после включения оборудования.","actions":[
+          {"op":"wait","ms":0}
+        ]}
+      ]},
+      {"op":"choice","text":"Включи условную цепь от резерва к оборудованию.","answer":1,"auto":true,"options":[
+        {"label":"Связь → аккумулятор → источник","feedback":"Начни с включённого резерва.","actions":[
+          {"op":"wait","ms":0}
+        ]},
+        {"label":"Резерв → блок питания → связь","actions":[
+          {"op":"sound","file":"personal/11_shakirov/fx/station_start.wav"},
+          {"op":"prop","id":"status_0","name":"module_indicator","x":311,"y":103,"height":14,"foreground":true},
+          {"op":"lantern","x":397,"y":55,"radius":78,"ms":920},
+          {"op":"lantern","x":382,"y":183,"radius":58,"ms":0},
+          {"op":"music","file":"personal/11_shakirov/fx/equipment.wav"},
+          {"op":"label","text":"Питание восстановлено","x":391,"y":91,"size":7},
+          {"op":"wait","ms":530}
+        ]},
+        {"label":"Источник → связь → резерв","feedback":"Аккумулятор уже подаёт питание. Поставь его первым.","actions":[
+          {"op":"wait","ms":0}
+        ]}
+      ]},
+      {"op":"prop","id":"route","name":"radio_route","x":385,"y":157,"height":31,"foreground":true},
+      {"op":"label","text":"Сеть","x":325,"y":155,"size":8,"foreground":true},
+      {"op":"label","text":"Узел","x":385,"y":155,"size":8,"foreground":true},
+      {"op":"label","text":"Передатчик","x":445,"y":155,"size":6,"foreground":true},
+      {"op":"choice","text":"Первый участок. Куда направить импульс из локальной сети?","answer":2,"auto":true,"options":[
+        {"label":"Сразу в передатчик","feedback":"На схеме между сетью и передатчиком есть узел.","actions":[
+          {"op":"wait","ms":0}
+        ]},
+        {"label":"Обратно к посёлку","feedback":"Импульс уже пришёл из посёлка.","actions":[
+          {"op":"wait","ms":0}
+        ]},
+        {"label":"В узел связи","actions":[
+          {"op":"sound","file":"personal/11_shakirov/fx/relay_click.wav"},
+          {"op":"effect","x":324,"y":168,"ms":1150,"to":{"x":386,"y":168}}
+        ]}
+      ]},
+      {"op":"choice","text":"Второй участок. Что должно принять импульс из узла связи?","answer":0,"auto":true,"options":[
+        {"label":"Передатчик","actions":[
+          {"op":"sound","file":"personal/11_shakirov/fx/relay_click.wav"},
+          {"op":"effect","x":386,"y":168,"ms":1180,"to":{"x":445,"y":168}},
+          {"op":"prop","id":"status_1","name":"module_indicator","x":311,"y":119,"height":14,"foreground":true},
+          {"op":"effect","x":445,"y":166,"ms":600,"color":"#8ef4ab"}
+        ]},
+        {"label":"Аккумулятор","feedback":"Аккумулятор подаёт питание, а импульс идёт по схеме ниже.","actions":[
+          {"op":"wait","ms":0}
+        ]},
+        {"label":"Локальная сеть","feedback":"Сеть уже отправила импульс в узел. Продолжи маршрут.","actions":[
+          {"op":"wait","ms":0}
+        ]}
+      ]},
+      {"op":"choice","text":"Лес и сопки закрывают обзор. В каком секторе искать внешний сигнал?","answer":2,"auto":true,"options":[
+        {"label":"К соснам","feedback":"У деревьев сигнал едва заметен. Найди открытый сектор.","strength":1,"actions":[
+          {"op":"wait","ms":0}
+        ]},
+        {"label":"Вдоль сопок","feedback":"На краю сопок сигнал усилился. Где ничто не закрывает горизонт?","strength":2,"actions":[
+          {"op":"wait","ms":0}
+        ]},
+        {"label":"Над открытым озером","strength":4,"actions":[
+          {"op":"sound","file":"personal/11_shakirov/fx/signal.wav"},
+          {"op":"prop","id":"status_2","name":"module_indicator","x":311,"y":135,"height":14,"foreground":true},
+          {"op":"effect","x":407,"y":137,"ms":680,"color":"#a1f2c8"},
+          {"op":"notice","text":"Сигнал ▰▰▰▰","ms":850}
+        ]}
+      ]},
+      {"op":"opacity","id":"route","to":0,"ms":320},
+      {"op":"fade","to":1,"ms":320},
+      {"op":"location","name":"baikal_equipment","x":385,"y":159},
+      {"op":"show","actor":"hero","x":361,"y":282,"dir":3},
+      {"op":"prop","id":"console","name":"radio_panel","x":384,"y":129,"height":94,"depth":191},
+      {"op":"lantern","x":397,"y":55,"radius":78,"ms":0},
+      {"op":"lantern","x":382,"y":183,"radius":58,"ms":0},
+      {"op":"camera","x":384,"y":153,"ms":0,"zoom":95},
+      {"op":"fade","to":0,"ms":370},
+      {"op":"parallel","actions":[
+        {"op":"say","actor":"narrator","text":"Шаг за шагом система возвращалась к жизни. Сначала появилось питание, затем заработала сеть. И наконец сигнал снова смог преодолеть сотни километров зимнего пространства.","voice":"personal/11_shakirov/05_repair.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"label","text":"POWER ............. OK","x":384,"y":103,"size":8},
+          {"op":"wait","ms":650},
+          {"op":"label","text":"LOCAL NETWORK ..... OK","x":384,"y":119,"size":8},
+          {"op":"wait","ms":650},
+          {"op":"label","text":"SIGNAL ............ FOUND","x":384,"y":135,"size":8},
+          {"op":"wait","ms":650},
+          {"op":"label","text":"CONNECTION ........ ESTABLISHED","x":384,"y":151,"size":7},
+          {"op":"wait","ms":1000},
+          {"op":"notice","text":"Соединение установлено","ms":3750}
+        ]}
+      ]},
+      {"op":"fade","to":1,"ms":760}
+    ]},
+    {"id":"connection","next":"resolution","actions":[
+      {"op":"location","name":"baikal_station","x":391,"y":100},
+      {"op":"silence"},
+      {"op":"weather","intensity":48,"ms":0},
+      {"op":"prop","id":"beacon","name":"radio_beacon","x":392,"y":34,"opacity":0},
+      {"op":"camera","x":391,"y":87,"ms":0,"zoom":111},
+      {"op":"fade","to":0,"ms":850},
+      {"op":"opacity","id":"beacon","to":1,"ms":1020},
+      {"op":"sound","file":"personal/11_shakirov/fx/signal.wav"},
+      {"op":"parallel","actions":[
+        {"op":"effect","x":392,"y":42,"ms":1580},
+        {"op":"camera","x":391,"y":163,"ms":1580,"zoom":89}
+      ]},
+      {"op":"parallel","actions":[
+        {"op":"effect","x":392,"y":52,"ms":2450,"to":{"x":124,"y":201}},
+        {"op":"camera","x":195,"y":165,"ms":2450,"zoom":80}
+      ]},
+      {"op":"fade","to":1,"ms":520},
+      {"op":"location","name":"baikal_trail","x":310,"y":134},
+      {"op":"weather","intensity":46,"ms":0},
+      {"op":"camera","x":316,"y":141,"ms":0,"zoom":83},
+      {"op":"fade","to":0,"ms":490},
+      {"op":"parallel","actions":[
+        {"op":"effect","x":329,"y":89,"ms":2580,"to":{"x":292,"y":304}},
+        {"op":"camera","x":304,"y":266,"ms":2580,"zoom":79}
+      ]},
+      {"op":"fade","to":1,"ms":540},
+      {"op":"location","name":"baikal_home","x":111,"y":184},
+      {"op":"companion","actor":"woman","name":"wanderer","source":"walk","x":45,"y":279,"height":28},
+      {"op":"companion","actor":"phone","name":"phone","source":"item","x":121,"y":218,"height":17},
+      {"op":"prop","id":"dial_glow","name":"radio_beacon","x":122,"y":210,"height":15,"opacity":0},
+      {"op":"camera","x":100,"y":210,"ms":0,"zoom":106},
+      {"op":"fade","to":0,"ms":780},
+      {"op":"wait","ms":500},
+      {"op":"parallel","actions":[
+        {"op":"sound","file":"personal/11_shakirov/fx/incoming_call.wav"},
+        {"op":"opacity","id":"dial_glow","to":1,"ms":320}
+      ]},
+      {"op":"wait","ms":650},
+      {"op":"parallel","actions":[
+        {"op":"move","actor":"phone","x":54,"y":259,"ms":920},
+        {"op":"opacity","id":"dial_glow","to":0,"ms":320}
+      ]},
+      {"op":"wait","ms":470},
+      {"op":"caption","speaker":"Женщина","text":"Алло?.. Сынок!"},
+      {"op":"wait","ms":340},
+      {"op":"parallel","actions":[
+        {"op":"caption","speaker":"Женщина","text":"Да, всё хорошо. С Новым годом, родной."},
+        {"op":"react","actor":"woman","kind":"thanks","ms":1250}
+      ]},
+      {"op":"fade","to":1,"ms":570},
+      {"op":"location","name":"baikal_home","x":414,"y":182},
+      {"op":"companion","actor":"child","name":"festival_musician","source":"walk","x":451,"y":243,"height":22},
+      {"op":"prop","id":"tablet","name":"radio_tablet","x":409,"y":205,"height":24,"depth":220},
+      {"op":"companion","actor":"card","name":"radio_postcard","source":"image","x":462,"y":233,"height":13},
+      {"op":"companion","actor":"toy","name":"classroom_gift","source":"image","x":440,"y":232,"height":11},
+      {"op":"camera","x":438,"y":188,"ms":0,"zoom":96},
+      {"op":"fade","to":0,"ms":750},
+      {"op":"sound","file":"personal/11_shakirov/fx/signal.wav"},
+      {"op":"prop","id":"tablet","name":"radio_tablet_live","x":409,"y":205,"height":24,"depth":220,"ms":600},
+      {"op":"parallel","actions":[
+        {"op":"move","actor":"card","x":436,"y":219,"ms":800},
+        {"op":"move","actor":"toy","x":447,"y":221,"ms":760}
+      ]},
+      {"op":"react","actor":"child","kind":"joy","ms":1060},
+      {"op":"caption","speaker":"Ребёнок","text":"Папа, смотри, какую ёлку мы нарядили!"},
+      {"op":"fade","to":1,"ms":650},
+      {"op":"location","name":"baikal_village","x":292,"y":181},
+      {"op":"weather","intensity":38,"ms":0},
+      {"op":"music","file":"personal/11_shakirov/fx/lake_wind.wav"},
+      {"op":"prop","id":"distant_beacon","name":"radio_beacon","x":556,"y":13,"height":20},
+      {"op":"companion","actor":"neighbor","name":"festival_host","source":"walk","x":298,"y":279,"height":30},
+      {"op":"companion","actor":"other","name":"wanderer","source":"walk","x":401,"y":280,"height":29},
+      {"op":"companion","actor":"small","name":"festival_musician","source":"walk","x":444,"y":283,"height":21},
+      {"op":"steam","x":278,"y":136},
+      {"op":"steam","x":112,"y":66},
+      {"op":"prop","id":"message_icon","name":"fair_mail","x":253,"y":210,"height":18,"opacity":0},
+      {"op":"prop","id":"call_icon","name":"radio_call","x":546,"y":214,"height":18,"opacity":0},
+      {"op":"camera","x":276,"y":199,"ms":0,"zoom":83},
+      {"op":"fade","to":0,"ms":950},
+      {"op":"parallel","actions":[
+        {"op":"say","actor":"narrator","text":"Сигнал вернулся. Но вместе с ним вернулось кое-что гораздо важнее. Кто-то услышал голос сына, кто-то смог показать папе новогоднюю ёлку, а кто-то просто сказал человеку за сотни километров: я рядом.","voice":"personal/11_shakirov/06_connection.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":265,"y":219,"ms":5050,"zoom":97},
+          {"op":"camera","x":436,"y":224,"ms":7950,"zoom":84}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"opacity","id":"message_icon","to":1,"ms":620},
+          {"op":"wait","ms":3000},
+          {"op":"opacity","id":"message_icon","to":0,"ms":650},
+          {"op":"opacity","id":"call_icon","to":1,"ms":620},
+          {"op":"wait","ms":4000},
+          {"op":"opacity","id":"call_icon","to":0,"ms":650}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"wait","ms":3200},
+          {"op":"react","actor":"neighbor","kind":"wave","ms":1480},
+          {"op":"wait","ms":8320}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"wait","ms":6750},
+          {"op":"react","actor":"other","kind":"joy","ms":1200},
+          {"op":"wait","ms":5050}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"wait","ms":8100},
+          {"op":"react","actor":"small","kind":"joy","ms":1360},
+          {"op":"wait","ms":3540}
+        ]}
+      ]},
+      {"op":"fade","to":1,"ms":900}
+    ]},
+    {"id":"resolution","next":"spark","actions":[
+      {"op":"location","name":"baikal_station","x":281,"y":226},
+      {"op":"show","actor":"hero","x":213,"y":292,"dir":0},
+      {"op":"weather","intensity":50,"ms":0},
+      {"op":"prop","id":"beacon","name":"radio_beacon","x":392,"y":34},
+      {"op":"camera","x":276,"y":233,"ms":0,"zoom":81},
+      {"op":"fade","to":0,"ms":920},
+      {"op":"parallel","actions":[
+        {"op":"weather","intensity":0,"ms":4700},
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"hero","x":229,"y":331,"ms":2200},
+          {"op":"move","actor":"hero","x":245,"y":356,"ms":1950}
+        ]},
+        {"op":"camera","x":282,"y":228,"ms":4700,"zoom":74}
+      ]},
+      {"op":"fade","to":1,"ms":850},
+      {"op":"location","name":"baikal_overlook","x":294,"y":275},
+      {"op":"show","actor":"hero","x":276,"y":360,"dir":3},
+      {"op":"music","file":"personal/11_shakirov/fx/lake_wind.wav"},
+      {"op":"camera","x":285,"y":285,"ms":0,"zoom":86},
+      {"op":"fade","to":0,"ms":1100},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"Иногда результат нашей работы — это не строки кода, не исправленные ошибки и даже не работающая система. Иногда результат — это простое человеческое счастье, которое стало возможным благодаря нам.","voice":"personal/11_shakirov/07_resolution.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":287,"y":233,"ms":4800,"zoom":80},
+          {"op":"camera","x":294,"y":191,"ms":7600,"zoom":64}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"hero","x":304,"y":319,"ms":3500},
+          {"op":"wait","ms":8900}
+        ]}
+      ]},
+      {"op":"companion","actor":"thermos","name":"thremos","source":"item","x":316,"y":307,"height":18},
+      {"op":"steam","x":317,"y":296},
+      {"op":"wait","ms":4050},
+      {"op":"fade","to":1,"ms":850}
+    ]},
+    {"id":"spark","next":"finale","actions":[
+      {"op":"location","name":"baikal_overlook","x":290,"y":201},
+      {"op":"show","actor":"hero","x":304,"y":319,"dir":3},
+      {"op":"companion","actor":"thermos","name":"thremos","source":"item","x":316,"y":307,"height":18},
+      {"op":"steam","x":317,"y":296},
+      {"op":"camera","x":292,"y":190,"ms":0,"zoom":71},
+      {"op":"fade","to":0,"ms":1050},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"Даже в самую сильную метель всегда найдётся свет. Особенно когда есть люди, готовые помочь другим его найти.","voice":"personal/11_shakirov/08_spark.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":330,"y":155,"ms":3000,"zoom":77},
+          {"op":"camera","x":327,"y":226,"ms":4550,"zoom":88}
+        ]}
+      ]},
+      {"op":"parallel","actions":[
+        {"op":"sound","file":"personal/11_shakirov/fx/spark.wav"},
+        {"op":"spark","actor":"hero","from":{"x":367,"y":121},"ms":2290},
+        {"op":"camera","x":326,"y":231,"ms":2290,"zoom":93}
+      ]},
+      {"op":"wait","ms":2800},
+      {"op":"parallel","actions":[
+        {"op":"sendSpark","to":{"x":169,"y":128},"ms":3150},
+        {"op":"camera","x":218,"y":160,"ms":3150,"zoom":83}
+      ]},
+      {"op":"silence"},
+      {"op":"fade","to":1,"ms":1050}
+    ]},
+    {"id":"greeting","next":null,"actions":[
+      {"op":"location","name":"plaza","x":414,"y":290},
+      {"op":"show","actor":"hero","x":420,"y":336,"dir":0,"base":true},
+      {"op":"show","actor":"narrator","x":447,"y":336,"dir":0},
+      {"op":"camera","x":419,"y":296,"ms":3000,"zoom":113},
+      {"op":"greet","text":"Данил, хочу пожелать тебе, чтобы в новом году всё, во что ты вкладываешь свои силы и время, обязательно приносило хорошие результаты.\n\nПусть будет побольше интересных задач, достойных вызовов и поводов гордиться тем, что ты делаешь.\n\nНо ещё больше я хочу пожелать тебе простого человеческого счастья. Здоровья, душевного спокойствия, тёплых встреч и времени, которое можно провести с близкими.\n\nПусть никакие расстояния не мешают оставаться рядом с дорогими людьми. А любое путешествие обязательно приводит туда, где тебя ждут.\n\nС Новым годом, Данил!","voice":"personal/11_shakirov/09_greeting.m4a","closing":"С Новым 2027 годом, Данил!","signature":"Твой коллега, Никита"}
+    ]}
+  ]
+}

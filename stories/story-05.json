@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "id": "story-05",
+  "hero": "05_tsybulnikov",
+  "title": "Тёплый ужин",
+  "scenes": [
+    {"id":"arrival","next":"adventure","actions":[
+      {"op":"location","name":"city","x":213,"y":291},
+      {"op":"show","actor":"hero","x":215,"y":348,"dir":1},
+      {"op":"camera","x":205,"y":294,"ms":0,"zoom":81},
+      {"op":"fade","to":0,"ms":800},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"В последний вечер уходящего года Алексей заглянул в небольшое городское кафе. За окном падал снег, внутри было тепло, а кухня уже собиралась закрываться.","voice":"personal/05_tsybulnikov/01_arrival.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":158,"y":288,"ms":3950,"zoom":90},
+          {"op":"camera","x":123,"y":245,"ms":4700,"zoom":106}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"hero","x":122,"y":348,"ms":3500},
+          {"op":"move","actor":"hero","x":122,"y":287,"ms":2900},
+          {"op":"wait","ms":2250}
+        ]}
+      ]},
+      {"op":"fade","to":1,"ms":450},
+      {"op":"cutaway","name":"cozy_cafe","ms":2700}
+    ]},
+    {"id":"adventure","next":"deed","actions":[
+      {"op":"location","name":"cozy_cafe","x":330,"y":204},
+      {"op":"show","actor":"hero","x":187,"y":337,"dir":2},
+      {"op":"companion","actor":"owner","name":"festival_host","source":"walk","height":29,"x":353,"y":249},
+      {"op":"camera","x":307,"y":204,"ms":0,"zoom":66},
+      {"op":"fade","to":0,"ms":600},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"На кухне осталось несколько горячих ужинов. Хозяин кафе хотел отправить их тем, кому сегодня особенно пригодилось бы немного тепла. Но организовать доставку оказалось не так просто.","voice":"personal/05_tsybulnikov/02_problem.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":350,"y":214,"ms":3200,"zoom":82},
+          {"op":"camera","x":387,"y":196,"ms":6400,"zoom":99}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"hero","x":305,"y":290,"ms":3600},
+          {"op":"move","actor":"hero","x":325,"y":250,"ms":1950},
+          {"op":"wait","ms":4050}
+        ]}
+      ]},
+      {"op":"caption","speaker":"Хозяин кафе","text":"Хочется угостить тех, кто ещё на работе или остался без праздничного ужина."},
+      {"op":"say","actor":"hero","text":"Давайте посмотрим на карту. Я помогу развезти ужины."},
+      {"op":"parallel","actions":[
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"hero","x":303,"y":264,"ms":700},
+          {"op":"move","actor":"hero","x":205,"y":263,"ms":1750}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"owner","x":278,"y":244,"ms":1420},
+          {"op":"move","actor":"owner","x":239,"y":235,"ms":1030}
+        ]},
+        {"op":"camera","x":182,"y":202,"ms":2450,"zoom":117}
+      ]},
+      {"op":"prop","id":"route","name":"cafe_route_tangled","x":167,"y":191,"opacity":0},
+      {"op":"parallel","actions":[
+        {"op":"say","actor":"narrator","text":"Конечно, можно было придумать сложную систему, долго обсуждать архитектуру и поспорить о маршрутах. Но иногда самое хорошее решение — то, которое просто работает и помогает людям.","voice":"personal/05_tsybulnikov/03_solution.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"opacity","id":"route","to":1,"ms":1150},
+          {"op":"wait","ms":2500},
+          {"op":"prop","id":"route","name":"cafe_route_simple","x":167,"y":191,"ms":650},
+          {"op":"wait","ms":1700}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"react","actor":"owner","kind":"thinking","ms":2700},
+          {"op":"wait","ms":1600},
+          {"op":"react","actor":"owner","kind":"joy","ms":1250}
+        ]}
+      ]},
+      {"op":"fade","to":1,"ms":450},
+      {"op":"camera","x":371,"y":224,"ms":0,"zoom":95},
+      {"op":"show","actor":"hero","x":345,"y":258,"dir":3},
+      {"op":"move","actor":"owner","x":401,"y":243,"ms":0},
+      {"op":"fade","to":0,"ms":420},
+      {"op":"prop","id":"meal_a","name":"hot_meal","x":380,"y":223},
+      {"op":"prop","id":"meal_b","name":"hot_meal","x":402,"y":219},
+      {"op":"prop","id":"meal_c","name":"hot_meal","x":424,"y":217},
+      {"op":"caption","speaker":"Хозяин кафе","text":"Вот три ужина. Осторожно, ещё горячие!"},
+      {"op":"fade","to":1,"ms":600}
+    ]},
+    {"id":"deed","next":"spark","actions":[
+      {"op":"location","name":"city","x":229,"y":305},
+      {"op":"show","actor":"hero","x":173,"y":353,"dir":2},
+      {"op":"companion","actor":"maker","name":"festival_engineer","source":"walk","height":29,"x":122,"y":304},
+      {"op":"companion","actor":"guard","name":"wanderer","source":"walk","height":29,"x":225,"y":321},
+      {"op":"companion","actor":"resident","name":"festival_musician","source":"walk","height":29,"x":335,"y":304},
+      {"op":"camera","x":229,"y":306,"ms":0,"zoom":50},
+      {"op":"fade","to":0,"ms":600},
+      {"op":"say","actor":"narrator","text":"Так появился маленький новогодний маршрут. Всего три адреса, три горячих ужина и три возможности сделать чей-то вечер немного приятнее.","voice":"personal/05_tsybulnikov/04_delivery.m4a"},
+      {"op":"gather","actor":"hero","name":"hot_meal","text":"Подойди к отметке или коснись её, чтобы передать ужин.","confirm":"Завершить доставку","area":{"minX":93,"minY":320,"maxX":365,"maxY":363},"points":[{"x":122,"y":324,"recipient":"maker","label":"Мастерская"},{"x":225,"y":344,"recipient":"guard","label":"Пост охраны"},{"x":335,"y":324,"recipient":"resident","label":"Дом"}]},
+      {"op":"fade","to":1,"ms":600}
+    ]},
+    {"id":"spark","next":"finale","actions":[
+      {"op":"location","name":"city","x":226,"y":303},
+      {"op":"show","actor":"hero","x":225,"y":346,"dir":0},
+      {"op":"camera","x":223,"y":301,"ms":0,"zoom":63},
+      {"op":"fade","to":0,"ms":750},
+      {"op":"parallel","actions":[
+        {"op":"say","actor":"narrator","text":"Для Алексея это было всего лишь небольшое дело. Но для кого-то этот ужин стал напоминанием о том, что даже в самый обычный зимний вечер рядом могут оказаться люди, которым не всё равно.","voice":"personal/05_tsybulnikov/05_spark.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":126,"y":242,"ms":2300,"zoom":106},
+          {"op":"effect","x":161,"y":247,"ms":650},
+          {"op":"camera","x":264,"y":279,"ms":2200,"zoom":92},
+          {"op":"effect","x":262,"y":237,"ms":550},
+          {"op":"camera","x":332,"y":242,"ms":2350,"zoom":106},
+          {"op":"effect","x":294,"y":248,"ms":650},
+          {"op":"camera","x":240,"y":304,"ms":2300,"zoom":83}
+        ]}
+      ]},
+      {"op":"spark","actor":"hero","ms":1350},
+      {"op":"parallel","actions":[
+        {"op":"sendSpark","to":{"x":390,"y":269},"ms":2300},
+        {"op":"camera","x":389,"y":282,"ms":2300,"zoom":96}
+      ]},
+      {"op":"fade","to":1,"ms":700}
+    ]},
+    {"id":"greeting","next":null,"actions":[
+      {"op":"location","name":"plaza","x":414,"y":290},
+      {"op":"show","actor":"hero","x":420,"y":336,"dir":0},
+      {"op":"show","actor":"narrator","x":447,"y":336,"dir":0},
+      {"op":"greet","text":"Лёша, поздравляю тебя с Новым годом! Желаю интересных задач, хороших идей и таких решений, которые приносят не только результат, но и удовольствие.\n\nПусть рядом всегда будут люди, с которыми приятно работать, общаться и даже немного поспорить.\n\nИ самое главное — здоровья, счастья, тепла, спокойствия и побольше приятных моментов вне работы. С Новым годом!","voice":"personal/05_tsybulnikov/06_greeting.m4a","closing":"С Новым 2027 годом, Лёша!","signature":"Твой коллега, Никита"}
+    ]}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "hello-kind-world",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "assets": "node tools/assets.cjs",
+    "dev": "npm run assets && vite",
+    "studio": "vite --open /?dev=1",
+    "validate": "node tools/validate.mjs",
+    "test": "npm run assets && npm run validate && node --experimental-strip-types --test tests/*.mjs",
+    "test:browser": "npm run build && node tools/browser.mjs",
+    "episode:03": "npm run build && node tools/demo.mjs cocoa-night",
+    "episode:02": "npm run build && node tools/demo.mjs silver-moon",
+    "episode": "npm run build && node tools/demo.mjs amber-post",
+    "demo": "npm run build && node tools/demo.mjs",
+    "portable": "npm run assets && node tools/portable.cjs",
+    "build": "npm run assets && npm run validate && tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {"phaser":"3.90.0"},
+  "devDependencies": {"typescript":"5.8.3","pngjs":"7.0.0","vite":"^7.0.0","playwright":"1.57.0"}
+}

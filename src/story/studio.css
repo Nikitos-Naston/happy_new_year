@@ -1,0 +1,14 @@
+#studio{position:fixed;top:8px;left:8px;z-index:5;max-width:calc(100vw - 16px);font-size:14px}
+#studio .strip{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#studio>.strip{background:#121c37e8;border-radius:6px;padding:5px;width:fit-content}
+#studio button,#studio select{font-size:13px;padding:6px;min-height:34px}
+#studio a{color:var(--gold)}
+#catalog{margin-top:5px;background:#111c39fa;border:2px solid #769ccc;border-radius:6px;width:min(760px,95vw);padding:14px;max-height:calc(100dvh - 112px);overflow:auto}
+#rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(315px,100%),1fr));gap:8px}
+#rows article{background:#1e3052;padding:11px;border-radius:5px}
+#rows small{display:block;color:#a8d7fc;margin:3px 0 7px;font-size:12px}
+#studio details,#issues,#rows p{white-space:pre-line;font-size:13px;color:#ffcf95;overflow-wrap:anywhere}
+#studio summary{cursor:pointer}
+#studio button:disabled{opacity:.55}
+body:has(#studio) #progress{top:100px}
+@media(max-width:740px){body:has(#studio) #toolbar{top:auto;bottom:2px;right:2px}body:has(#studio) #subtitles{bottom:42px}}

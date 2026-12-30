@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "id": "story-06",
+  "hero": "06_legachev",
+  "title": "Самая высокая звезда",
+  "scenes": [
+    {"id":"arrival","next":"adventure","actions":[
+      {"op":"location","name":"mountain_cliff","x":173,"y":784},
+      {"op":"show","actor":"hero","x":205,"y":818,"dir":3},
+      {"op":"companion","actor":"resident_a","name":"wanderer","source":"walk","height":29,"x":151,"y":807},
+      {"op":"companion","actor":"resident_b","name":"festival_host","source":"walk","height":29,"x":178,"y":792},
+      {"op":"prop","id":"mountain_star","name":"mountain_star","x":293,"y":98},
+      {"op":"prop","id":"star_glow","name":"mountain_star_glow","x":293,"y":98,"opacity":0},
+      {"op":"camera","x":157,"y":785,"ms":0,"zoom":90},
+      {"op":"fade","to":0,"ms":800},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"В маленьком заснеженном городе существовала ещё одна новогодняя традиция. Каждый год на вершине самой высокой горы зажигалась огромная звезда, которую было видно из любого уголка города.","voice":"personal/06_legachev/01_arrival.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":170,"y":775,"ms":2700,"zoom":91},
+          {"op":"camera","x":239,"y":505,"ms":4300,"zoom":58},
+          {"op":"camera","x":264,"y":137,"ms":5100,"zoom":102}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"react","actor":"resident_a","kind":"thinking","ms":2350},
+          {"op":"wait","ms":9750}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"hero","x":212,"y":794,"ms":1850},
+          {"op":"wait","ms":10250}
+        ]}
+      ]},
+      {"op":"parallel","actions":[
+        {"op":"say","actor":"narrator","text":"Но в этот раз что-то пошло не так. Звезда погасла, а её старый электронный модуль больше не работал. К счастью, Степан кое-что понимал и в электронике, и в том, как добраться до вершины.","voice":"personal/06_legachev/02_problem.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"opacity","id":"star_glow","to":1,"ms":180},
+          {"op":"opacity","id":"star_glow","to":0,"ms":230},
+          {"op":"wait","ms":170},
+          {"op":"opacity","id":"star_glow","to":1,"ms":150},
+          {"op":"opacity","id":"star_glow","to":0,"ms":480},
+          {"op":"wait","ms":2000},
+          {"op":"camera","x":246,"y":299,"ms":6400,"zoom":67}
+        ]}
+      ]},
+      {"op":"fade","to":1,"ms":600}
+    ]},
+    {"id":"adventure","next":"deed","actions":[
+      {"op":"location","name":"electronics_workshop","x":286,"y":208},
+      {"op":"show","actor":"hero","x":182,"y":300,"dir":2},
+      {"op":"companion","actor":"pcb","name":"06_legachev_pcb","source":"item","height":53,"x":320,"y":186},
+      {"op":"prop","foreground":true,"id":"pcb_led","name":"module_indicator","x":340,"y":169,"height":7,"opacity":0},
+      {"op":"camera","x":277,"y":202,"ms":0,"zoom":73},
+      {"op":"fade","to":0,"ms":600},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"Сначала предстояло решить инженерную часть задачи. Немного расчётов, несколько компонентов и новая печатная плата. Ведь иногда большое чудо начинается с совсем маленького кусочка электроники.","voice":"personal/06_legachev/03_pcb.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":279,"y":211,"ms":2900,"zoom":83},
+          {"op":"camera","x":319,"y":191,"ms":8000,"zoom":112}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"hero","x":313,"y":288,"ms":2650},
+          {"op":"move","actor":"hero","x":320,"y":252,"ms":2050},
+          {"op":"wait","ms":6200}
+        ]}
+      ]},
+      {"op":"label","foreground":true,"text":"◇","x":302,"y":151,"size":9},
+      {"op":"label","foreground":true,"text":"◯","x":320,"y":151,"size":9},
+      {"op":"label","foreground":true,"text":"☆","x":337,"y":151,"size":9},
+      {"op":"choice","text":"Установи компонент в гнездо ◇.","answer":1,"auto":true,"options":[
+        {"label":"● Сфера","actions":[
+          {"op":"wait","ms":0}
+        ]},
+        {"label":"◆ Кристалл","actions":[
+          {"op":"label","foreground":true,"text":"◆","x":302,"y":151,"size":11},
+          {"op":"effect","x":302,"y":155,"ms":390}
+        ]},
+        {"label":"✦ Искорка","actions":[
+          {"op":"wait","ms":0}
+        ]}
+      ]},
+      {"op":"choice","text":"Установи компонент в гнездо ◯.","answer":1,"auto":true,"options":[
+        {"label":"✦ Искорка","actions":[
+          {"op":"wait","ms":0}
+        ]},
+        {"label":"● Сфера","actions":[
+          {"op":"label","foreground":true,"text":"●","x":320,"y":151,"size":11},
+          {"op":"effect","x":320,"y":155,"ms":390}
+        ]}
+      ]},
+      {"op":"choice","text":"Установи компонент в гнездо ☆.","answer":1,"auto":true,"options":[
+        {"label":"● Сфера","actions":[
+          {"op":"wait","ms":0}
+        ]},
+        {"label":"✦ Искорка","actions":[
+          {"op":"label","foreground":true,"text":"✦","x":337,"y":151,"size":11},
+          {"op":"effect","x":337,"y":155,"ms":390}
+        ]}
+      ]},
+      {"op":"effect","x":340,"y":169,"ms":500},
+      {"op":"opacity","id":"pcb_led","to":1,"ms":420},
+      {"op":"wait","ms":1350},
+      {"op":"fade","to":1,"ms":370},
+      {"op":"hide","actor":"pcb"},
+      {"op":"opacity","id":"pcb_led","to":0,"ms":0},
+      {"op":"show","actor":"hero","x":320,"y":312,"dir":0},
+      {"op":"companion","actor":"packed_pcb","name":"06_legachev_pcb","source":"item","height":24,"x":336,"y":307,"follow":"hero"},
+      {"op":"camera","x":320,"y":335,"ms":0,"zoom":145},
+      {"op":"fade","to":0,"ms":360},
+      {"op":"move","actor":"hero","x":321,"y":368,"ms":1700},
+      {"op":"fade","to":1,"ms":640}
+    ]},
+    {"id":"deed","next":"spark","actions":[
+      {"op":"location","name":"mountain_cliff","x":242,"y":541},
+      {"op":"show","actor":"hero","x":185,"y":631,"dir":2},
+      {"op":"companion","actor":"rope","name":"rope","source":"item","height":20,"x":172,"y":624,"follow":"hero"},
+      {"op":"prop","id":"mountain_star","name":"mountain_star","x":293,"y":98},
+      {"op":"prop","id":"star_glow","name":"mountain_star_glow","x":293,"y":98,"opacity":0},
+      {"op":"camera","x":229,"y":577,"ms":0,"zoom":83},
+      {"op":"fade","to":0,"ms":720},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"Плата была готова. Теперь оставалось самое интересное — доставить её туда, куда обычная дорога уже не вела. Но для Степана это было скорее приключением, чем препятствием.","voice":"personal/06_legachev/04_climbing.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":244,"y":538,"ms":4100,"zoom":95},
+          {"op":"camera","x":247,"y":510,"ms":6400,"zoom":104}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"hero","x":251,"y":598,"ms":3200},
+          {"op":"move","actor":"hero","x":251,"y":549,"ms":3100},
+          {"op":"wait","ms":4200}
+        ]}
+      ]},
+      {"op":"label","text":"●","x":250,"y":470,"size":6},
+      {"op":"label","text":"◆","x":269,"y":482,"size":6},
+      {"op":"choice","text":"Выбери опору для первого подъёма.","auto":true,"options":[
+        {"label":"● Снежная полка","actions":[
+          {"op":"parallel","actions":[
+            {"op":"move","actor":"hero","x":249,"y":490,"ms":1950,"clip":"climb"},
+            {"op":"camera","x":247,"y":418,"ms":1950,"zoom":87}
+          ]}
+        ]},
+        {"label":"◆ Каменный выступ","actions":[
+          {"op":"parallel","actions":[
+            {"op":"move","actor":"hero","x":270,"y":502,"ms":1950,"clip":"climb"},
+            {"op":"camera","x":247,"y":418,"ms":1950,"zoom":87}
+          ]}
+        ]}
+      ]},
+      {"op":"label","text":"●","x":222,"y":327,"size":6},
+      {"op":"label","text":"◆","x":256,"y":342,"size":6},
+      {"op":"choice","text":"Выбери следующий уступ.","auto":true,"options":[
+        {"label":"● Левый уступ","actions":[
+          {"op":"parallel","actions":[
+            {"op":"move","actor":"hero","x":224,"y":348,"ms":2200,"clip":"climb"},
+            {"op":"camera","x":247,"y":279,"ms":2200,"zoom":90}
+          ]}
+        ]},
+        {"label":"◆ Правый уступ","actions":[
+          {"op":"parallel","actions":[
+            {"op":"move","actor":"hero","x":260,"y":362,"ms":2200,"clip":"climb"},
+            {"op":"camera","x":247,"y":279,"ms":2200,"zoom":90}
+          ]}
+        ]}
+      ]},
+      {"op":"label","text":"●","x":235,"y":202,"size":6},
+      {"op":"label","text":"◆","x":258,"y":215,"size":6},
+      {"op":"choice","text":"Выбери опору перед гребнем.","auto":true,"options":[
+        {"label":"● Верхняя полка","actions":[
+          {"op":"parallel","actions":[
+            {"op":"move","actor":"hero","x":235,"y":222,"ms":2100,"clip":"climb"},
+            {"op":"camera","x":247,"y":190,"ms":2100,"zoom":104}
+          ]}
+        ]},
+        {"label":"◆ Выступ у гребня","actions":[
+          {"op":"parallel","actions":[
+            {"op":"move","actor":"hero","x":258,"y":235,"ms":2100,"clip":"climb"},
+            {"op":"camera","x":247,"y":203,"ms":2100,"zoom":104}
+          ]}
+        ]}
+      ]},
+      {"op":"parallel","actions":[
+        {"op":"move","actor":"hero","x":245,"y":148,"ms":1750,"clip":"climb"},
+        {"op":"camera","x":263,"y":144,"ms":1750,"zoom":110}
+      ]},
+      {"op":"move","actor":"hero","x":263,"y":140,"ms":740},
+      {"op":"wait","ms":650},
+      {"op":"fade","to":1,"ms":600}
+    ]},
+    {"id":"spark","next":"finale","actions":[
+      {"op":"location","name":"mountain_overlook","x":298,"y":218},
+      {"op":"show","actor":"hero","x":275,"y":273,"dir":2},
+      {"op":"prop","id":"mountain_star","name":"mountain_star","x":322,"y":193},
+      {"op":"prop","id":"star_glow","name":"mountain_star_glow","x":322,"y":193,"opacity":0},
+      {"op":"companion","actor":"pcb","name":"06_legachev_pcb","source":"item","height":23,"x":288,"y":263},
+      {"op":"prop","foreground":true,"id":"star_led","name":"module_indicator","x":323,"y":227,"height":9,"opacity":0},
+      {"op":"camera","x":312,"y":209,"ms":0,"zoom":99},
+      {"op":"fade","to":0,"ms":750},
+      {"op":"move","actor":"hero","x":302,"y":246,"ms":1120},
+      {"op":"move","actor":"pcb","x":323,"y":234,"ms":940},
+      {"op":"opacity","id":"star_led","to":1,"ms":490},
+      {"op":"wait","ms":490},
+      {"op":"opacity","id":"star_glow","to":1,"ms":2600},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"И вот, высоко над заснеженным городом, загорелась звезда. Внизу люди поднимали головы и улыбались. Для них это было маленькое новогоднее чудо. А для Степана — ещё одна задача, которую удалось решить благодаря знаниям и любимым увлечениям.","voice":"personal/06_legachev/05_star.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":301,"y":198,"ms":4100,"zoom":99},
+          {"op":"camera","x":218,"y":150,"ms":6800,"zoom":150},
+          {"op":"camera","x":298,"y":218,"ms":3600,"zoom":107}
+        ]}
+      ]},
+      {"op":"spark","actor":"hero","ms":1450},
+      {"op":"parallel","actions":[
+        {"op":"sendSpark","to":{"x":248,"y":156},"ms":2700},
+        {"op":"camera","x":241,"y":159,"ms":2700,"zoom":152}
+      ]},
+      {"op":"fade","to":1,"ms":700}
+    ]},
+    {"id":"greeting","next":null,"actions":[
+      {"op":"location","name":"plaza","x":414,"y":290},
+      {"op":"show","actor":"hero","x":420,"y":336,"dir":0},
+      {"op":"show","actor":"narrator","x":447,"y":336,"dir":0},
+      {"op":"greet","text":"Стёпа, поздравляю тебя с Новым годом! Желаю тебе новых высот — как в работе, так и на настоящих скалах.\n\nПусть будет побольше интересных инженерных задач, удачных проектов, хорошей музыки и приключений, которые захочется запомнить.\n\nЖелаю, чтобы всегда оставалось время заниматься тем, что действительно нравится, а рядом были хорошие люди. Здоровья, счастья и новых открытий. С Новым годом!","voice":"personal/06_legachev/06_greeting.m4a","closing":"С Новым 2027 годом, Стёпа! К новым вершинам!","signature":"Твой коллега, Никита"}
+    ]}
+  ]
+}

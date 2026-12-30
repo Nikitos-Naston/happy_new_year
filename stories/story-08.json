@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "id": "story-08",
+  "hero": "08_grigoriev",
+  "title": "Пять минут тишины",
+  "scenes": [
+    {"id":"arrival","next":"adventure","actions":[
+      {"op":"location","name":"city","x":488,"y":300},
+      {"op":"companion","actor":"gift_walker","name":"festival_engineer","source":"walk","height":30,"x":426,"y":317},
+      {"op":"companion","actor":"home_walker","name":"festival_host","source":"walk","height":30,"x":607,"y":346},
+      {"op":"companion","actor":"market_walker","name":"wanderer","source":"walk","height":29,"x":551,"y":366},
+      {"op":"companion","actor":"gift_a","name":"classroom_gift","source":"image","height":14,"x":436,"y":309,"follow":"gift_walker"},
+      {"op":"companion","actor":"gift_b","name":"classroom_gift","source":"image","height":14,"x":598,"y":338,"follow":"home_walker"},
+      {"op":"camera","x":479,"y":304,"ms":0,"zoom":85},
+      {"op":"fade","to":0,"ms":800},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"В последний вечер уходящего года весь город куда-то спешил. Нужно было купить подарки, закончить дела, ничего не забыть и обязательно всё успеть.","voice":"personal/08_grigoriev/01_arrival.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":504,"y":310,"ms":3600,"zoom":91},
+          {"op":"camera","x":543,"y":307,"ms":5650,"zoom":82}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"gift_walker","x":507,"y":326,"ms":3400},
+          {"op":"move","actor":"gift_walker","x":637,"y":327,"ms":4400},
+          {"op":"wait","ms":1450}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"home_walker","x":538,"y":341,"ms":2900},
+          {"op":"move","actor":"home_walker","x":396,"y":343,"ms":6350}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"wait","ms":600},
+          {"op":"move","actor":"market_walker","x":446,"y":369,"ms":4700},
+          {"op":"move","actor":"market_walker","x":390,"y":365,"ms":3950}
+        ]}
+      ]},
+      {"op":"fade","to":1,"ms":780},
+      {"op":"location","name":"winter_park","x":169,"y":171},
+      {"op":"show","actor":"hero","x":275,"y":190,"dir":0},
+      {"op":"animate","actor":"hero","name":"drink","ms":0,"fps":2,"hold":true},
+      {"op":"steam","x":274,"y":170},
+      {"op":"lantern","x":207,"y":96,"radius":39,"ms":0},
+      {"op":"camera","x":163,"y":165,"ms":0,"zoom":72},
+      {"op":"fade","to":0,"ms":1000},
+      {"op":"camera","x":255,"y":172,"ms":3500,"zoom":89},
+      {"op":"fade","to":1,"ms":680}
+    ]},
+    {"id":"adventure","next":"deed","actions":[
+      {"op":"location","name":"winter_park","x":266,"y":171},
+      {"op":"show","actor":"hero","x":275,"y":190,"dir":0},
+      {"op":"animate","actor":"hero","name":"drink","ms":0,"fps":2,"hold":true},
+      {"op":"steam","x":274,"y":170},
+      {"op":"lantern","x":207,"y":96,"radius":39,"ms":0},
+      {"op":"companion","actor":"walker","name":"wanderer","source":"walk","height":29,"x":102,"y":275},
+      {"op":"camera","x":238,"y":172,"ms":0,"zoom":103},
+      {"op":"fade","to":0,"ms":800},
+      {"op":"parallel","actions":[
+        {"op":"say","actor":"narrator","text":"Но Женя решил, что хотя бы сегодня можно никуда не торопиться. Горячее какао, тихий зимний парк и снег, за которым так приятно просто наблюдать. Иногда для хорошего вечера больше ничего и не нужно.","voice":"personal/08_grigoriev/02_relax.m4a"},
+        {"op":"camera","x":264,"y":173,"ms":11000,"zoom":118},
+        {"op":"sequence","actions":[
+          {"op":"wait","ms":900},
+          {"op":"animate","actor":"hero","name":"drink","ms":3000,"fps":2,"hold":true},
+          {"op":"wait","ms":3400},
+          {"op":"animate","actor":"hero","name":"drink","ms":3000,"fps":2,"hold":true}
+        ]}
+      ]},
+      {"op":"wait","ms":2900},
+      {"op":"parallel","actions":[
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"walker","x":140,"y":257,"ms":2050},
+          {"op":"move","actor":"walker","x":217,"y":224,"ms":3100}
+        ]},
+        {"op":"camera","x":233,"y":203,"ms":5150,"zoom":98}
+      ]},
+      {"op":"parallel","actions":[
+        {"op":"say","actor":"narrator","text":"А потом Женя заметил прохожего, который, кажется, совсем забыл, что Новый год — это ещё и праздник. И предложил ему немного отдохнуть.","voice":"personal/08_grigoriev/03_invitation.m4a"},
+        {"op":"camera","x":242,"y":193,"ms":8200,"zoom":105},
+        {"op":"sequence","actions":[
+          {"op":"wait","ms":2200},
+          {"op":"animate","actor":"hero","name":"drink","ms":3000,"fps":2,"hold":true}
+        ]}
+      ]},
+      {"op":"say","actor":"hero","text":"Присаживайся. Какао ещё горячее."},
+      {"op":"fade","to":1,"ms":650}
+    ]},
+    {"id":"deed","next":"spark","actions":[
+      {"op":"location","name":"winter_park","x":281,"y":229},
+      {"op":"show","actor":"hero","x":275,"y":212,"dir":0},
+      {"op":"lantern","x":207,"y":96,"radius":39,"ms":0},
+      {"op":"companion","actor":"left_guest","name":"wanderer","source":"walk","height":29,"x":217,"y":224},
+      {"op":"companion","actor":"path_guest","name":"festival_host","source":"walk","height":29,"x":277,"y":255},
+      {"op":"companion","actor":"right_guest","name":"festival_musician","source":"walk","height":29,"x":343,"y":223},
+      {"op":"camera","x":281,"y":226,"ms":0,"zoom":66},
+      {"op":"fade","to":0,"ms":650},
+      {"op":"gather","actor":"hero","name":"08_grigoriev_mug","source":"item","text":"Позови прохожих к лавочке и угости какао.","confirm":"Посидеть вместе","area":{"minX":185,"minY":202,"maxX":373,"maxY":292},"points":[
+        {"x":221,"y":247,"recipient":"left_guest","label":"Позвать слева","actions":[
+          {"op":"move","actor":"left_guest","x":235,"y":210,"ms":1100},
+          {"op":"move","actor":"left_guest","x":245,"y":191,"ms":880},
+          {"op":"companion","actor":"left_guest_mug","name":"08_grigoriev_mug","source":"item","height":16,"x":255,"y":185},
+          {"op":"steam","x":255,"y":174},
+          {"op":"lantern","x":248,"y":107,"radius":21,"ms":680}
+        ]},
+        {"x":275,"y":280,"recipient":"path_guest","label":"Позвать с тропинки","actions":[
+          {"op":"move","actor":"path_guest","x":293,"y":224,"ms":1100},
+          {"op":"move","actor":"path_guest","x":306,"y":196,"ms":880},
+          {"op":"companion","actor":"path_guest_mug","name":"08_grigoriev_mug","source":"item","height":16,"x":316,"y":190},
+          {"op":"steam","x":316,"y":179},
+          {"op":"lantern","x":296,"y":109,"radius":23,"ms":680}
+        ]},
+        {"x":341,"y":247,"recipient":"right_guest","label":"Позвать справа","actions":[
+          {"op":"move","actor":"right_guest","x":352,"y":207,"ms":1100},
+          {"op":"move","actor":"right_guest","x":341,"y":190,"ms":880},
+          {"op":"companion","actor":"right_guest_mug","name":"08_grigoriev_mug","source":"item","height":16,"x":349,"y":184},
+          {"op":"steam","x":349,"y":173},
+          {"op":"lantern","x":347,"y":109,"radius":22,"ms":680}
+        ]}
+      ]},
+      {"op":"move","actor":"hero","x":274,"y":208,"ms":1100},
+      {"op":"show","actor":"hero","x":275,"y":190,"dir":0},
+      {"op":"animate","actor":"hero","name":"drink","ms":0,"fps":2,"hold":true},
+      {"op":"steam","x":274,"y":170},
+      {"op":"parallel","actions":[
+        {"op":"say","actor":"narrator","text":"Одна чашка какао превратилась в две, потом в три. И постепенно обычная лавочка стала местом, где можно было забыть о делах, познакомиться с новыми людьми и просто хорошо провести время.","voice":"personal/08_grigoriev/04_cocoa.m4a"},
+        {"op":"camera","x":276,"y":172,"ms":11000,"zoom":84},
+        {"op":"sequence","actions":[
+          {"op":"wait","ms":900},
+          {"op":"animate","actor":"hero","name":"drink","ms":3000,"fps":2,"hold":true},
+          {"op":"wait","ms":3400},
+          {"op":"animate","actor":"hero","name":"drink","ms":3000,"fps":2,"hold":true}
+        ]}
+      ]},
+      {"op":"fade","to":1,"ms":650}
+    ]},
+    {"id":"spark","next":"finale","actions":[
+      {"op":"location","name":"winter_park","x":274,"y":170},
+      {"op":"show","actor":"hero","x":275,"y":190,"dir":0},
+      {"op":"animate","actor":"hero","name":"drink","ms":0,"fps":2,"hold":true},
+      {"op":"steam","x":274,"y":170},
+      {"op":"lantern","x":207,"y":96,"radius":39,"ms":0},
+      {"op":"companion","actor":"left_guest","name":"wanderer","source":"walk","height":29,"x":245,"y":191},
+      {"op":"companion","actor":"left_guest_mug","name":"08_grigoriev_mug","source":"item","height":16,"x":255,"y":185},
+      {"op":"steam","x":255,"y":174},
+      {"op":"lantern","x":248,"y":107,"radius":21,"ms":0},
+      {"op":"companion","actor":"path_guest","name":"festival_host","source":"walk","height":29,"x":306,"y":196},
+      {"op":"companion","actor":"path_guest_mug","name":"08_grigoriev_mug","source":"item","height":16,"x":316,"y":190},
+      {"op":"steam","x":316,"y":179},
+      {"op":"lantern","x":296,"y":109,"radius":23,"ms":0},
+      {"op":"companion","actor":"right_guest","name":"festival_musician","source":"walk","height":29,"x":341,"y":190},
+      {"op":"companion","actor":"right_guest_mug","name":"08_grigoriev_mug","source":"item","height":16,"x":349,"y":184},
+      {"op":"steam","x":349,"y":173},
+      {"op":"lantern","x":347,"y":109,"radius":22,"ms":0},
+      {"op":"camera","x":275,"y":164,"ms":0,"zoom":105},
+      {"op":"fade","to":0,"ms":850},
+      {"op":"parallel","actions":[
+        {"op":"say","actor":"narrator","text":"Оказалось, что для маленького новогоднего чуда не обязательно делать что-то грандиозное. Иногда достаточно подарить кому-то несколько минут спокойствия, тепла и хорошего настроения.","voice":"personal/08_grigoriev/05_spark.m4a"},
+        {"op":"camera","x":276,"y":166,"ms":10800,"zoom":75},
+        {"op":"sequence","actions":[
+          {"op":"wait","ms":900},
+          {"op":"animate","actor":"hero","name":"drink","ms":3000,"fps":2,"hold":true},
+          {"op":"wait","ms":3400},
+          {"op":"animate","actor":"hero","name":"drink","ms":3000,"fps":2,"hold":true}
+        ]}
+      ]},
+      {"op":"parallel","actions":[
+        {"op":"camera","x":274,"y":165,"ms":4100,"zoom":63},
+        {"op":"sequence","actions":[
+          {"op":"wait","ms":1000},
+          {"op":"animate","actor":"hero","name":"drink","ms":3000,"fps":2,"hold":true}
+        ]}
+      ]},
+      {"op":"spark","actor":"hero","ms":1550},
+      {"op":"parallel","actions":[
+        {"op":"sendSpark","to":{"x":74,"y":60},"ms":3000},
+        {"op":"camera","x":115,"y":84,"ms":3000,"zoom":79}
+      ]},
+      {"op":"fade","to":1,"ms":850}
+    ]},
+    {"id":"greeting","next":null,"actions":[
+      {"op":"location","name":"plaza","x":414,"y":290},
+      {"op":"show","actor":"hero","x":420,"y":336,"dir":0,"base":true},
+      {"op":"show","actor":"narrator","x":447,"y":336,"dir":0},
+      {"op":"greet","text":"Женя, поздравляю тебя с Новым годом! Желаю тебе побольше спокойных и счастливых моментов, хорошего настроения и интересных событий.\n\nПусть в новом году будет меньше ненужной суеты, больше времени на себя и людей, с которыми действительно приятно находиться рядом.\n\nОставайся таким же позитивным. Здоровья, счастья и побольше кайфовых моментов. С Новым годом!","voice":"personal/08_grigoriev/06_greeting.m4a","closing":"С Новым 2027 годом, Женя!","signature":"Твой коллега, Никита","badge":"08_grigoriev_mug","mark":"steam"}
+    ]}
+  ]
+}

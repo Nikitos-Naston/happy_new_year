@@ -1,0 +1,226 @@
+{
+  "version": 1,
+  "id": "story-07",
+  "hero": "07_khisamov",
+  "title": "За минуту до полуночи",
+  "scenes": [
+    {"id":"arrival","next":"adventure","actions":[
+      {"op":"location","name":"city","x":502,"y":270},
+      {"op":"prop","id":"tower","name":"clock_tower","x":480,"y":151},
+      {"op":"prop","id":"tower_lights","name":"clock_tower_lights","x":480,"y":151,"opacity":0},
+      {"op":"prop","id":"hour","name":"clock_hand","x":480,"y":178,"height":28,"angle":-1},
+      {"op":"prop","id":"minute","name":"clock_hand","x":480,"y":178,"height":46,"angle":-6},
+      {"op":"show","actor":"hero","x":574,"y":346,"dir":1},
+      {"op":"companion","actor":"resident","name":"wanderer","source":"walk","height":29,"x":456,"y":309},
+      {"op":"companion","actor":"neighbor","name":"festival_musician","source":"walk","height":29,"x":488,"y":313},
+      {"op":"companion","actor":"watchmaker","name":"festival_engineer","source":"walk","height":29,"x":511,"y":296},
+      {"op":"camera","x":521,"y":270,"ms":0,"zoom":81},
+      {"op":"fade","to":0,"ms":760},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"В маленьком заснеженном городе всё было готово к встрече Нового года. Но незадолго до полуночи случилось кое-что неожиданное — главные городские часы остановились.","voice":"personal/07_khisamov/01_arrival.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":496,"y":232,"ms":3300,"zoom":79},
+          {"op":"camera","x":480,"y":179,"ms":6500,"zoom":132}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"hero","x":535,"y":332,"ms":2600},
+          {"op":"move","actor":"hero","x":519,"y":330,"ms":1600},
+          {"op":"wait","ms":5600}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"wait","ms":900},
+          {"op":"react","actor":"resident","kind":"thinking","ms":1550},
+          {"op":"wait","ms":7350}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"wait","ms":1700},
+          {"op":"react","actor":"neighbor","kind":"thinking","ms":1950},
+          {"op":"wait","ms":6150}
+        ]}
+      ]},
+      {"op":"wait","ms":600},
+      {"op":"fade","to":1,"ms":600}
+    ]},
+    {"id":"adventure","next":"deed","actions":[
+      {"op":"location","name":"city","x":485,"y":277},
+      {"op":"prop","id":"tower","name":"clock_tower","x":480,"y":151},
+      {"op":"prop","id":"tower_lights","name":"clock_tower_lights","x":480,"y":151,"opacity":0},
+      {"op":"prop","id":"hour","name":"clock_hand","x":480,"y":178,"height":28,"angle":-1},
+      {"op":"prop","id":"minute","name":"clock_hand","x":480,"y":178,"height":46,"angle":-6},
+      {"op":"show","actor":"hero","x":519,"y":330,"dir":3},
+      {"op":"companion","actor":"resident","name":"wanderer","source":"walk","height":29,"x":456,"y":309},
+      {"op":"companion","actor":"neighbor","name":"festival_musician","source":"walk","height":29,"x":488,"y":313},
+      {"op":"companion","actor":"watchmaker","name":"festival_engineer","source":"walk","height":29,"x":511,"y":296},
+      {"op":"camera","x":486,"y":276,"ms":0,"zoom":94},
+      {"op":"fade","to":0,"ms":600},
+      {"op":"parallel","actions":[
+        {"op":"caption","speaker":"Житель","text":"Может, часы просто замёрзли?"},
+        {"op":"react","actor":"resident","kind":"thinking","ms":1800}
+      ]},
+      {"op":"parallel","actions":[
+        {"op":"caption","speaker":"Сосед","text":"Или менять весь механизм?"},
+        {"op":"react","actor":"neighbor","kind":"thinking","ms":1750}
+      ]},
+      {"op":"parallel","actions":[
+        {"op":"caption","speaker":"Часовщик","text":"А если их перезапустить?"},
+        {"op":"react","actor":"watchmaker","kind":"thinking","ms":1700}
+      ]},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"Объяснений было много, предложений ещё больше, а понимания самой проблемы — немного меньше. Поэтому Сергей решил сначала спокойно разобраться, что же произошло на самом деле.","voice":"personal/07_khisamov/02_problem.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":500,"y":270,"ms":3900,"zoom":108},
+          {"op":"camera","x":483,"y":252,"ms":6400,"zoom":121}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"wait","ms":1600},
+          {"op":"move","actor":"hero","x":523,"y":321,"ms":1350},
+          {"op":"move","actor":"hero","x":511,"y":279,"ms":2450},
+          {"op":"move","actor":"hero","x":482,"y":279,"ms":1900},
+          {"op":"wait","ms":3000}
+        ]}
+      ]},
+      {"op":"fade","to":1,"ms":600},
+      {"op":"location","name":"clock_workshop","x":327,"y":208},
+      {"op":"show","actor":"hero","x":419,"y":289,"dir":1},
+      {"op":"prop","id":"drive","name":"clock_gear","x":244,"y":154,"height":56,"opacity":1,"foreground":true},
+      {"op":"prop","id":"transfer","name":"clock_gear","x":292,"y":162,"height":44,"angle":13,"opacity":1,"foreground":true},
+      {"op":"prop","id":"dial","name":"clock_gear","x":336,"y":142,"height":49,"angle":-8,"opacity":1,"foreground":true},
+      {"op":"companion","actor":"notes","name":"book","source":"item","height":20,"x":472,"y":217},
+      {"op":"camera","x":371,"y":199,"ms":0,"zoom":74},
+      {"op":"fade","to":0,"ms":650},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"Шестерёнка за шестерёнкой, деталь за деталью. Постепенно сложный механизм превратился в несколько простых и понятных частей. И среди них обнаружилась маленькая неисправность, из-за которой остановилась вся система.","voice":"personal/07_khisamov/03_diagnostics.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":421,"y":191,"ms":3600,"zoom":88},
+          {"op":"camera","x":309,"y":192,"ms":3700,"zoom":102},
+          {"op":"camera","x":290,"y":179,"ms":5300,"zoom":119}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"hero","x":425,"y":265,"ms":2150},
+          {"op":"wait","ms":2700},
+          {"op":"move","actor":"hero","x":292,"y":264,"ms":3900},
+          {"op":"wait","ms":3850}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"wait","ms":2600},
+          {"op":"react","actor":"notes","kind":"thinking","ms":2100},
+          {"op":"wait","ms":7900}
+        ]}
+      ]},
+      {"op":"effect","x":292,"y":163,"ms":850,"color":"#ffc177"},
+      {"op":"wait","ms":650},
+      {"op":"fade","to":1,"ms":600}
+    ]},
+    {"id":"deed","next":"spark","actions":[
+      {"op":"location","name":"clock_workshop","x":289,"y":187},
+      {"op":"show","actor":"hero","x":295,"y":268,"dir":3},
+      {"op":"prop","id":"drive","name":"clock_gear","x":244,"y":154,"height":56,"opacity":0,"foreground":true},
+      {"op":"prop","id":"transfer","name":"clock_gear","x":292,"y":154,"height":44,"angle":13,"opacity":0,"foreground":true},
+      {"op":"prop","id":"dial","name":"clock_gear","x":336,"y":142,"height":49,"angle":-8,"opacity":0,"foreground":true},
+      {"op":"label","text":"Ⅰ","x":244,"y":154,"size":15},
+      {"op":"label","text":"Ⅱ","x":292,"y":154,"size":15},
+      {"op":"label","text":"Ⅲ","x":336,"y":142,"size":15},
+      {"op":"camera","x":290,"y":187,"ms":0,"zoom":99},
+      {"op":"fade","to":0,"ms":600},
+      {"op":"choice","text":"Гнездо Ⅰ. Какая шестерня задаёт движение?","answer":1,"auto":true,"options":[
+        {"label":"Шестерня стрелок","actions":[
+          {"op":"wait","ms":0}
+        ]},
+        {"label":"Ведущая шестерня","actions":[
+          {"op":"opacity","id":"drive","to":1,"ms":440},
+          {"op":"effect","x":244,"y":154,"ms":550,"color":"#fbc97b"}
+        ]},
+        {"label":"Передаточная шестерня","actions":[
+          {"op":"wait","ms":0}
+        ]}
+      ]},
+      {"op":"choice","text":"Гнездо Ⅱ. Какая шестерня передаёт движение?","answer":1,"auto":true,"options":[
+        {"label":"Шестерня стрелок","actions":[
+          {"op":"wait","ms":0}
+        ]},
+        {"label":"Передаточная шестерня","actions":[
+          {"op":"opacity","id":"transfer","to":1,"ms":440},
+          {"op":"effect","x":292,"y":154,"ms":550,"color":"#fbc97b"}
+        ]}
+      ]},
+      {"op":"choice","text":"Гнездо Ⅲ. Какая шестерня двигает стрелки?","answer":0,"auto":true,"options":[
+        {"label":"Шестерня стрелок","actions":[
+          {"op":"opacity","id":"dial","to":1,"ms":440},
+          {"op":"effect","x":336,"y":142,"ms":550,"color":"#fbc97b"}
+        ]},
+        {"label":"Ведущая шестерня","actions":[
+          {"op":"wait","ms":0}
+        ]}
+      ]},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"Оказалось, что вовсе не нужно менять весь механизм. Достаточно было понять, как связаны его части, и восстановить правильную последовательность.","voice":"personal/07_khisamov/04_repair.m4a"},
+        {"op":"rotate","id":"drive","by":600,"ms":9850},
+        {"op":"rotate","id":"transfer","by":-760,"ms":9850},
+        {"op":"rotate","id":"dial","by":690,"ms":9850},
+        {"op":"camera","x":290,"y":167,"ms":9850,"zoom":101}
+      ]},
+      {"op":"fade","to":1,"ms":600}
+    ]},
+    {"id":"spark","next":"finale","actions":[
+      {"op":"location","name":"city","x":480,"y":179},
+      {"op":"prop","id":"tower","name":"clock_tower","x":480,"y":151},
+      {"op":"prop","id":"tower_lights","name":"clock_tower_lights","x":480,"y":151,"opacity":0},
+      {"op":"prop","id":"hour","name":"clock_hand","x":480,"y":178,"height":28,"angle":-1},
+      {"op":"prop","id":"minute","name":"clock_hand","x":480,"y":178,"height":46,"angle":-6},
+      {"op":"show","actor":"hero","x":516,"y":330,"dir":3},
+      {"op":"companion","actor":"resident","name":"wanderer","source":"walk","height":29,"x":456,"y":309},
+      {"op":"companion","actor":"neighbor","name":"festival_musician","source":"walk","height":29,"x":488,"y":313},
+      {"op":"companion","actor":"watchmaker","name":"festival_engineer","source":"walk","height":29,"x":511,"y":296},
+      {"op":"camera","x":480,"y":178,"ms":0,"zoom":150},
+      {"op":"fade","to":0,"ms":760},
+      {"op":"parallel","actions":[
+        {"op":"say","actor":"narrator","text":"И вот часы снова пошли. В назначенный момент над городом раздался праздничный звон. Для жителей это было настоящее новогоднее чудо. А для Сергея — ещё одно подтверждение того, что любая сложная задача становится проще, когда удаётся понять её устройство.","voice":"personal/07_khisamov/05_spark.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"wait","ms":700},
+          {"op":"parallel","actions":[
+            {"op":"rotate","id":"minute","by":6,"ms":1850},
+            {"op":"rotate","id":"hour","by":1,"ms":1850}
+          ]},
+          {"op":"opacity","id":"tower_lights","to":1,"ms":1200},
+          {"op":"parallel","actions":[
+            {"op":"camera","x":480,"y":188,"ms":6500,"zoom":65},
+            {"op":"sequence","actions":[
+              {"op":"wait","ms":2200},
+              {"op":"effect","x":443,"y":103,"ms":1450,"color":"#ffd583"},
+              {"op":"wait","ms":250},
+              {"op":"effect","x":523,"y":108,"ms":1550,"color":"#8de6ed"}
+            ]}
+          ]},
+          {"op":"parallel","actions":[
+            {"op":"react","actor":"resident","kind":"joy","ms":1550},
+            {"op":"react","actor":"neighbor","kind":"joy","ms":1620},
+            {"op":"react","actor":"watchmaker","kind":"joy","ms":1580}
+          ]}
+        ]}
+      ]},
+      {"op":"parallel","actions":[
+        {"op":"effect","x":428,"y":96,"ms":1850,"color":"#ffb0ca"},
+        {"op":"sequence","actions":[
+          {"op":"wait","ms":650},
+          {"op":"effect","x":523,"y":86,"ms":1700,"color":"#ffd989"}
+        ]},
+        {"op":"react","actor":"neighbor","kind":"joy","ms":1500}
+      ]},
+      {"op":"wait","ms":2300},
+      {"op":"camera","x":510,"y":293,"ms":1450,"zoom":105},
+      {"op":"wait","ms":1100},
+      {"op":"spark","actor":"hero","ms":1300},
+      {"op":"parallel","actions":[
+        {"op":"sendSpark","to":{"x":397,"y":253},"ms":2400},
+        {"op":"camera","x":411,"y":280,"ms":2400,"zoom":98}
+      ]},
+      {"op":"fade","to":1,"ms":720}
+    ]},
+    {"id":"greeting","next":null,"actions":[
+      {"op":"location","name":"plaza","x":414,"y":290},
+      {"op":"show","actor":"hero","x":420,"y":336,"dir":0},
+      {"op":"show","actor":"narrator","x":447,"y":336,"dir":0},
+      {"op":"greet","text":"Сергей, поздравляю тебя с Новым годом! Желаю тебе интересных задач, удачных решений и побольше времени на то, что действительно важно.\n\nПусть в новом году будет меньше суеты, больше спокойствия, хороших людей рядом и приятных моментов, которые захочется сохранить в памяти.\n\nЗдоровья, счастья и благополучия. И пусть всё складывается именно так, как хочется. С Новым годом!","voice":"personal/07_khisamov/06_greeting.m4a","closing":"С Новым 2027 годом, Сергей!","signature":"Твой коллега, Никита"}
+    ]}
+  ]
+}

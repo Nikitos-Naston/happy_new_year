@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "id": "story-04",
+  "hero": "04_dyakova",
+  "title": "Первый Hello, World!",
+  "scenes": [
+    {"id":"arrival","next":"adventure","actions":[
+      {"op":"location","name":"coding_classroom","x":272,"y":191},
+      {"op":"show","actor":"hero","x":105,"y":317,"dir":2},
+      {"op":"companion","actor":"student_1","name":"festival_engineer","source":"walk","height":29,"x":177,"y":263},
+      {"op":"companion","actor":"student_2","name":"festival_musician","source":"walk","height":29,"x":284,"y":263},
+      {"op":"companion","actor":"student_3","name":"festival_host","source":"walk","height":29,"x":395,"y":263},
+      {"op":"camera","x":208,"y":184,"ms":0,"zoom":55},
+      {"op":"fade","to":0,"ms":800},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"В канун Нового года Саша заглянула в небольшую школу программирования. Её ученики решили сделать необычный подарок — создать свою первую компьютерную игру.","voice":"personal/04_dyakova/01_arrival.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":232,"y":192,"ms":3050,"zoom":56},
+          {"op":"camera","x":371,"y":169,"ms":6840,"zoom":55}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"hero","x":143,"y":288,"ms":2100},
+          {"op":"move","actor":"hero","x":151,"y":251,"ms":1950},
+          {"op":"wait","ms":5840}
+        ]}
+      ]},
+      {"op":"fade","to":1,"ms":600}
+    ]},
+    {"id":"adventure","next":"deed","actions":[
+      {"op":"location","name":"coding_classroom","x":282,"y":212},
+      {"op":"show","actor":"hero","x":151,"y":251,"dir":3},
+      {"op":"companion","actor":"student_1","name":"festival_engineer","source":"walk","height":29,"x":177,"y":263},
+      {"op":"companion","actor":"student_2","name":"festival_musician","source":"walk","height":29,"x":284,"y":263},
+      {"op":"companion","actor":"student_3","name":"festival_host","source":"walk","height":29,"x":395,"y":263},
+      {"op":"camera","x":282,"y":209,"ms":0,"zoom":57},
+      {"op":"fade","to":0,"ms":600},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"Но оказалось, что придумать игру намного проще, чем заставить её работать. Герои не двигались, подарки не открывались, а ошибки появлялись одна за другой.","voice":"personal/04_dyakova/02_problem.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":282,"y":211,"ms":2900,"zoom":60},
+          {"op":"camera","x":281,"y":220,"ms":6520,"zoom":108}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"wait","ms":2900},
+          {"op":"react","actor":"student_2","kind":"thinking","ms":3100},
+          {"op":"wait","ms":3420}
+        ]}
+      ]},
+      {"op":"parallel","actions":[
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"hero","x":228,"y":254,"ms":1750},
+          {"op":"move","actor":"hero","x":228,"y":171,"ms":1660},
+          {"op":"move","actor":"hero","x":305,"y":137,"ms":1800}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":229,"y":219,"ms":1750,"zoom":91},
+          {"op":"camera","x":247,"y":157,"ms":1660,"zoom":85},
+          {"op":"camera","x":329,"y":115,"ms":1800,"zoom":102}
+        ]}
+      ]},
+      {"op":"face","actor":"hero","dir":3},
+      {"op":"parallel","actions":[
+        {"op":"say","actor":"narrator","text":"К счастью, рядом оказался человек, который знал, что за каждой сложной программой скрывается последовательность маленьких, понятных действий. Нужно только немного терпения и желание разобраться.","voice":"personal/04_dyakova/03_teaching.m4a"},
+        {"op":"animate","actor":"hero","name":"write","ms":7600},
+        {"op":"sequence","actions":[
+          {"op":"wait","ms":1350},
+          {"op":"label","text":"spawn(snowman)","x":337,"y":65,"size":10},
+          {"op":"wait","ms":1750},
+          {"op":"label","text":"moveTo(gift)","x":337,"y":82,"size":10},
+          {"op":"wait","ms":1750},
+          {"op":"label","text":"open(gift)","x":337,"y":99,"size":10}
+        ]}
+      ]},
+      {"op":"fade","to":1,"ms":600}
+    ]},
+    {"id":"deed","next":"spark","actions":[
+      {"op":"location","name":"coding_classroom","x":284,"y":218},
+      {"op":"show","actor":"hero","x":237,"y":245,"dir":2},
+      {"op":"companion","actor":"student_1","name":"festival_engineer","source":"walk","height":29,"x":177,"y":263},
+      {"op":"companion","actor":"student_2","name":"festival_musician","source":"walk","height":29,"x":284,"y":263},
+      {"op":"companion","actor":"student_3","name":"festival_host","source":"walk","height":29,"x":395,"y":263},
+      {"op":"prop","id":"game","name":"classroom_game","x":284,"y":171},
+      {"op":"prop","id":"gift","name":"classroom_gift","x":320,"y":187},
+      {"op":"camera","x":284,"y":217,"ms":0,"zoom":92},
+      {"op":"fade","to":0,"ms":600},
+      {"op":"order","text":"Выбери команды по порядку.","labels":["moveTo(gift)","open(gift)","spawn(snowman)"],"correct":[2,0,1],"retry":"Попробуй изменить порядок команд.","confirm":"Запустить"},
+      {"op":"companion","actor":"snowman","name":"classroom_snowman","source":"walk","height":22,"x":243,"y":200},
+      {"op":"wait","ms":650},
+      {"op":"move","actor":"snowman","x":301,"y":200,"ms":1250},
+      {"op":"prop","id":"gift","name":"classroom_gift_open","x":320,"y":187},
+      {"op":"wait","ms":520},
+      {"op":"parallel","actions":[
+        {"op":"label","text":"Hello, World!","x":284,"y":145,"size":11,"ms":3300},
+        {"op":"say","actor":"narrator","text":"И вот, несколько простых команд превратились в целый маленький мир. Для кого-то это всего лишь первая программа. А для кого-то — начало большого и удивительного путешествия.","voice":"personal/04_dyakova/04_result.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"wait","ms":3300},
+          {"op":"parallel","actions":[
+            {"op":"opacity","id":"game","to":0,"ms":450},
+            {"op":"opacity","id":"gift","to":0,"ms":450}
+          ]},
+          {"op":"hide","actor":"snowman"},
+          {"op":"camera","x":284,"y":250,"ms":700,"zoom":58},
+          {"op":"parallel","actions":[
+            {"op":"react","actor":"student_1","kind":"joy","ms":1850},
+            {"op":"react","actor":"student_2","kind":"joy","ms":1850},
+            {"op":"react","actor":"student_3","kind":"joy","ms":1850}
+          ]}
+        ]}
+      ]},
+      {"op":"fade","to":1,"ms":600}
+    ]},
+    {"id":"spark","next":"finale","actions":[
+      {"op":"location","name":"coding_classroom","x":284,"y":234},
+      {"op":"show","actor":"hero","x":237,"y":245,"dir":2},
+      {"op":"companion","actor":"student_1","name":"festival_engineer","source":"walk","height":29,"x":177,"y":263},
+      {"op":"companion","actor":"student_2","name":"festival_musician","source":"walk","height":29,"x":284,"y":263},
+      {"op":"companion","actor":"student_3","name":"festival_host","source":"walk","height":29,"x":395,"y":263},
+      {"op":"camera","x":283,"y":230,"ms":0,"zoom":59},
+      {"op":"fade","to":0,"ms":600},
+      {"op":"caption","text":"Саша, посмотри секретную концовку!","speaker":"Ученик"},
+      {"op":"fade","to":1,"ms":340},
+      {"op":"prop","id":"game","name":"classroom_game","x":284,"y":171},
+      {"op":"prop","id":"gift","name":"classroom_gift_open","x":320,"y":187},
+      {"op":"companion","actor":"snowman","name":"classroom_snowman","source":"walk","height":22,"x":301,"y":200},
+      {"op":"camera","x":284,"y":208,"ms":0,"zoom":96},
+      {"op":"fade","to":0,"ms":430},
+      {"op":"label","text":"Спасибо, что научили\nнас создавать чудеса!","x":284,"y":148,"size":8,"ms":4250},
+      {"op":"fade","to":1,"ms":370},
+      {"op":"opacity","id":"game","to":0,"ms":0},
+      {"op":"opacity","id":"gift","to":0,"ms":0},
+      {"op":"hide","actor":"snowman"},
+      {"op":"camera","x":283,"y":230,"ms":0,"zoom":58},
+      {"op":"fade","to":0,"ms":430},
+      {"op":"parallel","actions":[
+        {"op":"say","actor":"narrator","text":"Но самым интересным оказалось то, что ученики успели добавить кое-что от себя. Маленькое спасибо человеку, который помог им поверить, что они тоже могут создавать удивительные вещи.","voice":"personal/04_dyakova/05_spark.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"parallel","actions":[
+            {"op":"react","actor":"student_1","kind":"joy","ms":2800},
+            {"op":"react","actor":"student_2","kind":"joy","ms":2800},
+            {"op":"react","actor":"student_3","kind":"joy","ms":2800}
+          ]},
+          {"op":"wait","ms":7900}
+        ]}
+      ]},
+      {"op":"camera","x":237,"y":207,"ms":800,"zoom":102},
+      {"op":"spark","actor":"hero","ms":1200},
+      {"op":"parallel","actions":[
+        {"op":"sendSpark","to":{"x":113,"y":77},"ms":1700},
+        {"op":"camera","x":124,"y":107,"ms":1700,"zoom":94}
+      ]},
+      {"op":"fade","to":1,"ms":640}
+    ]},
+    {"id":"greeting","next":null,"actions":[
+      {"op":"location","name":"plaza","x":414,"y":290},
+      {"op":"show","actor":"hero","x":420,"y":336,"dir":0},
+      {"op":"show","actor":"narrator","x":447,"y":336,"dir":0},
+      {"op":"greet","text":"Саша, поздравляю тебя с Новым годом! Желаю тебе побольше интересных проектов, вдохновения и, конечно, прилежных студентов.\n\nПусть люди, которым ты помогаешь учиться, радуют тебя своими успехами. И пусть в новом году всегда остаётся время на любимые игры, хорошую музыку, отдых и всё то, что делает тебя счастливой.\n\nС Новым годом!","voice":"personal/04_dyakova/06_greeting.m4a","closing":"С Новым 2027 годом, Саша!","signature":"Твой коллега, Никита"}
+    ]}
+  ]
+}

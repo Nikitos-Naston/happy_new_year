@@ -1,0 +1,1169 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "title": {"$ref":"#/definitions/str"},
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+    },
+    "hero": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+    },
+    "heroHeight": {"type":"integer","minimum":24,"maximum":48},
+    "interactionScene": {"enum":["adventure","deed","planning","investigation","match"]},
+    "scenes": {
+      "type": "array",
+      "items": {"$ref":"#/definitions/scene"},
+      "minItems": 5,
+      "maxItems": 11
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "id",
+    "hero",
+    "scenes"
+  ],
+  "definitions": {
+    "common": {
+      "type": "array",
+      "description": "intro, zero or more intro-* scenes in playback order, then finale",
+      "items": {"$ref":"#/definitions/scene"},
+      "minItems": 2
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "town",
+            "image"
+          ]
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 360
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 300
+        },
+        "snow": {
+          "type": "boolean",
+          "default": true
+        },
+        "windowSnow": {"$ref":"#/definitions/area"},
+        "walls": {"type":"array","maxItems":40,"items":{"$ref":"#/definitions/area"}},
+        "image": {"$ref":"#/definitions/key"},
+        "tree": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"$ref":"#/definitions/int"}
+        }
+      },
+      "required": [
+        "kind",
+        "width",
+        "height"
+      ],
+      "additionalProperties": false
+    },
+    "key": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+    },
+    "ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 600000
+    },
+    "voice": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9_-]+(/[a-z0-9_-]+)*[.](mp3|ogg|wav|m4a)$"
+    },
+    "str": {
+      "type": "string",
+      "minLength": 1
+    },
+    "int": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "dir": {
+      "enum": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "scene": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9_-]*$"
+        },
+        "next": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "actions": {"$ref":"#/definitions/actions"}
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "next",
+        "actions"
+      ]
+    },
+    "actions": {
+      "type": "array",
+      "items": {"$ref":"#/definitions/action"},
+      "minItems": 1
+    },
+    "action": {
+      "oneOf": [
+        {
+          "type":"object","additionalProperties":false,
+          "required":["op","actor","ball","rim","floor","sounds"],
+          "properties":{
+            "op":{"const":"court"},"actor":{"$ref":"#/definitions/key"},"ball":{"$ref":"#/definitions/key"},
+            "rim":{"$ref":"#/definitions/point"},"floor":{"$ref":"#/definitions/int"},"opposite":{"$ref":"#/definitions/point"},
+            "resting":{"$ref":"#/definitions/point"},
+            "score":{"type":"array","minItems":2,"maxItems":2,"items":{"$ref":"#/definitions/int"}},
+            "sounds":{"type":"object","additionalProperties":false,"required":["pass","bounce","rim","net","cheer"],
+              "properties":{"pass":{"$ref":"#/definitions/voice"},"bounce":{"$ref":"#/definitions/voice"},"rim":{"$ref":"#/definitions/voice"},
+                "net":{"$ref":"#/definitions/voice"},"cheer":{"$ref":"#/definitions/voice"}}}
+          }
+        },
+        {
+          "type":"object","additionalProperties":false,
+          "required":["op","actor","ms"],
+          "properties":{
+            "op":{"const":"basketShot"},"actor":{"$ref":"#/definitions/key"},"ms":{"$ref":"#/definitions/ms"},
+            "clip":{"$ref":"#/definitions/key"},"play":{"enum":["practice","match"]},"alternate":{"$ref":"#/definitions/key"},
+            "recover":{"$ref":"#/definitions/key"},
+            "award":{"enum":[1,2]},"side":{"enum":[0,1]},"result":{"enum":["hit","miss"]},"final":{"type":"boolean"},"park":{"type":"boolean"}
+          }
+        },
+        {
+          "type":"object","additionalProperties":false,
+          "required":["op","actor","to","ms"],"properties":{
+            "op":{"const":"basketPass"},"actor":{"$ref":"#/definitions/key"},"to":{"$ref":"#/definitions/key"},
+            "ms":{"$ref":"#/definitions/ms"},"prompt":{"type":"boolean"}
+          }
+        },
+        {
+          "type":"object","additionalProperties":false,"required":["op","text","ms"],
+          "properties":{"op":{"const":"photo"},"text":{"$ref":"#/definitions/str"},"ms":{"$ref":"#/definitions/ms"}}
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "location"
+            },
+            "name": {"$ref":"#/definitions/key"},
+            "x": {"$ref":"#/definitions/int"},
+            "y": {"$ref":"#/definitions/int"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "name",
+            "x",
+            "y"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "show"
+            },
+            "base": {"type":"boolean"},
+            "actor": {"$ref":"#/definitions/key"},
+            "x": {"$ref":"#/definitions/int"},
+            "y": {"$ref":"#/definitions/int"},
+            "dir": {"$ref":"#/definitions/dir"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "actor",
+            "x",
+            "y",
+            "dir"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "move"
+            },
+            "clip": {"$ref":"#/definitions/key"},
+            "actor": {"$ref":"#/definitions/key"},
+            "x": {"$ref":"#/definitions/int"},
+            "y": {"$ref":"#/definitions/int"},
+            "ms": {"$ref":"#/definitions/ms"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "actor",
+            "x",
+            "y",
+            "ms"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "face"
+            },
+            "actor": {"$ref":"#/definitions/key"},
+            "dir": {"$ref":"#/definitions/dir"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "actor",
+            "dir"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "hide"
+            },
+            "actor": {"$ref":"#/definitions/key"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "actor"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "camera"
+            },
+            "zoom": {
+              "type": "integer",
+              "minimum": 50,
+              "maximum": 200
+            },
+            "x": {"$ref":"#/definitions/int"},
+            "y": {"$ref":"#/definitions/int"},
+            "ms": {"$ref":"#/definitions/ms"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "x",
+            "y",
+            "ms"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "animate"
+            },
+            "fps": {"type":"integer","minimum":1,"maximum":24},
+            "hold": {
+              "type": "boolean"
+            },
+            "actor": {"$ref":"#/definitions/key"},
+            "name": {"$ref":"#/definitions/key"},
+            "ms": {"$ref":"#/definitions/ms"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "actor",
+            "name",
+            "ms"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "item"
+            },
+            "name": {"$ref":"#/definitions/key"},
+            "x": {"$ref":"#/definitions/int"},
+            "y": {"$ref":"#/definitions/int"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "name",
+            "x",
+            "y"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "collect"
+            },
+            "actor": {"$ref":"#/definitions/key"},
+            "name": {"$ref":"#/definitions/key"},
+            "text": {"$ref":"#/definitions/str"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "actor",
+            "name",
+            "text"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "control"
+            },
+            "actor": {"$ref":"#/definitions/key"},
+            "text": {"$ref":"#/definitions/str"},
+            "area": {"$ref":"#/definitions/area"},
+            "goal": {"$ref":"#/definitions/point"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "actor",
+            "text"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "say"
+            },
+            "actor": {"$ref":"#/definitions/key"},
+            "text": {"$ref":"#/definitions/str"},
+            "voice": {"$ref":"#/definitions/voice"},
+            "bubble": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "actor",
+            "text"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "caption"
+            },
+            "text": {"$ref":"#/definitions/str"},
+            "voice": {"$ref":"#/definitions/voice"},
+            "speaker": {"$ref":"#/definitions/str"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "text"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "greet"
+            },
+            "text": {"$ref":"#/definitions/str"},
+            "voice": {"$ref":"#/definitions/voice"},
+            "closing": {"$ref":"#/definitions/str"},
+            "signature": {"$ref":"#/definitions/str"},
+            "badge": {"$ref":"#/definitions/key"},
+            "mark": {
+              "enum": ["wave","steam"]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "text"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "music"
+            },
+            "file": {"$ref":"#/definitions/voice"},
+            "optional": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "file"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "silence"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "op"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "fade"
+            },
+            "to": {
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "ms": {"$ref":"#/definitions/ms"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "to",
+            "ms"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "effect"
+            },
+            "to": {"$ref":"#/definitions/point"},
+            "color": {"type":"string","pattern":"^#[0-9a-fA-F]{6}$"},
+            "x": {"$ref":"#/definitions/int"},
+            "y": {"$ref":"#/definitions/int"},
+            "ms": {"$ref":"#/definitions/ms"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "x",
+            "y",
+            "ms"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "spark"
+            },
+            "actor": {"$ref":"#/definitions/key"},
+            "ms": {"$ref":"#/definitions/ms"},
+            "from": {"$ref":"#/definitions/point"},
+            "to": {"$ref":"#/definitions/point"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "actor",
+            "ms"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "light"
+            },
+            "actor": {"$ref":"#/definitions/key"},
+            "ms": {"$ref":"#/definitions/ms"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "actor",
+            "ms"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "wait"
+            },
+            "ms": {"$ref":"#/definitions/ms"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "ms"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "choice"
+            },
+            "answer": {"$ref":"#/definitions/int"},
+            "auto": {"type":"boolean"},
+            "text": {"$ref":"#/definitions/str"},
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "actions": {"$ref":"#/definitions/actions"},
+                  "feedback": {"$ref":"#/definitions/str"},
+                  "strength": {"type":"integer","minimum":0,"maximum":4}
+                },
+                "additionalProperties": false,
+                "required": [
+                  "label",
+                  "actions"
+                ]
+              },
+              "minItems": 2
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "text",
+            "options"
+          ]
+        },
+        {
+          "type":"object",
+          "properties":{
+            "op":{"const":"taskBoard"},
+            "people":{"type":"array","minItems":1,"maxItems":8,"items":{
+              "type":"object","additionalProperties":false,"required":["actor","label","icon"],
+              "properties":{"actor":{"$ref":"#/definitions/key"},"label":{"$ref":"#/definitions/str"},"icon":{"$ref":"#/definitions/key"}}
+            }},
+            "tasks":{"type":"array","minItems":1,"maxItems":8,"items":{
+              "type":"object","additionalProperties":false,"required":["id","actor","text","icon","actions"],
+              "properties":{"id":{"$ref":"#/definitions/key"},"actor":{"$ref":"#/definitions/key"},"text":{"$ref":"#/definitions/str"},
+                "icon":{"$ref":"#/definitions/key"},"actions":{"$ref":"#/definitions/actions"}}
+            }}
+          },
+          "required":["op","people","tasks"],
+          "additionalProperties":false
+        },
+        {
+          "type":"object","properties":{"op":{"const":"planView"},"view":{"enum":["work","review","hide"]}},
+          "required":["op","view"],"additionalProperties":false
+        },
+        {
+          "type":"object","properties":{"op":{"const":"planNote"},"id":{"$ref":"#/definitions/key"},"text":{"$ref":"#/definitions/str"},"ms":{"$ref":"#/definitions/ms"}},
+          "required":["op","id","text","ms"],"additionalProperties":false
+        },
+        {
+          "type":"object","properties":{"op":{"const":"planStatus"},"id":{"$ref":"#/definitions/key"},"status":{"enum":["done","later"]},"ms":{"$ref":"#/definitions/ms"}},
+          "required":["op","id","status","ms"],"additionalProperties":false
+        },
+        {
+          "type":"object","properties":{"op":{"const":"breath"},"x":{"$ref":"#/definitions/int"},"y":{"$ref":"#/definitions/int"},"ms":{"$ref":"#/definitions/ms"}},
+          "required":["op","x","y","ms"],"additionalProperties":false
+        },
+        {
+          "type":"object",
+          "properties":{
+            "op":{"const":"board"},
+            "mode":{"enum":["setup","play","victory","pack"]},
+            "actor":{"$ref":"#/definitions/key"},
+            "image":{"$ref":"#/definitions/key"},
+            "clip":{"$ref":"#/definitions/key"},
+            "die":{"$ref":"#/definitions/key"},
+            "box":{"$ref":"#/definitions/key"},
+            "sounds":{
+              "type":"object",
+              "properties":{
+                "roll":{"$ref":"#/definitions/voice"},
+                "step":{"$ref":"#/definitions/voice"},
+                "card":{"$ref":"#/definitions/voice"},
+                "win":{"$ref":"#/definitions/voice"}
+              },
+              "required":["roll","step","card","win"],
+              "additionalProperties":false
+            }
+          },
+          "required":["op","mode","actor","image","clip","die","box","sounds"],
+          "additionalProperties":false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {"const":"sound"},
+            "file": {"$ref":"#/definitions/voice"}
+          },
+          "required": ["op","file"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {"const":"weather"},
+            "intensity": {"type":"integer","minimum":0,"maximum":100},
+            "ms": {"$ref":"#/definitions/ms"}
+          },
+          "required": ["op","intensity","ms"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {"const":"order"},
+            "text": {"$ref":"#/definitions/str"},
+            "labels": {"type":"array","minItems":2,"maxItems":5,"items":{"$ref":"#/definitions/str"}},
+            "correct": {"type":"array","minItems":2,"maxItems":5,"items":{"type":"integer","minimum":0,"maximum":4}},
+            "retry": {"$ref":"#/definitions/str"},
+            "confirm": {"$ref":"#/definitions/str"}
+          },
+          "additionalProperties": false,
+          "required": ["op","text","labels","correct","retry","confirm"]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {"const":"label"},
+            "color": {"type":"string","pattern":"^#[0-9a-fA-F]{6}$"},
+            "foreground": {"type":"boolean"},
+            "text": {"$ref":"#/definitions/str"},
+            "ms": {"$ref":"#/definitions/ms"},
+            "x": {"$ref":"#/definitions/int"},
+            "y": {"$ref":"#/definitions/int"},
+            "size": {"type":"integer","minimum":5,"maximum":24}
+          },
+          "additionalProperties": false,
+          "required": ["op","text","x","y","size"]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "sequence"
+            },
+            "actions": {"$ref":"#/definitions/actions"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "actions"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "parallel"
+            },
+            "sync": {
+              "const": "voice"
+            },
+            "actions": {"$ref":"#/definitions/actions"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "actions"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "gather"
+            },
+            "mode": {"enum":["interview","conversation","signs"]},
+            "landmarks": {
+              "type":"array","minItems":2,"maxItems":6,
+              "items": {
+                "type":"object","additionalProperties":false,
+                "required":["x","y","icon","label"],
+                "properties": {
+                  "x":{"$ref":"#/definitions/int"},
+                  "y":{"$ref":"#/definitions/int"},
+                  "icon":{"$ref":"#/definitions/key"},
+                  "label":{"$ref":"#/definitions/str"}
+                }
+              }
+            },
+            "highlight": {"type":"boolean"},
+            "source": {"const":"item"},
+            "actor": {"$ref":"#/definitions/key"},
+            "name": {"$ref":"#/definitions/key"},
+            "points": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "x": {"$ref":"#/definitions/int"},
+                  "y": {"$ref":"#/definitions/int"},
+                  "recipient": {"$ref":"#/definitions/key"},
+                  "icon": {"$ref":"#/definitions/key"},
+                  "label": {"$ref":"#/definitions/str"},
+                  "actions": {"$ref":"#/definitions/actions"}
+                },
+                "required": ["x","y"],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 30
+            },
+            "text": {"$ref":"#/definitions/str"},
+            "confirm": {"$ref":"#/definitions/str"},
+            "area": {"$ref":"#/definitions/area"}
+          },
+          "required": [
+            "op",
+            "actor",
+            "points",
+            "text",
+            "confirm",
+            "area"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "prop"
+            },
+            "depth": {"$ref":"#/definitions/int"},
+            "angle": {"type":"integer","minimum":-360,"maximum":360},
+            "foreground": {"type":"boolean"},
+            "height": {"type":"integer","minimum":1,"maximum":640},
+            "actor": {"$ref":"#/definitions/key"},
+            "id": {"$ref":"#/definitions/key"},
+            "name": {"$ref":"#/definitions/key"},
+            "x": {"$ref":"#/definitions/int"},
+            "y": {"$ref":"#/definitions/int"},
+            "ms": {"$ref":"#/definitions/ms"},
+            "opacity": {
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "id",
+            "name",
+            "x",
+            "y"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "passerby"
+            },
+            "name": {"$ref":"#/definitions/key"},
+            "from": {"$ref":"#/definitions/point"},
+            "stop": {"$ref":"#/definitions/point"},
+            "to": {"$ref":"#/definitions/point"},
+            "ms": {"$ref":"#/definitions/ms"}
+          },
+          "required": [
+            "op",
+            "name",
+            "from",
+            "stop",
+            "to",
+            "ms"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "companion"
+            },
+            "actor": {"$ref":"#/definitions/key"},
+            "name": {"$ref":"#/definitions/key"},
+            "source": {
+              "enum": [
+                "item",
+                "image",
+                "walk"
+              ]
+            },
+            "x": {"$ref":"#/definitions/int"},
+            "y": {"$ref":"#/definitions/int"},
+            "height": {
+              "type": "integer",
+              "minimum": 8,
+              "maximum": 64
+            },
+            "dir": {"$ref":"#/definitions/dir"},
+            "follow": {"$ref":"#/definitions/key"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "actor",
+            "name",
+            "source",
+            "x",
+            "y",
+            "height"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {"const":"steam"},
+            "x": {"$ref":"#/definitions/int"},
+            "y": {"$ref":"#/definitions/int"}
+          },
+          "required": ["op","x","y"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {"const":"lantern"},
+            "x": {"$ref":"#/definitions/int"},
+            "y": {"$ref":"#/definitions/int"},
+            "radius": {"type":"integer","minimum":4,"maximum":96},
+            "ms": {"$ref":"#/definitions/ms"}
+          },
+          "required": ["op","x","y","radius","ms"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "react"
+            },
+            "actor": {"$ref":"#/definitions/key"},
+            "kind": {
+              "enum": [
+                "scan",
+                "thinking",
+                "question",
+                "wave",
+                "joy",
+                "thanks",
+                "music"
+              ]
+            },
+            "ms": {"$ref":"#/definitions/ms"},
+            "target": {"$ref":"#/definitions/point"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "actor",
+            "kind",
+            "ms"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "vehicle"
+            },
+            "name": {
+              "const": "electric_bus"
+            },
+            "powered": {
+              "type": "boolean"
+            },
+            "x": {"$ref":"#/definitions/int"},
+            "y": {"$ref":"#/definitions/int"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "name",
+            "powered",
+            "x",
+            "y"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "vehicleState"
+            },
+            "state": {
+              "enum": [
+                "power",
+                "open",
+                "close"
+              ]
+            },
+            "ms": {"$ref":"#/definitions/ms"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "state",
+            "ms"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "depart"
+            },
+            "distance": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2000
+            },
+            "ms": {"$ref":"#/definitions/ms"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "distance",
+            "ms"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "modules"
+            },
+            "actor": {"$ref":"#/definitions/key"},
+            "text": {"$ref":"#/definitions/str"},
+            "labels": {
+              "type": "array",
+              "items": {"$ref":"#/definitions/str"},
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "points": {
+              "type": "array",
+              "items": {"$ref":"#/definitions/point"},
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "actor",
+            "text",
+            "labels",
+            "points"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "sendSpark"
+            },
+            "to": {"$ref":"#/definitions/point"},
+            "ms": {"$ref":"#/definitions/ms"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "to",
+            "ms"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {"const":"rotate"},
+            "id": {"$ref":"#/definitions/key"},
+            "by": {"type":"integer","minimum":-3600,"maximum":3600},
+            "ms": {"$ref":"#/definitions/ms"}
+          },
+          "additionalProperties": false,
+          "required": ["op","id","by","ms"]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "opacity"
+            },
+            "id": {"$ref":"#/definitions/key"},
+            "to": {
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "ms": {"$ref":"#/definitions/ms"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "id",
+            "to",
+            "ms"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "cutaway"
+            },
+            "name": {"$ref":"#/definitions/key"},
+            "ms": {"$ref":"#/definitions/ms"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "name",
+            "ms"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "notice"
+            },
+            "text": {"$ref":"#/definitions/str"},
+            "ms": {"$ref":"#/definitions/ms"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "text",
+            "ms"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "assign"
+            },
+            "people": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 6,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "actor": {"$ref":"#/definitions/key"},
+                  "label": {"$ref":"#/definitions/str"}
+                },
+                "additionalProperties": false,
+                "required": [
+                  "actor",
+                  "label"
+                ]
+              }
+            },
+            "tasks": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 6,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "actor": {"$ref":"#/definitions/key"},
+                  "text": {"$ref":"#/definitions/str"},
+                  "actions": {"$ref":"#/definitions/actions"}
+                },
+                "additionalProperties": false,
+                "required": [
+                  "actor",
+                  "text",
+                  "actions"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "people",
+            "tasks"
+          ]
+        }
+      ]
+    },
+    "point": {
+      "type": "object",
+      "properties": {
+        "x": {"$ref":"#/definitions/int"},
+        "y": {"$ref":"#/definitions/int"}
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    "area": {
+      "type": "object",
+      "properties": {
+        "minX": {"$ref":"#/definitions/int"},
+        "minY": {"$ref":"#/definitions/int"},
+        "maxX": {"$ref":"#/definitions/int"},
+        "maxY": {"$ref":"#/definitions/int"}
+      },
+      "required": [
+        "minX",
+        "minY",
+        "maxX",
+        "maxY"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

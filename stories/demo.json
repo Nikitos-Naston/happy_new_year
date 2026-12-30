@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "id": "demo",
+  "title": "Зимняя история",
+  "hero": "01_khvostov",
+  "scenes": [
+    {
+      "id": "arrival",
+      "next": "adventure",
+      "actions": [
+        {
+          "op": "location",
+          "name": "alley",
+          "x": 581,
+          "y": 311
+        },
+        {
+          "op": "show",
+          "actor": "hero",
+          "x": 556,
+          "y": 340,
+          "dir": 2
+        },
+        {
+          "op": "show",
+          "actor": "narrator",
+          "x": 606,
+          "y": 338,
+          "dir": 1
+        },
+        {
+          "op": "fade",
+          "to": 0,
+          "ms": 550
+        },
+        {
+          "op": "parallel",
+          "actions": [
+            {
+              "op": "move",
+              "actor": "hero",
+              "x": 577,
+              "y": 340,
+              "ms": 1300
+            },
+            {
+              "op": "camera",
+              "x": 590,
+              "y": 313,
+              "ms": 1400
+            }
+          ]
+        },
+        {
+          "op": "say",
+          "actor": "narrator",
+          "text": "На скамейке кто-то забыл книгу. Успеем спасти её от снега?",
+          "voice": "demo/arrival.mp3"
+        }
+      ]
+    },
+    {
+      "id": "adventure",
+      "next": "deed",
+      "actions": [
+        {
+          "op": "location",
+          "name": "alley",
+          "x": 581,
+          "y": 311
+        },
+        {
+          "op": "show",
+          "actor": "hero",
+          "x": 575,
+          "y": 340,
+          "dir": 2
+        },
+        {
+          "op": "show",
+          "actor": "narrator",
+          "x": 552,
+          "y": 341,
+          "dir": 2
+        },
+        {
+          "op": "item",
+          "name": "book",
+          "x": 605,
+          "y": 298
+        },
+        {
+          "op": "choice",
+          "text": "Как помочь?",
+          "options": [
+            {
+              "label": "Стряхнуть снег",
+              "actions": [
+                {
+                  "op": "effect",
+                  "x": 605,
+                  "y": 298,
+                  "ms": 850
+                },
+                {
+                  "op": "caption",
+                  "text": "Снежинки разлетелись!"
+                }
+              ]
+            },
+            {
+              "label": "Укрыть книгу",
+              "actions": [
+                {
+                  "op": "face",
+                  "actor": "hero",
+                  "dir": 3
+                },
+                {
+                  "op": "caption",
+                  "text": "Найдём для неё сухое место."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deed",
+      "next": "spark",
+      "actions": [
+        {
+          "op": "location",
+          "name": "alley",
+          "x": 588,
+          "y": 312
+        },
+        {
+          "op": "show",
+          "actor": "hero",
+          "x": 570,
+          "y": 340,
+          "dir": 2
+        },
+        {
+          "op": "item",
+          "name": "book",
+          "x": 605,
+          "y": 298
+        },
+        {
+          "op": "collect",
+          "actor": "hero",
+          "name": "book",
+          "text": "Подойди к скамейке или коснись книги."
+        },
+        {
+          "op": "effect",
+          "x": 605,
+          "y": 298,
+          "ms": 850
+        },
+        {
+          "op": "caption",
+          "text": "Книга в тепле. Теперь её можно вернуть хозяину."
+        }
+      ]
+    },
+    {
+      "id": "spark",
+      "next": "finale",
+      "actions": [
+        {
+          "op": "location",
+          "name": "alley",
+          "x": 588,
+          "y": 312
+        },
+        {
+          "op": "show",
+          "actor": "hero",
+          "x": 590,
+          "y": 333,
+          "dir": 0
+        },
+        {
+          "op": "spark",
+          "actor": "hero",
+          "ms": 1700
+        },
+        {
+          "op": "caption",
+          "text": "Смотри, искра! Она летит к ёлке."
+        },
+        {
+          "op": "fade",
+          "to": 1,
+          "ms": 550
+        }
+      ]
+    },
+    {
+      "id": "greeting",
+      "next": null,
+      "actions": [
+        {
+          "op": "location",
+          "name": "plaza",
+          "x": 410,
+          "y": 285
+        },
+        {
+          "op": "show",
+          "actor": "hero",
+          "x": 418,
+          "y": 336,
+          "dir": 0
+        },
+        {
+          "op": "show",
+          "actor": "narrator",
+          "x": 441,
+          "y": 336,
+          "dir": 0
+        },
+        {
+          "op": "greet",
+          "text": "С Новым годом! Пусть рядом всегда будут те, кто замечает маленькие добрые дела.",
+          "voice": "demo/greeting.mp3"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111c3b">
+  <title>Hello, Kind World!</title>
+  <link rel="stylesheet" href="./src/story/movie.css">
+</head>
+<body>
+  <main id="screen" aria-label="Зимний город"></main>
+  <canvas id="cover" aria-hidden="true"></canvas>
+  <div id="snowfall" aria-hidden="true"></div>
+  <div id="stormfall" aria-hidden="true"></div>
+  <div id="items"></div>
+  <aside id="fieldNotes" aria-label="Блокнот наблюдений" hidden></aside>
+  <output id="progress" aria-live="polite" hidden></output>
+  <div id="curtain"></div>
+  <div id="cutaway" hidden></div>
+  <section id="boardPlay" aria-label="Путь к звезде" hidden></section>
+  <section id="festivalPlan" aria-label="Фестивальная доска" hidden></section>
+  <output id="courtScore" aria-label="Счёт матча" aria-live="polite" hidden></output>
+  <section id="courtControls" aria-label="Управление баскетболом" hidden></section>
+  <figure id="teamPhoto" hidden><div><canvas aria-label="Снимок команды"></canvas><figcaption></figcaption></div></figure>
+  <output id="movieNotice" aria-live="polite" hidden></output>
+  <div id="bubble" role="status" hidden></div>
+  <section id="modules" class="panel" aria-labelledby="moduleTitle" hidden>
+    <header><b id="moduleTitle"></b><output id="moduleCount" aria-live="polite"></output>
+      <button id="skipModules">Пропустить</button></header>
+    <div id="moduleButtons"></div>
+  </section>
+  <h2 id="storyTitle" aria-live="polite" hidden></h2>
+  <section id="welcome">
+    <div class="title">
+      <h1 aria-label="Hello, Kind World!"><canvas id="wordmark"></canvas></h1>
+      <p id="note" role="status">Зажигаем огоньки…</p>
+      <button id="begin" class="gold" hidden>Начать приключение</button>
+    </div>
+  </section>
+  <div id="toolbar" hidden>
+    <details id="audioSettings">
+      <summary>Звук</summary>
+      <div class="audio-controls panel">
+        <button id="sound" aria-pressed="true">Музыка включена</button>
+        <label>Музыка <input id="musicLevel" type="range" min="0" max="100" value="35"></label>
+        <label>Эффекты <input id="effectsLevel" type="range" min="0" max="100" value="72"></label>
+      </div>
+    </details>
+    <button id="replay">Сначала</button>
+  </div>
+  <section id="subtitles" class="panel" hidden>
+    <div aria-live="polite"><b id="speaker"></b><span id="line"></span></div>
+    <div id="answers"></div>
+  </section>
+  <section id="signWorkshop" class="panel" aria-label="Указатель ярмарки" hidden></section>
+  <div id="pad" hidden aria-label="Движение">
+    <button data-step="3" aria-label="Вверх">▲</button>
+    <button data-step="1" aria-label="Влево">◀</button>
+    <button data-step="2" aria-label="Вправо">▶</button>
+    <button data-step="0" aria-label="Вниз">▼</button>
+  </div>
+  <section id="end" class="panel" hidden>
+    <div class="stars">✦　✦　✦</div>
+    <span id="greetingWave" aria-hidden="true" hidden></span>
+    <span id="greetingBadge" aria-hidden="true" hidden><img alt=""></span>
+    <p id="message" aria-live="polite"></p><b id="closing" hidden></b><b id="signature">Никита Стась</b>
+    <small id="greetingPage" hidden></small>
+    <button id="continueStory" class="gold" hidden>Дальше</button>
+    <button class="gold" id="again">Смотреть ещё раз</button>
+  </section>
+  <section id="closingLetter" class="panel" aria-label="Общее послание" hidden>
+    <p id="letterText" aria-live="polite"></p>
+    <small id="letterPage"></small><button id="continueLetter">Дальше</button>
+  </section>
+  <section id="postcard" aria-label="Новогодняя открытка" hidden>
+    <div id="postcardPicture" role="img" aria-label="Вся команда у ёлки. С Новым 2027 годом! Hello, Kind World!"></div>
+    <div id="postcardActions" hidden>
+      <a id="savePostcard" download="hello-kind-world-2027.png">Сохранить фотографию</a>
+      <a id="openPostcard" target="_blank" rel="noopener">Открыть PNG</a>
+      <button id="watchAgain">Посмотреть ещё раз</button>
+      <p>Сделано с теплом и немножко с помощью кода<br>Никита Стас</p>
+    </div>
+  </section>
+  <script type="module" src="./src/story/main.ts"></script>
+</body>
+</html>

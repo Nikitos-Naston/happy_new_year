@@ -1,0 +1,114 @@
+[
+  {
+    "id": "story-01",
+    "hero": "01_khvostov",
+    "publicId": "amber-post",
+    "localPreview": true,
+    "lamp": 1,
+    "status": "draft"
+  },
+  {
+    "id": "story-02",
+    "hero": "02_snurinitsyn",
+    "publicId": "silver-moon",
+    "localPreview": true,
+    "lamp": 2,
+    "status": "draft"
+  },
+  {
+    "id": "story-03",
+    "hero": "03_vereshchagin",
+    "publicId": "cocoa-night",
+    "localPreview": true,
+    "lamp": 3,
+    "status": "draft"
+  },
+  {
+    "id": "story-04",
+    "hero": "04_dyakova",
+    "publicId": "winter-lace",
+    "localPreview": true,
+    "lamp": 4,
+    "status": "draft"
+  },
+  {
+    "id": "story-05",
+    "hero": "05_tsybulnikov",
+    "publicId": "snow-trail",
+    "localPreview": true,
+    "lamp": 5,
+    "status": "draft"
+  },
+  {
+    "id": "story-06",
+    "hero": "06_legachev",
+    "publicId": "small-comet",
+    "localPreview": true,
+    "lamp": 6,
+    "status": "draft"
+  },
+  {
+    "id": "story-07",
+    "hero": "07_khisamov",
+    "publicId": "misty-pine",
+    "localPreview": true,
+    "lamp": 7,
+    "status": "draft"
+  },
+  {
+    "id": "story-08",
+    "hero": "08_grigoriev",
+    "publicId": "warm-lantern",
+    "localPreview": true,
+    "lamp": 8,
+    "status": "draft"
+  },
+  {
+    "id": "story-09",
+    "hero": "09_zhurmilov",
+    "publicId": "blue-scarf",
+    "localPreview": true,
+    "lamp": 9,
+    "status": "draft"
+  },
+  {
+    "id": "story-10",
+    "hero": "10_verminsky",
+    "publicId": "star-bridge",
+    "localPreview": true,
+    "lamp": 10,
+    "status": "draft"
+  },
+  {
+    "id": "story-11",
+    "hero": "11_shakirov",
+    "publicId": "snowy-path",
+    "localPreview": true,
+    "lamp": 11,
+    "status": "draft"
+  },
+  {
+    "id": "story-12",
+    "hero": "12_pustovit",
+    "publicId": "frost-bell",
+    "localPreview": true,
+    "lamp": 12,
+    "status": "draft"
+  },
+  {
+    "id": "story-13",
+    "hero": "13_petrova",
+    "publicId": "pine-glow",
+    "lamp": 13,
+    "status": "draft",
+    "localPreview": true
+  },
+  {
+    "id": "story-14",
+    "hero": "14_morozov",
+    "publicId": "northern-sky",
+    "lamp": 14,
+    "status": "draft",
+    "localPreview": true
+  }
+]

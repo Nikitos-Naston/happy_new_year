@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "id": "story-01",
+  "title": "Дорога к звёздам",
+  "hero": "01_khvostov",
+  "scenes": [
+    {"id":"arrival","next":"adventure","actions":[
+      {"op":"location","name":"mountain_trail","x":587,"y":522},
+      {"op":"prop","id":"bridge","name":"bridge_broken","x":480,"y":178},
+      {"op":"show","actor":"hero","x":572,"y":532,"dir":2},
+      {"op":"fade","to":0,"ms":950},
+      {"op":"wait","ms":1250},
+      {"op":"face","actor":"hero","dir":3},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"В этот зимний вечер Саша решил отправиться в небольшое путешествие. Ведь где-то там, за заснеженными деревьями, открывался один из самых красивых видов на город","voice":"personal/01_khvostov/01_arrival.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":510,"y":450,"ms":3600,"zoom":75},
+          {"op":"camera","x":466,"y":381,"ms":2150,"zoom":70},
+          {"op":"camera","x":578,"y":519,"ms":4300,"zoom":100}
+        ]}
+      ]},
+      {"op":"wait","ms":950},
+      {"op":"fade","to":1,"ms":650}
+    ]},
+    {"id":"adventure","next":"deed","actions":[
+      {"op":"location","name":"mountain_trail","x":578,"y":519},
+      {"op":"prop","id":"bridge","name":"bridge_broken","x":480,"y":178},
+      {"op":"show","actor":"hero","x":572,"y":532,"dir":3},
+      {"op":"fade","to":0,"ms":650},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"Дорога вела всё дальше от шума и городской суеты. Вокруг была только тишина, снег и предвкушение чего-то красивого","voice":"personal/01_khvostov/02_adventure.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"hero","x":493,"y":514,"ms":1750},
+          {"op":"move","actor":"hero","x":426,"y":471,"ms":1600},
+          {"op":"move","actor":"hero","x":445,"y":412,"ms":1500},
+          {"op":"move","actor":"hero","x":503,"y":360,"ms":1550},
+          {"op":"move","actor":"hero","x":480,"y":327,"ms":1050}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":503,"y":490,"ms":1750,"zoom":80},
+          {"op":"camera","x":430,"y":449,"ms":1600,"zoom":66},
+          {"op":"camera","x":445,"y":390,"ms":1500},
+          {"op":"camera","x":498,"y":340,"ms":1550,"zoom":78},
+          {"op":"camera","x":480,"y":296,"ms":1050,"zoom":100}
+        ]}
+      ]},
+      {"op":"control","actor":"hero","text":"Иди вверх по тропе к мосту","goal":{"x":480,"y":240},"area":{"minX":430,"maxX":530,"minY":228,"maxY":355}},
+      {"op":"parallel","actions":[
+        {"op":"move","actor":"hero","x":480,"y":241,"ms":1400},
+        {"op":"camera","x":480,"y":211,"ms":1400}
+      ]},
+      {"op":"face","actor":"hero","dir":3},
+      {"op":"wait","ms":650},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"Но на пути оказался старый повреждённый мост. Можно было просто обойти его и двигаться дальше. Но если уж делать, то делать нормально =)","voice":"personal/01_khvostov/03_obstacle.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":480,"y":192,"ms":2200,"zoom":92},
+          {"op":"camera","x":784,"y":258,"ms":2500,"zoom":70},
+          {"op":"wait","ms":650},
+          {"op":"camera","x":480,"y":212,"ms":3100,"zoom":100}
+        ]}
+      ]},
+      {"op":"fade","to":1,"ms":650}
+    ]},
+    {"id":"deed","next":"spark","actions":[
+      {"op":"location","name":"mountain_trail","x":480,"y":212},
+      {"op":"prop","id":"bridge","name":"bridge_broken","x":480,"y":178},
+      {"op":"show","actor":"hero","x":480,"y":241,"dir":3},
+      {"op":"fade","to":0,"ms":650},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"Поэтому Саша решил немного задержаться и восстановить мост, чтобы следующие путешественники тоже смогли пройти этой дорогой","voice":"personal/01_khvostov/04_deed.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":480,"y":194,"ms":3650,"zoom":112},
+          {"op":"camera","x":480,"y":249,"ms":4100,"zoom":100}
+        ]}
+      ]},
+      {"op":"gather","actor":"hero","name":"wood_plank","points":[{"x":435,"y":231},{"x":524,"y":236},{"x":478,"y":279}],"area":{"minX":424,"maxX":537,"minY":226,"maxY":292},"text":"Собери доски","confirm":"Восстановить мост"},
+      {"op":"parallel","actions":[
+        {"op":"camera","x":480,"y":192,"ms":1200,"zoom":115},
+        {"op":"move","actor":"hero","x":480,"y":213,"ms":1200}
+      ]},
+      {"op":"face","actor":"hero","dir":3},
+      {"op":"parallel","actions":[
+        {"op":"prop","id":"bridge","name":"bridge_repaired","x":480,"y":178,"ms":2400,"actor":"hero"},
+        {"op":"sequence","actions":[
+          {"op":"wait","ms":760},
+          {"op":"effect","x":480,"y":190,"ms":680},
+          {"op":"effect","x":480,"y":178,"ms":680},
+          {"op":"effect","x":480,"y":167,"ms":680}
+        ]}
+      ]},
+      {"op":"wait","ms":1100},
+      {"op":"parallel","actions":[
+        {"op":"move","actor":"hero","x":480,"y":123,"ms":2450},
+        {"op":"camera","x":480,"y":172,"ms":2450,"zoom":92}
+      ]},
+      {"op":"move","actor":"hero","x":449,"y":123,"ms":770},
+      {"op":"move","actor":"hero","x":449,"y":141,"ms":530},
+      {"op":"face","actor":"hero","dir":2},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"Вскоре по тропе прошли другие люди. Возможно, они никогда не узнают, кто восстановил этот мост. Но разве это так важно?","voice":"personal/01_khvostov/05_result.m4a"},
+        {"op":"passerby","name":"wanderer","from":{"x":480,"y":340},"stop":{"x":480,"y":140},"to":{"x":480,"y":25},"ms":7700},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":469,"y":167,"ms":3550},
+          {"op":"camera","x":465,"y":142,"ms":1740,"zoom":109},
+          {"op":"camera","x":454,"y":123,"ms":2410,"zoom":100}
+        ]}
+      ]},
+      {"op":"spark","actor":"hero","ms":1900},
+      {"op":"wait","ms":1100},
+      {"op":"fade","to":1,"ms":950}
+    ]},
+    {"id":"spark","next":"finale","actions":[
+      {"op":"location","name":"mountain_overlook","x":252,"y":240},
+      {"op":"show","actor":"hero","x":268,"y":291,"dir":3},
+      {"op":"camera","x":252,"y":240,"ms":0,"zoom":158},
+      {"op":"parallel","actions":[
+        {"op":"fade","to":0,"ms":1200},
+        {"op":"move","actor":"hero","x":240,"y":253,"ms":1750}
+      ]},
+      {"op":"face","actor":"hero","dir":3},
+      {"op":"wait","ms":1100},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"Иногда самое прекрасное в путешествии — не только то, что мы увидели, но и то хорошее, что оставили после себя","voice":"personal/01_khvostov/06_view.m4a"},
+        {"op":"camera","x":240,"y":145,"ms":7300,"zoom":78}
+      ]},
+      {"op":"wait","ms":4300},
+      {"op":"spark","actor":"hero","to":{"x":268,"y":158},"ms":2850},
+      {"op":"wait","ms":650},
+      {"op":"fade","to":1,"ms":1200}
+    ]},
+    {"id":"greeting","next":null,"actions":[
+      {"op":"location","name":"plaza","x":414,"y":272},
+      {"op":"show","actor":"hero","x":418,"y":336,"dir":0},
+      {"op":"show","actor":"narrator","x":441,"y":336,"dir":0},
+      {"op":"greet","text":"Саша, поздравляю тебя с Новым годом! Хочу пожелать тебе побольше пройденных километров по красивым местам, хорошей музыки в дороге, интересных приключений и моментов, которые захочется запомнить. Пусть удовольствие приносит не только конечная точка, но и сама дорога. С Новым годом!","voice":"personal/01_khvostov/07_greeting.m4a","closing":"С Новым 2027 годом, Саша! =)","signature":"Твой коллега, Никита."}
+    ]}
+  ]
+}

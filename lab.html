@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hello, Kind World! · Лаборатория</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <main id="game" aria-label="Зимняя площадь"></main>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div id="status" role="status">Засыпаем город снегом…</div>
+  <header>
+    <div class="panel player">
+      <div class="portrait"><img id="face" alt=""></div>
+      <div class="details" aria-live="polite">
+        <strong id="name"></strong>
+        <span id="role"></span>
+        <div class="switch">
+          <button id="prev" aria-label="Предыдущий персонаж" title="Предыдущий (Q)">◀</button>
+          <b id="count"></b>
+          <button id="next" aria-label="Следующий персонаж" title="Следующий (E)">▶</button>
+        </div>
+      </div>
+    </div>
+    <nav>
+      <button class="panel" id="weather" aria-pressed="true" title="Снег" aria-label="Снег">
+        <svg viewBox="0 0 24 24"><path id="axis" d="M12 1V23 M8 4L12 8 16 4 M8 20L12 16 16 20"/><use href="#axis" transform="rotate(60 12 12)"/><use href="#axis" transform="rotate(120 12 12)"/></svg>
+      </button>
+      <button class="panel" id="inspect" aria-label="Просмотр спрайтов" title="Просмотр спрайтов">
+        <svg viewBox="0 0 24 24"><path d="M2 2H10V10H2Z M14 2H22V10H14Z M2 14H10V22H2Z M14 14H22V22H14Z"/></svg>
+        <span>Спрайты</span>
+      </button>
+    </nav>
+  </header>
+  <footer class="panel"><kbd>WASD</kbd> / <kbd>↑←↓→</kbd> Ходьба <i></i> <kbd>Q</kbd> <kbd>E</kbd> Персонаж</footer>
+  <div id="pad" aria-label="Ходьба">
+    <button class="panel" data-dir="3" aria-label="Вверх">▲</button>
+    <button class="panel" data-dir="1" aria-label="Влево">◀</button>
+    <button class="panel" data-dir="2" aria-label="Вправо">▶</button>
+    <button class="panel" data-dir="0" aria-label="Вниз">▼</button>
+  </div>
+  <dialog class="panel" id="viewer" aria-labelledby="heading">
+    <div class="heading"><h1 id="heading">Просмотр спрайтов</h1><button id="close" aria-label="Закрыть">✕</button></div>
+    <div class="filters">
+      <select id="owner" aria-label="Персонаж или предметы"></select>
+      <select id="clip" aria-label="Лист"></select>
+    </div>
+    <div class="previews">
+      <div class="checker"><canvas id="grid" aria-label="Сетка кадров"></canvas></div>
+      <div class="checker"><canvas id="zoom" aria-label="Отдельный кадр"></canvas></div>
+    </div>
+    <div class="playbar">
+      <button id="back" aria-label="Кадр назад">◀</button>
+      <button id="play">Пауза</button>
+      <button id="forward" aria-label="Кадр вперёд">▶</button>
+      <select aria-label="Направление" id="row"></select>
+      <select aria-label="Скорость" id="speed"><option value="2">2 к/с</option><option value="4">4 к/с</option><option value="8" selected>8 к/с</option><option value="12">12 к/с</option></select>
+      <label id="quality"><input type="checkbox" id="logical"> Логический 1×</label>
+    </div>
+    <div id="info"></div>
+  </dialog>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

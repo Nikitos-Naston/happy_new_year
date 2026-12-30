@@ -1,0 +1,370 @@
+{
+  "version": 1,
+  "id": "story-03",
+  "hero": "03_vereshchagin",
+  "heroHeight": 36,
+  "title": "Алоха, прод!",
+  "scenes": [
+    {"id":"arrival","next":"adventure","actions":[
+      {"op":"location","name":"hawaiian_festival","x":233,"y":415},
+      {"op":"prop","id":"festival_lights","name":"festival_lights","x":480,"y":320,"opacity":1},
+      {"op":"prop","id":"festival_stage_lights","name":"festival_stage_lights","x":480,"y":320,"opacity":1},
+      {"op":"prop","id":"festival_bunting","name":"festival_bunting","x":480,"y":320,"opacity":1},
+      {"op":"show","actor":"hero","x":239,"y":479,"dir":3},
+      {"op":"companion","actor":"engineer","name":"festival_engineer","source":"walk","height":30,"x":404,"y":371},
+      {"op":"companion","actor":"musician","name":"festival_musician","source":"walk","height":30,"x":545,"y":363},
+      {"op":"companion","actor":"host","name":"festival_host","source":"walk","height":30,"x":593,"y":389},
+      {"op":"music","file":"personal/03_vereshchagin/festival.m4a","optional":true},
+      {"op":"fade","to":0,"ms":1000},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"В этом году в маленьком заснеженном городе решили устроить совершенно необычный Новый год. Немного Гавайев, немного сёрфинга и побольше праздничного настроения","voice":"personal/03_vereshchagin/01_arrival.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":231,"y":418,"ms":4600,"zoom":94},
+          {"op":"camera","x":482,"y":314,"ms":5720,"zoom":76}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"hero","x":335,"y":430,"ms":3300},
+          {"op":"move","actor":"hero","x":399,"y":397,"ms":2300},
+          {"op":"wait","ms":4720}
+        ]}
+      ]},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"Костя уже представлял, как наконец-то сможет немного отдохнуть. Всё было готово к открытию. Ну, почти всё","voice":"personal/03_vereshchagin/02_intro.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":396,"y":350,"ms":1950,"zoom":106},
+          {"op":"camera","x":514,"y":336,"ms":2900,"zoom":99},
+          {"op":"camera","x":477,"y":351,"ms":1680,"zoom":106}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"engineer","x":365,"y":352,"ms":2500},
+          {"op":"react","actor":"engineer","kind":"joy","ms":2100},
+          {"op":"move","actor":"engineer","x":404,"y":371,"ms":1930}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"musician","x":508,"y":349,"ms":2660},
+          {"op":"move","actor":"musician","x":545,"y":363,"ms":3870}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"host","x":647,"y":357,"ms":2600},
+          {"op":"move","actor":"host","x":593,"y":389,"ms":3930}
+        ]},
+        {"op":"move","actor":"hero","x":477,"y":392,"ms":6530}
+      ]},
+      {"op":"wait","ms":650},
+      {"op":"fade","to":1,"ms":670}
+    ]},
+    {"id":"adventure","next":"deed","actions":[
+      {"op":"location","name":"hawaiian_festival","x":477,"y":351},
+      {"op":"prop","id":"festival_lights","name":"festival_lights","x":480,"y":320,"opacity":1},
+      {"op":"prop","id":"festival_stage_lights","name":"festival_stage_lights","x":480,"y":320,"opacity":1},
+      {"op":"prop","id":"festival_bunting","name":"festival_bunting","x":480,"y":320,"opacity":1},
+      {"op":"show","actor":"hero","x":477,"y":392,"dir":3},
+      {"op":"companion","actor":"engineer","name":"festival_engineer","source":"walk","height":30,"x":404,"y":371},
+      {"op":"companion","actor":"musician","name":"festival_musician","source":"walk","height":30,"x":545,"y":363},
+      {"op":"companion","actor":"host","name":"festival_host","source":"walk","height":30,"x":593,"y":389},
+      {"op":"camera","x":477,"y":351,"ms":0,"zoom":106},
+      {"op":"fade","to":0,"ms":580},
+      {"op":"wait","ms":480},
+      {"op":"parallel","actions":[
+        {"op":"parallel","actions":[
+          {"op":"opacity","id":"festival_lights","to":0,"ms":360},
+          {"op":"opacity","id":"festival_stage_lights","to":0,"ms":360},
+          {"op":"opacity","id":"festival_bunting","to":0,"ms":360}
+        ]},
+        {"op":"react","actor":"musician","kind":"thinking","ms":1100},
+        {"op":"react","actor":"host","kind":"thinking","ms":1100}
+      ]},
+      {"op":"silence"},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"Но, как это иногда бывает перед самым запуском, что-то пошло не по плану. Освещение погасло, музыка остановилась, а до открытия фестиваля оставалось совсем немного времени","voice":"personal/03_vereshchagin/03_incident.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":491,"y":303,"ms":5120,"zoom":93},
+          {"op":"camera","x":454,"y":356,"ms":5120,"zoom":122}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"react","actor":"engineer","kind":"thinking","ms":1600},
+          {"op":"wait","ms":8640}
+        ]}
+      ]},
+      {"op":"companion","actor":"phone","name":"phone","source":"item","height":19,"x":494,"y":383},
+      {"op":"react","actor":"phone","kind":"thinking","ms":1750},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"caption","text":"Рекомендую полностью пересоздать инфраструктуру фестиваля, мигрировать на новую архитектуру и организовать три дополнительных созвона","voice":"personal/03_vereshchagin/04_ai.m4a","speaker":"ИИ-помощник"},
+        {"op":"camera","x":476,"y":373,"ms":8210,"zoom":145}
+      ]},
+      {"op":"wait","ms":1000},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"hero","text":"Может, сначала просто перезапустим?","voice":"personal/03_vereshchagin/05_restart.m4a"},
+        {"op":"camera","x":474,"y":379,"ms":2650,"zoom":142}
+      ]},
+      {"op":"sequence","actions":[
+        {"op":"opacity","id":"festival_lights","to":1,"ms":160},
+        {"op":"wait","ms":170},
+        {"op":"opacity","id":"festival_lights","to":0,"ms":230},
+        {"op":"opacity","id":"festival_stage_lights","to":1,"ms":150},
+        {"op":"wait","ms":160},
+        {"op":"opacity","id":"festival_stage_lights","to":0,"ms":260}
+      ]},
+      {"op":"wait","ms":550},
+      {"op":"fade","to":1,"ms":670}
+    ]},
+    {"id":"deed","next":"spark","actions":[
+      {"op":"location","name":"hawaiian_festival","x":497,"y":353},
+      {"op":"prop","id":"festival_lights","name":"festival_lights","x":480,"y":320,"opacity":0},
+      {"op":"prop","id":"festival_stage_lights","name":"festival_stage_lights","x":480,"y":320,"opacity":0},
+      {"op":"prop","id":"festival_bunting","name":"festival_bunting","x":480,"y":320,"opacity":0},
+      {"op":"show","actor":"hero","x":477,"y":392,"dir":3},
+      {"op":"companion","actor":"engineer","name":"festival_engineer","source":"walk","height":30,"x":404,"y":371},
+      {"op":"companion","actor":"musician","name":"festival_musician","source":"walk","height":30,"x":545,"y":363},
+      {"op":"companion","actor":"host","name":"festival_host","source":"walk","height":30,"x":593,"y":389},
+      {"op":"fade","to":0,"ms":670},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"К счастью, Костя знал, что даже самый сложный инцидент становится решаемым, когда рядом хорошая команда. Оставалось только правильно распределить задачи","voice":"personal/03_vereshchagin/06_team.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":475,"y":344,"ms":4610,"zoom":99},
+          {"op":"camera","x":512,"y":352,"ms":5120,"zoom":84}
+        ]}
+      ]},
+      {
+        "op": "assign",
+        "people": [
+          {
+            "actor": "host",
+            "label": "Организатор"
+          },
+          {
+            "actor": "engineer",
+            "label": "Инженер"
+          },
+          {
+            "actor": "musician",
+            "label": "Музыкант"
+          }
+        ],
+        "tasks": [
+          {
+            "actor": "engineer",
+            "text": "Кому поручить восстановить освещение?",
+            "actions": [
+              {
+                "op": "parallel",
+                "actions": [
+                  {
+                    "op": "move",
+                    "actor": "engineer",
+                    "x": 342,
+                    "y": 316,
+                    "ms": 1560
+                  },
+                  {
+                    "op": "camera",
+                    "x": 369,
+                    "y": 301,
+                    "ms": 1560,
+                    "zoom": 114
+                  }
+                ]
+              },
+              {
+                "op": "parallel",
+                "actions": [
+                  {
+                    "op": "opacity",
+                    "id": "festival_lights",
+                    "to": 1,
+                    "ms": 620
+                  },
+                  {
+                    "op": "react",
+                    "actor": "engineer",
+                    "kind": "joy",
+                    "ms": 790
+                  }
+                ]
+              },
+              {
+                "op": "wait",
+                "ms": 550
+              }
+            ]
+          },
+          {
+            "actor": "musician",
+            "text": "Кому поручить вернуть музыку?",
+            "actions": [
+              {
+                "op": "parallel",
+                "actions": [
+                  {
+                    "op": "sequence",
+                    "actions": [
+                      {
+                        "op": "move",
+                        "actor": "musician",
+                        "x": 479,
+                        "y": 343,
+                        "ms": 880
+                      },
+                      {
+                        "op": "move",
+                        "actor": "musician",
+                        "x": 479,
+                        "y": 277,
+                        "ms": 1250
+                      }
+                    ]
+                  },
+                  {
+                    "op": "camera",
+                    "x": 484,
+                    "y": 286,
+                    "ms": 2150,
+                    "zoom": 120
+                  }
+                ]
+              },
+              {
+                "op": "parallel",
+                "actions": [
+                  {
+                    "op": "opacity",
+                    "id": "festival_stage_lights",
+                    "to": 1,
+                    "ms": 720
+                  },
+                  {
+                    "op": "react",
+                    "actor": "musician",
+                    "kind": "music",
+                    "ms": 1250
+                  }
+                ]
+              },
+              {
+                "op": "wait",
+                "ms": 430
+              }
+            ]
+          },
+          {
+            "actor": "host",
+            "text": "Кому поручить подготовить праздничную площадку?",
+            "actions": [
+              {
+                "op": "parallel",
+                "actions": [
+                  {
+                    "op": "move",
+                    "actor": "host",
+                    "x": 688,
+                    "y": 323,
+                    "ms": 1660
+                  },
+                  {
+                    "op": "camera",
+                    "x": 716,
+                    "y": 287,
+                    "ms": 1660,
+                    "zoom": 112
+                  }
+                ]
+              },
+              {
+                "op": "parallel",
+                "actions": [
+                  {
+                    "op": "opacity",
+                    "id": "festival_bunting",
+                    "to": 1,
+                    "ms": 860
+                  },
+                  {
+                    "op": "react",
+                    "actor": "host",
+                    "kind": "joy",
+                    "ms": 1060
+                  }
+                ]
+              },
+              {
+                "op": "wait",
+                "ms": 600
+              }
+            ]
+          }
+        ]
+      },
+      {"op":"notice","text":"Релиз успешно завершён","ms":2200},
+      {"op":"fade","to":1,"ms":670}
+    ]},
+    {"id":"spark","next":"finale","actions":[
+      {"op":"location","name":"hawaiian_festival","x":490,"y":300},
+      {"op":"prop","id":"festival_lights","name":"festival_lights","x":480,"y":320,"opacity":0},
+      {"op":"prop","id":"festival_stage_lights","name":"festival_stage_lights","x":480,"y":320,"opacity":0},
+      {"op":"prop","id":"festival_bunting","name":"festival_bunting","x":480,"y":320,"opacity":0},
+      {"op":"show","actor":"hero","x":477,"y":392,"dir":3},
+      {"op":"companion","actor":"engineer","name":"festival_engineer","source":"walk","height":30,"x":342,"y":316},
+      {"op":"companion","actor":"musician","name":"festival_musician","source":"walk","height":30,"x":479,"y":277},
+      {"op":"companion","actor":"host","name":"festival_host","source":"walk","height":30,"x":688,"y":323},
+      {"op":"companion","actor":"guest","name":"wanderer","source":"walk","height":30,"x":556,"y":448},
+      {"op":"music","file":"personal/03_vereshchagin/festival.m4a","optional":true},
+      {"op":"fade","to":0,"ms":920},
+      {"op":"parallel","actions":[
+        {"op":"parallel","actions":[
+          {"op":"opacity","id":"festival_lights","to":1,"ms":1450},
+          {"op":"opacity","id":"festival_stage_lights","to":1,"ms":1450},
+          {"op":"opacity","id":"festival_bunting","to":1,"ms":1450}
+        ]},
+        {"op":"react","actor":"musician","kind":"music","ms":1600}
+      ]},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"И вот, спустя несколько небольших исправлений, фестиваль наконец ожил. Проблема была решена, люди улыбались, а последний релиз года оказался успешным","voice":"personal/03_vereshchagin/07_release.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":593,"y":308,"ms":3000,"zoom":79},
+          {"op":"camera","x":496,"y":303,"ms":3800,"zoom":103},
+          {"op":"camera","x":468,"y":339,"ms":3100,"zoom":109}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"guest","x":528,"y":356,"ms":2490},
+          {"op":"react","actor":"guest","kind":"joy","ms":2800},
+          {"op":"wait","ms":4610}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"wait","ms":2900},
+          {"op":"react","actor":"musician","kind":"music","ms":7000}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"engineer","x":405,"y":344,"ms":3260},
+          {"op":"react","actor":"engineer","kind":"joy","ms":2850},
+          {"op":"wait","ms":3790}
+        ]}
+      ]},
+      {"op":"prop","id":"drink","name":"tropical_mocktail_v2","x":154,"y":451,"height":16},
+      {"op":"parallel","sync":"voice","actions":[
+        {"op":"say","actor":"narrator","text":"Но впереди у Кости оставалась ещё одна, пожалуй, самая важная задача года — наконец отключить уведомления и немного отдохнуть","voice":"personal/03_vereshchagin/08_rest.m4a"},
+        {"op":"sequence","actions":[
+          {"op":"camera","x":313,"y":394,"ms":4070,"zoom":88},
+          {"op":"camera","x":175,"y":454,"ms":4770,"zoom":119}
+        ]},
+        {"op":"sequence","actions":[
+          {"op":"move","actor":"hero","x":319,"y":407,"ms":3650},
+          {"op":"move","actor":"hero","x":179,"y":492,"ms":5190}
+        ]}
+      ]},
+      {"op":"companion","actor":"phone","name":"phone","source":"item","height":19,"x":197,"y":490},
+      {"op":"notice","text":"Не беспокоить","ms":1800},
+      {"op":"spark","actor":"hero","ms":1650},
+      {"op":"cutaway","name":"hawaiian_beach","ms":4600},
+      {"op":"wait","ms":860},
+      {"op":"sendSpark","to":{"x":235,"y":332},"ms":2280},
+      {"op":"silence"},
+      {"op":"fade","to":1,"ms":850}
+    ]},
+    {"id":"greeting","next":null,"actions":[
+      {"op":"location","name":"plaza","x":414,"y":290},
+      {"op":"show","actor":"hero","x":420,"y":336,"dir":0},
+      {"op":"show","actor":"narrator","x":447,"y":336,"dir":0},
+      {"op":"greet","text":"Костя, поздравляю тебя с Новым годом! Желаю побольше успешных запусков, поменьше инцидентов и чтобы продакшен всегда оставался зелёным.\n\nНо самое главное — чтобы всегда находилось время на семью, путешествия, любимые увлечения и настоящие волны, а не только на волны задач.\n\nПусть в новом году будет побольше моментов, когда можно просто отключить уведомления и наслаждаться жизнью.\n\nАлоха! И с Новым годом!","voice":"personal/03_vereshchagin/09_greeting.m4a","closing":"Алоха, Костя! С Новым 2027 годом!","signature":"Твой коллега, Никита","mark":"wave"}
+    ]}
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "rita_festival": {
+    "kind": "image",
+    "image": "rita_festival",
+    "width": 600,
+    "height": 400,
+    "snow": true,
+    "walls": [
+      {
+        "minX": 416,
+        "minY": 251,
+        "maxX": 481,
+        "maxY": 273
+      }
+    ]
+  },
+  "rita_garden": {
+    "kind": "image",
+    "image": "rita_garden",
+    "width": 600,
+    "height": 400,
+    "snow": true
+  },
+  "boardgame_dawn": {
+    "kind": "image",
+    "image": "boardgame_dawn",
+    "width": 600,
+    "height": 400,
+    "snow": true
+  },
+  "boardgame_cafe": {
+    "kind": "image",
+    "image": "boardgame_cafe",
+    "width": 600,
+    "height": 400,
+    "snow": false,
+    "windowSnow": {
+      "minX": 212,
+      "minY": 24,
+      "maxX": 237,
+      "maxY": 46
+    },
+    "walls": [
+      {
+        "minX": 145,
+        "minY": 194,
+        "maxX": 444,
+        "maxY": 291
+      }
+    ]
+  },
+  "baikal_overlook": {
+    "kind": "image",
+    "image": "baikal_overlook",
+    "width": 600,
+    "height": 400,
+    "snow": true
+  },
+  "baikal_home": {
+    "kind": "image",
+    "image": "baikal_home",
+    "width": 600,
+    "height": 400,
+    "snow": false,
+    "windowSnow": {
+      "minX": 109,
+      "minY": 88,
+      "maxX": 157,
+      "maxY": 122
+    }
+  },
+  "baikal_equipment": {
+    "kind": "image",
+    "image": "baikal_equipment",
+    "width": 600,
+    "height": 400,
+    "snow": false,
+    "windowSnow": {
+      "minX": 112,
+      "minY": 63,
+      "maxX": 150,
+      "maxY": 101
+    }
+  },
+  "baikal_station": {
+    "kind": "image",
+    "image": "baikal_station",
+    "width": 600,
+    "height": 400,
+    "snow": true
+  },
+  "baikal_trail": {
+    "kind": "image",
+    "image": "baikal_trail",
+    "width": 600,
+    "height": 400,
+    "snow": true
+  },
+  "baikal_hall": {
+    "kind": "image",
+    "image": "baikal_hall",
+    "width": 600,
+    "height": 400,
+    "snow": false,
+    "windowSnow": {
+      "minX": 160,
+      "minY": 17,
+      "maxX": 194,
+      "maxY": 56
+    }
+  },
+  "baikal_village": {
+    "kind": "image",
+    "image": "baikal_village",
+    "width": 600,
+    "height": 400,
+    "snow": true
+  },
+  "winter_fair": {
+    "kind": "image",
+    "image": "winter_fair",
+    "width": 768,
+    "height": 512,
+    "snow": true,
+    "walls": [
+      {
+        "minX": 285,
+        "minY": 294,
+        "maxX": 344,
+        "maxY": 347
+      },
+      {
+        "minX": 425,
+        "minY": 306,
+        "maxX": 478,
+        "maxY": 353
+      }
+    ]
+  },
+  "winter_park": {
+    "kind": "image",
+    "image": "winter_park",
+    "width": 576,
+    "height": 384,
+    "snow": true
+  },
+  "clock_workshop": {
+    "kind": "image",
+    "image": "clock_workshop",
+    "width": 576,
+    "height": 384,
+    "snow": false,
+    "windowSnow": {
+      "minX": 65,
+      "minY": 40,
+      "maxX": 86,
+      "maxY": 61
+    }
+  },
+  "electronics_workshop": {
+    "kind": "image",
+    "image": "electronics_workshop",
+    "width": 576,
+    "height": 384,
+    "snow": false,
+    "windowSnow": {
+      "minX": 87,
+      "minY": 22,
+      "maxX": 115,
+      "maxY": 50
+    }
+  },
+  "mountain_cliff": {
+    "kind": "image",
+    "image": "mountain_cliff",
+    "width": 480,
+    "height": 890,
+    "snow": true
+  },
+  "cozy_cafe": {
+    "kind": "image",
+    "image": "cozy_cafe",
+    "width": 576,
+    "height": 384,
+    "snow": false,
+    "windowSnow": {
+      "minX": 100,
+      "minY": 28,
+      "maxX": 132,
+      "maxY": 57
+    }
+  },
+  "coding_classroom": {
+    "kind": "image",
+    "image": "coding_classroom",
+    "width": 576,
+    "height": 384,
+    "snow": false,
+    "windowSnow": {
+      "minX": 116,
+      "minY": 46,
+      "maxX": 146,
+      "maxY": 70
+    }
+  },
+  "hawaiian_festival": {
+    "kind": "image",
+    "image": "hawaiian_festival",
+    "width": 960,
+    "height": 640,
+    "snow": true
+  },
+  "bus_stop": {
+    "kind": "image",
+    "image": "bus_stop",
+    "width": 576,
+    "height": 384,
+    "snow": true
+  },
+  "mountain_trail": {
+    "kind": "image",
+    "image": "mountain_trail",
+    "width": 960,
+    "height": 640,
+    "snow": true
+  },
+  "mountain_overlook": {
+    "kind": "image",
+    "image": "mountain_overlook",
+    "width": 480,
+    "height": 320,
+    "snow": true
+  },
+  "office": {
+    "kind": "image",
+    "image": "office",
+    "width": 512,
+    "height": 384,
+    "snow": false
+  },
+  "city": {
+    "kind": "town",
+    "width": 960,
+    "height": 640,
+    "snow": true
+  },
+  "plaza": {
+    "kind": "town",
+    "snow": true,
+    "width": 960,
+    "height": 640,
+    "tree": [
+      397,
+      321
+    ]
+  },
+  "alley": {
+    "kind": "town",
+    "snow": true,
+    "width": 960,
+    "height": 640
+  },
+  "egor_court": {
+    "kind": "image",
+    "image": "egor_court",
+    "width": 600,
+    "height": 400,
+    "snow": true
+  },
+  "egor_clubs": {
+    "kind": "image",
+    "image": "egor_clubs",
+    "width": 600,
+    "height": 400,
+    "snow": true
+  }
+}

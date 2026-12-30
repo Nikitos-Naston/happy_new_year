@@ -1,0 +1,8 @@
+{
+  "voiceEnabled": false,
+  "soundtrack": {
+    "intro": {"file":"music/01_winter_world.mp3","gain":1,"loop":true},
+    "adventure": {"file":"music/02_acts_of_kindness.mp3","gain":0.45,"loop":true},
+    "finale": {"file":"music/03_together_under_the_stars.mp3","gain":0.93,"tail":[76,87]}
+  }
+}

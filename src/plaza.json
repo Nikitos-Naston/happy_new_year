@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "mode": "interactive",
+  "width": 960, "height": 640,
+  "spawn": { "x": 480, "y": 334 }
+}
