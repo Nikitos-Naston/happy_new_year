@@ -5,6 +5,7 @@ import {readingPages} from '../src/story/reading.ts'
 import {resolve,sep} from 'node:path'
 import {standalone} from './standalone.mjs'
 import {catalog} from './catalog.mjs'
+import {saveFailure,watchPage} from './browser-diagnostics.mjs'
 
 // Playwright serves only local dist files, including when localhost ports are unavailable.
 const base='https://local.test/hello-kind-world/'
@@ -14,35 +15,61 @@ const draft=rows.find(r=>r.status==='draft'&&!r.localPreview)
 const episode=rows.find(r=>r.id==='story-01').film
 const demo=rows.find(r=>r.status==='demo').film
 function lines(actions){
-  return actions.flatMap(a=>a.op==='say'?[a.text]:a.actions?lines(a.actions):[])
+  return actions.flatMap(a=>['say','caption'].includes(a.op)&&!a.bubble?[a.text]:lines(a.actions??[]))
 }
 async function advanceReading(page,text){
+  const subtitles=page.locator('#subtitles.reading:not([hidden])')
   for(const part of readingPages(text)){
-    const line=page.getByText(part.trim(),{exact:true})
+    const line=subtitles.getByText(part.trim(),{exact:true})
     await line.waitFor()
-    await page.click('#answers button')
+    await subtitles.getByRole('button',{name:'Дальше ›',exact:true}).click()
+    // The reader ignores repeated presses within 340 ms.
     await page.waitForTimeout(350)
   }
 }
-const browser=await chromium.launch({executablePath:process.env.HKW_BROWSER||undefined})
-async function preview(page,key){
-  const html=standalone(key)
-  await page.route('**/*',route=>route.request().url()===base+key+'.html'
-    ?route.fulfill({contentType:'text/html',body:html}):route.abort())
-  await page.goto(base+key+'.html')
+async function advancePanel(page,line,button,text,lastLabel){
+  const parts=readingPages(text)
+  for(const [index,part] of parts.entries()){
+    await page.locator('#'+line).and(page.getByText(part.trim(),{exact:true})).waitFor()
+    const name=index===parts.length-1?lastLabel:'Дальше ›'
+    await page.locator('#'+button).and(page.getByRole('button',{name,exact:true})).click()
+    await page.waitForTimeout(350)
+  }
+}
+// On desktop the pad is hidden by CSS even while keyboard input is active.
+const controlsActive=page=>page.locator('#pad:not([hidden])').waitFor({state:'attached'})
+async function holdKeyUntil(page,key,complete){
+  await controlsActive(page)
+  await page.keyboard.down(key)
+  try{await complete()}finally{await page.keyboard.up(key)}
+}
+let browser,active
+async function openFilm(key,mobile){
+  const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1280,height:800},isMobile:mobile,hasTouch:mobile})
+  active=watchPage(page,key,mobile)
+  const file=key+'.html'
+  const standaloneHTML=rows.find(row=>row.publicId===key)?.status==='draft'?standalone(key):undefined
+  await page.route('**/*',route=>{
+    const url=route.request().url()
+    if(!url.startsWith(base))return route.abort()
+    if(standaloneHTML&&url===base+file)return route.fulfill({contentType:'text/html',body:standaloneHTML})
+    const path=resolve(root,url.slice(base.length).split('?')[0]||'index.html')
+    if(!path.startsWith(root)||!existsSync(path))return route.fulfill({status:404,body:''})
+    return route.fulfill({path})
+  })
+  if(key!=='demo')await page.goto(base+(standaloneHTML?file:'?story='+key))
+  return page
+}
+async function finishFilm(page){
+  assert.deepEqual(active.errors,[])
+  console.log(active.mode,active.story,'✓')
+  await page.close()
+  active=undefined
 }
 try{
+  browser=await chromium.launch({executablePath:process.env.HKW_BROWSER||undefined})
   for(const mobile of [false,true]){
-    const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1280,height:800},isMobile:mobile,hasTouch:mobile})
-    const errors=[]
-    page.on('pageerror',e=>errors.push(e.message))
-    await page.route('**/*',route=>{
-      const url=route.request().url()
-      if(!url.startsWith(base))return route.abort()
-      const path=resolve(root,url.slice(base.length).split('?')[0]||'index.html')
-      if(!path.startsWith(root)||!existsSync(path))return route.fulfill({status:404,body:''})
-      return route.fulfill({path})
-    })
+    const page=await openFilm('demo',mobile)
     for(const query of ['', '?story=missing','?story=01_khvostov','?story=demo&story=demo',...(draft?['?story='+draft.publicId]:[])]){
       await page.goto(base+query)
       await page.getByText(/персональную ссылку/).waitFor()
@@ -103,14 +130,9 @@ try{
     await scene('intro')
     assert.ok(await page.isHidden('#end'))
     assert.equal(await page.getAttribute('#screen','data-lights'),'0')
-    assert.deepEqual(errors,[])
-    console.log(mobile?'Телефон':'Компьютер','— маршрут, выбор, дело, искра, поздравление, перезапуск ✓')
-    await page.close()
+    await finishFilm(page)
 
-    // Run the private author copy, without putting a draft in dist.
-    const film=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1280,height:800},isMobile:mobile,hasTouch:mobile})
-    film.on('pageerror',e=>errors.push(e.message))
-    await preview(film,episode.publicId)
+    const film=await openFilm(episode.publicId,mobile)
     await film.click('#begin')
     const episodeScene=async (id,count)=>{
       await film.locator('#screen[data-scene="'+id+'"]').waitFor({state:'attached'})
@@ -121,40 +143,43 @@ try{
     for(const id of ['intro','intro-office','intro-street','intro-tree'])await episodeScene(id)
     await film.getByText('Дорога к звёздам',{exact:true}).waitFor()
     await episodeScene('arrival')
-    await film.locator('#screen[data-action="control"]').waitFor({state:'attached'})
+    await episodeScene('adventure',1)
+    await film.locator('#screen[data-scene="adventure"][data-action="control"]').waitFor({state:'attached'})
+    await controlsActive(film)
     if(mobile)await film.getByText('Пропустить',{exact:true}).tap()
-    else{
-      await film.keyboard.down('ArrowUp')
-      await film.locator('#pad').waitFor({state:'hidden',timeout:6000})
-      await film.keyboard.up('ArrowUp')
-    }
-    await film.getByText(/Но на пути оказался/).waitFor()
-    await film.click('#answers button')
+    else await holdKeyUntil(film,'ArrowUp',()=>film.locator('#pad[hidden]')
+      .waitFor({state:'attached',timeout:6000}))
+    await film.locator('#screen[data-scene="adventure"][data-action="camera"]').waitFor({state:'attached'})
+    const obstacle=lines(episode.scenes.find(s=>s.id==='adventure').actions)[1]
+    assert.match(obstacle,/^Но на пути оказался/)
+    await advanceReading(film,obstacle)
     await episodeScene('deed',1)
     await film.getByText('0/3',{exact:true}).waitFor()
     assert.equal(await film.getAttribute('#screen','data-prop'),'bridge_broken')
     if(mobile){
       for(const [i,index] of [2,0,1].entries()){
+        await controlsActive(film)
         await film.tap('#pickup-'+index)
         await film.getByText((i+1)+'/3',{exact:true}).waitFor()
       }
       await film.getByText('Восстановить мост',{exact:true}).tap()
     }else await film.getByText('Пропустить',{exact:true}).click()
     await film.locator('#screen[data-prop="bridge_repaired"]').waitFor({state:'attached'})
-    await film.getByText(/Вскоре по тропе/).waitFor()
+    await advanceReading(film,lines(episode.scenes.find(s=>s.id==='deed').actions)[1])
     await film.locator('#screen[data-action="spark"][data-scene="deed"]').waitFor({state:'attached'})
     await episodeScene('spark')
     await film.locator('#screen[data-lights="13"]').waitFor({state:'attached'})
     await film.locator('#screen[data-lights="14"]').waitFor({state:'attached'})
     await film.getByText('С Новым 2027 годом, Саша! =)',{exact:true}).waitFor()
-    assert.equal(await film.getAttribute('#message','data-text'),episode.scenes.at(-1).actions.at(-1).text)
-    await film.getByRole('button',{name:'К общей фотографии'}).click({timeout:60000})
+    const greeting=episode.scenes.at(-1).actions.at(-1).text
+    assert.equal(await film.getAttribute('#message','data-text'),greeting)
+    await advancePanel(film,'message','continueStory',greeting,'К общей фотографии')
     await film.locator('#screen[data-team="15"]').waitFor({state:'attached'})
     await advanceReading(film,episode.closing.invitation)
     await film.locator('#postcard').waitFor()
     await film.locator('#closingLetter').waitFor()
     if(mobile)await film.setViewportSize({width:844,height:390})
-    await film.getByRole('button',{name:'К открытке'}).click({timeout:60000})
+    await advancePanel(film,'letterText','continueLetter',episode.closing.message,'К открытке')
     await film.locator('#postcardActions').waitFor()
     assert.equal(await film.locator('#postcard canvas').evaluate(canvas=>canvas.width),1312)
     assert.equal(await film.locator('#postcard canvas').evaluate(canvas=>canvas.height),1588)
@@ -164,19 +189,13 @@ try{
     await film.getByRole('button',{name:'Посмотреть ещё раз'}).click()
     await film.locator('#screen[data-scene="intro"][data-lights="0"]').waitFor({state:'attached'})
     assert.ok(await film.isHidden('#progress'))
-    assert.deepEqual(errors,[])
-    await film.close()
+    await finishFilm(film)
 
-    const bus=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1280,height:800},isMobile:mobile,hasTouch:mobile})
-    bus.on('pageerror',e=>errors.push(e.message))
-    await preview(bus,'silver-moon')
+    const bus=await openFilm('silver-moon',mobile)
     await bus.click('#begin')
     const transit=rows.find(r=>r.id==='story-02').film
     for(const s of transit.scenes.slice(0,7)){
-      for(const line of lines(s.actions)){
-        if(line==='Аминь!')continue
-        await advanceReading(bus,line)
-      }
+      for(const line of lines(s.actions))await advanceReading(bus,line)
     }
     await bus.getByText('0/3',{exact:true}).waitFor()
     assert.equal(await bus.getAttribute('#screen','data-vehicle'),'off')
@@ -198,19 +217,13 @@ try{
     await bus.locator('#screen[data-scene="intro"][data-lights="0"]').waitFor({state:'attached'})
     assert.equal(await bus.getAttribute('#screen','data-vehicle'),null)
     assert.ok(await bus.isHidden('#modules')&&await bus.isHidden('#bubble'))
-    assert.deepEqual(errors,[])
-    await bus.close()
+    await finishFilm(bus)
 
-    const festival=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1280,height:800},isMobile:mobile,hasTouch:mobile})
-    festival.on('pageerror',e=>errors.push(e.message))
-    await preview(festival,'cocoa-night')
+    const festival=await openFilm('cocoa-night',mobile)
     await festival.click('#begin')
     const third=rows.find(r=>r.id==='story-03').film
     for(const scene of third.scenes.slice(0,7)){
-      const dialogue=scene.actions.flatMap(a=>a.op==='parallel'?a.actions:[]).filter(a=>a.op==='say'||a.op==='caption')
-      for(const line of dialogue){
-        await advanceReading(festival,line.text)
-      }
+      for(const line of lines(scene.actions))await advanceReading(festival,line)
     }
     await festival.getByText(/Кому поручить восстановить освещение/).waitFor()
     if(mobile){
@@ -229,12 +242,9 @@ try{
     await festival.click('#replay')
     await festival.locator('#screen[data-scene="intro"][data-lights="0"]').waitFor({state:'attached'})
     assert.ok(await festival.isHidden('#movieNotice')&&await festival.isHidden('#cutaway'))
-    assert.deepEqual(errors,[])
-    await festival.close()
+    await finishFilm(festival)
 
-    const classroom=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1280,height:800},isMobile:mobile,hasTouch:mobile})
-    classroom.on('pageerror',e=>errors.push(e.message))
-    await preview(classroom,'winter-lace')
+    const classroom=await openFilm('winter-lace',mobile)
     await classroom.click('#begin')
     const fourth=rows.find(r=>r.id==='story-04').film
     for(const scene of fourth.scenes.slice(0,6)){
@@ -259,25 +269,24 @@ try{
       for(const name of ['spawn(snowman)','moveTo(gift)','open(gift)','Запустить'])await command(name).tap()
     }else await command('Пропустить').click()
     await classroom.locator('#screen[data-scene="deed"][data-prop="classroom_gift_open"]').waitFor({state:'attached'})
+    for(const id of ['deed','spark']){
+      for(const line of lines(fourth.scenes.find(s=>s.id===id).actions))await advanceReading(classroom,line)
+    }
     await classroom.locator('#screen[data-scene="finale"][data-lights="14"]').waitFor({state:'attached'})
     await classroom.getByText('С Новым 2027 годом, Саша!',{exact:true}).waitFor()
     assert.equal(await classroom.textContent('#signature'),'Твой коллега, Никита')
-    assert.deepEqual(errors,[])
-    await classroom.close()
+    await finishFilm(classroom)
 
-    const dinner=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1280,height:800},isMobile:mobile,hasTouch:mobile})
-    dinner.on('pageerror',e=>errors.push(e.message))
-    await preview(dinner,'snow-trail')
+    const dinner=await openFilm('snow-trail',mobile)
     await dinner.click('#begin')
     const fifth=rows.find(r=>r.id==='story-05').film
-    const subtitles=actions=>actions.flatMap(a=>['say','caption'].includes(a.op)?[a.text]:subtitles(a.actions??[]))
     for(const scene of fifth.scenes.slice(0,7)){
       if(scene.id==='arrival')await dinner.getByText('Тёплый ужин',{exact:true}).waitFor()
       if(scene.id==='adventure'){
         await dinner.locator('#screen[data-location="cozy_cafe"]').waitFor({state:'attached'})
         assert.ok(await dinner.isHidden('#snowfall'))
       }
-      for(const line of subtitles(scene.actions)){
+      for(const line of lines(scene.actions)){
         await advanceReading(dinner,line)
       }
     }
@@ -286,32 +295,23 @@ try{
     if(mobile){
       for(const [i,name] of ['Дом','Мастерская','Пост охраны'].entries()){
         if(i===1)await dinner.setViewportSize({width:844,height:390})
+        await controlsActive(dinner)
         await dinner.getByRole('button',{name,exact:true}).tap()
         await progress(i+1)
-        const next=i===2?'Завершить доставку':['Мастерская','Пост охраны'][i]
-        await dinner.getByRole('button',{name:next,exact:true}).waitFor()
-        if(i<2)await dinner.waitForFunction(()=>!document.querySelector('#pad').hidden)
       }
       await dinner.getByRole('button',{name:'Завершить доставку'}).tap()
     }else{
-      await dinner.keyboard.down('ArrowLeft')
-      await dinner.waitForTimeout(780)
-      await dinner.keyboard.up('ArrowLeft')
-      await dinner.keyboard.down('ArrowUp')
-      await progress(1)
-      await dinner.keyboard.up('ArrowUp')
+      await holdKeyUntil(dinner,'ArrowLeft',()=>dinner.waitForTimeout(780))
+      await holdKeyUntil(dinner,'ArrowUp',()=>progress(1))
       await dinner.getByRole('button',{name:'Пропустить',exact:true}).click()
       await progress(3)
     }
     await dinner.locator('#screen[data-scene="finale"][data-lights="14"]').waitFor({state:'attached'})
     await dinner.getByText('С Новым 2027 годом, Лёша!',{exact:true}).waitFor()
     assert.equal(await dinner.textContent('#signature'),'Твой коллега, Никита')
-    assert.deepEqual(errors,[])
-    await dinner.close()
+    await finishFilm(dinner)
 
-    const mountain=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1280,height:800},isMobile:mobile,hasTouch:mobile})
-    mountain.on('pageerror',e=>errors.push(e.message))
-    await preview(mountain,'small-comet')
+    const mountain=await openFilm('small-comet',mobile)
     await mountain.click('#begin')
     const sixth=rows.find(r=>r.id==='story-06').film
     for(const scene of sixth.scenes.slice(0,6)){
@@ -327,8 +327,7 @@ try{
       for(const name of ['◆ Кристалл','● Сфера','✦ Искорка'])await mountainButton(name).tap()
     }else await mountainButton('Пропустить').click()
     const climbing=lines(sixth.scenes.find(scene=>scene.id==='deed').actions)[0]
-    await mountain.getByText(climbing,{exact:true}).waitFor()
-    await mountain.click('#answers button')
+    await advanceReading(mountain,climbing)
     if(mobile){
       await mountain.setViewportSize({width:844,height:390})
       for(const name of ['◆ Каменный выступ','● Левый уступ','◆ Выступ у гребня'])await mountainButton(name).tap()
@@ -337,17 +336,14 @@ try{
     await mountain.locator('#screen[data-scene="finale"][data-lights="14"]').waitFor({state:'attached'})
     await mountain.getByText('С Новым 2027 годом, Стёпа! К новым вершинам!',{exact:true}).waitFor()
     assert.equal(await mountain.textContent('#signature'),'Твой коллега, Никита')
-    assert.deepEqual(errors,[])
-    await mountain.close()
+    await finishFilm(mountain)
 
-    const clock=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1280,height:800},isMobile:mobile,hasTouch:mobile})
-    clock.on('pageerror',e=>errors.push(e.message))
-    await preview(clock,'misty-pine')
+    const clock=await openFilm('misty-pine',mobile)
     await clock.click('#begin')
     const seventh=rows.find(r=>r.id==='story-07').film
     for(const scene of seventh.scenes.slice(0,6)){
       if(scene.id==='arrival')await clock.getByText('За минуту до полуночи',{exact:true}).waitFor()
-      for(const line of subtitles(scene.actions)){
+      for(const line of lines(scene.actions)){
         await advanceReading(clock,line)
       }
     }
@@ -366,12 +362,9 @@ try{
     await clock.locator('#screen[data-scene="finale"][data-lights="14"]').waitFor({state:'attached'})
     await clock.getByText('С Новым 2027 годом, Сергей!',{exact:true}).waitFor()
     assert.equal(await clock.textContent('#signature'),'Твой коллега, Никита')
-    assert.deepEqual(errors,[])
-    await clock.close()
+    await finishFilm(clock)
 
-    const park=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1280,height:800},isMobile:mobile,hasTouch:mobile})
-    park.on('pageerror',e=>errors.push(e.message))
-    await preview(park,'warm-lantern')
+    const park=await openFilm('warm-lantern',mobile)
     await park.click('#begin')
     const eighth=rows.find(r=>r.id==='story-08').film
     for(const scene of eighth.scenes.slice(0,6)){
@@ -389,14 +382,17 @@ try{
     if(mobile){
       for(const [index,name] of ['Позвать справа','Позвать с тропинки','Позвать слева'].entries()){
         if(index===1)await park.setViewportSize({width:844,height:390})
+        await controlsActive(park)
         await park.getByRole('button',{name,exact:true}).tap()
         await invited(index+1)
-        if(index<2)await park.waitForFunction(()=>!document.querySelector('#pad').hidden)
       }
       await park.getByRole('button',{name:'Посидеть вместе'}).tap()
     }else{
       await park.getByRole('button',{name:'Пропустить',exact:true}).click()
       await invited(3)
+    }
+    for(const id of ['deed','spark']){
+      for(const line of lines(eighth.scenes.find(s=>s.id===id).actions))await advanceReading(park,line)
     }
     await park.locator('#screen[data-scene="spark"][data-action="spark"]').waitFor({state:'attached'})
     assert.ok(await park.isHidden('#subtitles'))
@@ -404,21 +400,18 @@ try{
     await park.getByText('С Новым 2027 годом, Женя!',{exact:true}).waitFor()
     assert.ok(await park.isVisible('#greetingBadge.steaming'))
     assert.equal(await park.textContent('#signature'),'Твой коллега, Никита')
-    assert.deepEqual(errors,[])
-    await park.close()
+    await finishFilm(park)
 
-    const chain=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1280,height:800},isMobile:mobile,hasTouch:mobile})
-    chain.on('pageerror',e=>errors.push(e.message))
-    await preview(chain,'blue-scarf')
+    const chain=await openFilm('blue-scarf',mobile)
     await chain.click('#begin')
     const ninth=rows.find(r=>r.id==='story-09').film
     for(const scene of ninth.scenes.slice(0,5)){
       if(scene.id==='arrival')await chain.getByText('Цепочка добра',{exact:true}).waitFor()
-      for(const line of subtitles(scene.actions)){
+      for(const line of lines(scene.actions)){
         await advanceReading(chain,line)
       }
     }
-    for(const line of subtitles(ninth.scenes.find(s=>s.id==='adventure').actions).slice(0,2)){
+    for(const line of lines(ninth.scenes.find(s=>s.id==='adventure').actions).slice(0,2)){
       await advanceReading(chain,line)
     }
     const collected=count=>chain.locator('#progress').filter({hasText:count+'/3'}).waitFor()
@@ -426,14 +419,13 @@ try{
     if(mobile){
       for(const [index,pickup] of [2,0,1].entries()){
         if(index===1)await chain.setViewportSize({width:844,height:390})
+        await controlsActive(chain)
         await chain.tap('#pickup-'+pickup)
         await collected(index+1)
       }
       await chain.getByRole('button',{name:'Передать подарки'}).tap()
     }else{
-      await chain.keyboard.down('ArrowLeft')
-      await collected(1)
-      await chain.keyboard.up('ArrowLeft')
+      await holdKeyUntil(chain,'ArrowLeft',()=>collected(1))
       await chain.getByRole('button',{name:'Пропустить',exact:true}).click()
     }
     await chain.getByText('Спасибо тебе большое! Ты меня очень выручил',{exact:true}).waitFor()
@@ -442,12 +434,9 @@ try{
     await chain.locator('#screen[data-scene="spark"][data-action="spark"]').waitFor({state:'attached'})
     await chain.locator('#screen[data-scene="finale"][data-lights="14"]').waitFor({state:'attached'})
     await chain.getByText('С Новым 2027 годом, Вадим!',{exact:true}).waitFor()
-    assert.deepEqual(errors,[])
-    await chain.close()
+    await finishFilm(chain)
 
-    const fair=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1280,height:800},isMobile:mobile,hasTouch:mobile})
-    fair.on('pageerror',e=>errors.push(e.message))
-    await preview(fair,'star-bridge')
+    const fair=await openFilm('star-bridge',mobile)
     await fair.click('#begin')
     const tenth=rows.find(r=>r.id==='story-10').film
     const fairScene=id=>tenth.scenes.find(s=>s.id===id)
@@ -456,7 +445,7 @@ try{
       return mobile?button.tap():button.click()
     }
     const advance=async actions=>{
-      for(const line of subtitles(actions)){
+      for(const line of lines(actions)){
         await advanceReading(fair,line)
       }
     }
@@ -468,6 +457,7 @@ try{
     const interview=fairScene('adventure').actions.find(a=>a.op==='gather')
     if(mobile){
       for(const index of [1,2,0]){
+        await controlsActive(fair)
         await press(interview.points[index].label)
         await advance(interview.points[index].actions)
         const label=interview.landmarks.find(l=>l.icon===interview.points[index].icon).label
@@ -475,9 +465,7 @@ try{
       }
       await press('Посмотреть карту')
     }else{
-      await fair.keyboard.down('ArrowDown')
-      await fair.getByText('Я просто хотел найти горячий чай. Уже весь город обошёл!',{exact:true}).waitFor()
-      await fair.keyboard.up('ArrowDown')
+      await holdKeyUntil(fair,'ArrowDown',()=>fair.getByText('Я просто хотел найти горячий чай. Уже весь город обошёл!',{exact:true}).waitFor())
       await advance(interview.points[2].actions)
       await press('Пропустить')
     }
@@ -488,6 +476,7 @@ try{
       const button=puzzle.getByRole('button',{name:label,exact:true})
       return mobile?button.tap():button.click()
     }
+    await controlsActive(fair)
     await press('Левый')
     await select('Горячий чай')
     await select('Вправо')
@@ -497,35 +486,34 @@ try{
     await select('Влево')
     await select('Проверить')
     await fair.locator('#progress').filter({hasText:'1/3'}).waitFor()
+    await controlsActive(fair)
     await press('Верхний')
     if(mobile){
       await select('Почта Деда Мороза')
       await select('Вверх')
       await select('Проверить')
       await fair.locator('#progress').filter({hasText:'2/3'}).waitFor()
+      await controlsActive(fair)
       await press('Правый')
       await select('Горячий чай')
       await select('Вправо')
       await select('Проверить')
       await press('Посмотреть, что изменилось')
     }else await select('Пропустить')
-    await fair.locator('#screen[data-scene="resolution"]').waitFor({state:'attached'})
-    await fair.locator('#screen[data-scene="finale"][data-lights="14"]').waitFor({state:'attached',timeout:55000})
+    for(const id of ['deed','resolution','spark'])await advance(fairScene(id).actions)
+    await fair.locator('#screen[data-scene="finale"][data-lights="14"]').waitFor({state:'attached'})
     await fair.getByText('С Новым 2027 годом, Влад!',{exact:true}).waitFor()
     await fair.click('#replay')
     await fair.locator('#screen[data-scene="intro"][data-lights="0"]').waitFor({state:'attached'})
     assert.ok(await fair.isHidden('#fieldNotes')&&await fair.isHidden('#signWorkshop'))
-    assert.deepEqual(errors,[])
-    await fair.close()
+    await finishFilm(fair)
 
-    const baikal=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1280,height:800},isMobile:mobile,hasTouch:mobile})
-    baikal.on('pageerror',e=>errors.push(e.message))
-    await preview(baikal,'snowy-path')
+    const baikal=await openFilm('snowy-path',mobile)
     await baikal.click('#begin')
     const eleventh=rows.find(r=>r.id==='story-11').film
     const baikalScene=id=>eleventh.scenes.find(s=>s.id===id)
     const readBaikal=async scene=>{
-      for(const line of subtitles(scene.actions)){
+      for(const line of lines(scene.actions)){
         await advanceReading(baikal,line)
       }
     }
@@ -545,9 +533,7 @@ try{
       await pressBaikal('Пропустить')
       await baikal.getByText('Перейди по мостику и поднимись к станции.',{exact:true}).waitFor()
     }else{
-      await baikal.keyboard.down('ArrowUp')
-      await baikal.getByText('Перейди по мостику и поднимись к станции.',{exact:true}).waitFor()
-      await baikal.keyboard.up('ArrowUp')
+      await holdKeyUntil(baikal,'ArrowUp',()=>baikal.getByText('Перейди по мостику и поднимись к станции.',{exact:true}).waitFor())
     }
     await pressBaikal('Пропустить')
     await readBaikal(baikalScene('diagnosis'))
@@ -575,17 +561,14 @@ try{
     await baikal.click('#replay')
     await baikal.locator('#screen[data-scene="intro"][data-lights="0"]').waitFor({state:'attached'})
     assert.equal(await baikal.locator('#stormfall.active').count(),0)
-    assert.deepEqual(errors,[])
-    await baikal.close()
+    await finishFilm(baikal)
 
-    const party=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1280,height:800},isMobile:mobile,hasTouch:mobile})
-    party.on('pageerror',e=>errors.push(e.message))
-    await preview(party,'frost-bell')
+    const party=await openFilm('frost-bell',mobile)
     await party.click('#begin')
     const twelfth=rows.find(r=>r.id==='story-12').film
     const partyScene=id=>twelfth.scenes.find(s=>s.id===id)
     const readParty=async actions=>{
-      for(const line of subtitles(actions)){
+      for(const line of lines(actions)){
         await advanceReading(party,line)
       }
     }
@@ -601,6 +584,7 @@ try{
     if(mobile){
       const meeting=partyScene('meeting').actions.find(a=>a.op==='gather')
       for(const index of [1,2,0]){
+        await controlsActive(party)
         await partyButton(meeting.points[index].label)
         await readParty(meeting.points[index].actions)
         await party.locator('#progress').filter({hasText:(index===1?1:index===2?2:3)+'/3'}).waitFor()
@@ -628,20 +612,15 @@ try{
     await party.click('#replay')
     await party.locator('#screen[data-scene="intro"][data-lights="0"]').waitFor({state:'attached'})
     assert.ok(await party.isHidden('#boardPlay'))
-    assert.deepEqual(errors,[])
-    await party.close()
+    await finishFilm(party)
   }
   for(const mobile of [false,true]){
-    const rita=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1280,height:800},isMobile:mobile,hasTouch:mobile})
-    const errors=[]
-    rita.on('pageerror',error=>errors.push(error.message))
-    await preview(rita,'pine-glow')
+    const rita=await openFilm('pine-glow',mobile)
     await rita.click('#begin')
     const film=rows.find(row=>row.hero==='13_petrova').film
     const scene=id=>film.scenes.find(scene=>scene.id===id)
-    const subtitles=actions=>actions.flatMap(a=>['say','caption'].includes(a.op)?[a.text]:subtitles(a.actions??[]))
     const advance=async actions=>{
-      for(const line of subtitles(actions)){
+      for(const line of lines(actions)){
         await advanceReading(rita,line)
       }
     }
@@ -657,6 +636,7 @@ try{
     await rita.locator('#fieldNotes').waitFor()
     if(mobile){
       for(const point of gather.points.toReversed()){
+        await controlsActive(rita)
         await button(point.label)
         await advance(point.actions)
         await rita.locator('#fieldNotes').getByAltText(point.label,{exact:true}).waitFor()
@@ -664,10 +644,9 @@ try{
       await button(gather.confirm)
       await rita.setViewportSize({width:844,height:390})
     }else{
-      await rita.keyboard.down('ArrowRight')
-      await rita.getByText(gather.points.at(-1).actions[0].text,{exact:true}).waitFor({timeout:1500})
-        .finally(()=>rita.keyboard.up('ArrowRight'))
-      await rita.click('#answers button')
+      const line=gather.points.at(-1).actions[0].text
+      await holdKeyUntil(rita,'ArrowRight',()=>rita.getByText(line,{exact:true}).waitFor())
+      await advanceReading(rita,line)
       await button('Пропустить')
     }
     const board=rita.locator('#festivalPlan[data-view="assign"]')
@@ -696,20 +675,15 @@ try{
     await rita.click('#replay')
     await rita.locator('#screen[data-scene="intro"][data-lights="0"]').waitFor({state:'attached'})
     assert.ok(await rita.isHidden('#festivalPlan')&&await rita.isHidden('#fieldNotes'))
-    assert.deepEqual(errors,[])
-    await rita.close()
+    await finishFilm(rita)
   }
   for(const mobile of [false,true]){
-    const egor=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1280,height:800},isMobile:mobile,hasTouch:mobile})
-    const errors=[]
-    egor.on('pageerror',error=>errors.push(error.message))
-    await preview(egor,'northern-sky')
+    const egor=await openFilm('northern-sky',mobile)
     await egor.click('#begin')
     const film=rows.find(row=>row.hero==='14_morozov').film
     const scene=id=>film.scenes.find(scene=>scene.id===id)
-    const subtitles=actions=>actions.flatMap(a=>['say','caption'].includes(a.op)?[a.text]:subtitles(a.actions??[]))
     const advance=async actions=>{
-      for(const line of subtitles(actions)){
+      for(const line of lines(actions)){
         await advanceReading(egor,line)
       }
     }
@@ -724,6 +698,7 @@ try{
     const recruit=scene('recruitment').actions.find(a=>a.op==='gather')
     if(mobile){
       for(const worker of recruit.points.toReversed()){
+        await controlsActive(egor)
         await button(worker.label)
         await advance(worker.actions)
         await egor.locator('#fieldNotes').getByAltText(worker.label,{exact:true}).waitFor()
@@ -735,7 +710,10 @@ try{
     }
     await egor.locator('#screen[data-scene="preparation"]').waitFor({state:'attached'})
     if(mobile){
-      for(const prep of scene('preparation').actions.find(a=>a.op==='gather').points)await button(prep.label)
+      for(const prep of scene('preparation').actions.find(a=>a.op==='gather').points){
+        await controlsActive(egor)
+        await button(prep.label)
+      }
       await button('Начать разминку')
       await egor.setViewportSize({width:844,height:390})
     }else await button('Пропустить')
@@ -762,7 +740,9 @@ try{
     await egor.click('#replay')
     await egor.locator('#screen[data-scene="intro"][data-lights="0"]').waitFor({state:'attached'})
     assert.ok(await egor.isHidden('#courtControls')&&await egor.isHidden('#courtScore'))
-    assert.deepEqual(errors,[])
-    await egor.close()
+    await finishFilm(egor)
   }
-}finally{await browser.close()}
+}catch(error){
+  await saveFailure(active,error).catch(failure=>console.error('Не удалось сохранить диагностику:',failure))
+  throw error
+}finally{await browser?.close()}

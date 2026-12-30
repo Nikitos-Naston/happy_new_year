@@ -1,6 +1,7 @@
 .DS_Store
 node_modules/
 dist/
+test-results/
 public/generated/
 Hello-Kind-World.html
 Hello-Kind-World-Demo.html

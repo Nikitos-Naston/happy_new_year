@@ -5,6 +5,8 @@ import {setImmediate as flush} from 'node:timers/promises'
 import {PNG} from 'pngjs'
 import {catalog,compile,publicFiles} from '../tools/catalog.mjs'
 import {Director} from '../src/story/director.ts'
+import {Walker} from '../src/model.ts'
+import {lineTime} from '../src/story/reading.ts'
 import config from '../vite.config.ts'
 
 const json=file=>JSON.parse(readFileSync(file,'utf8'))
@@ -77,6 +79,47 @@ test('audio scales an entire movement track and camera track without mutating fa
   await director.start()
   for(const type of ['camera','move'])assert.equal(Math.round(events.filter(a=>a.op===type).reduce((n,a)=>n+a.ms,0)),9200)
   assert.deepEqual(group,initial)
+})
+test('walking to the bridge releases control before the approach camera and text-only cue',async()=>{
+  const adventure=row.film.scenes.find(s=>s.id==='adventure')
+  const index=adventure.actions.findIndex(a=>a.op==='control')
+  const approach=actions(adventure.actions.slice(0,index)).findLast(a=>a.op==='move')
+  const {goal}=adventure.actions[index]
+  const hero=new Walker(approach)
+  const events=[]
+  const stage={
+    reset(){},scene(){},voiceDuration:()=>0,
+    async act(a,animate){
+      events.push(a)
+      if(a.op==='control')await animate(Infinity)
+      else if(a.op==='say')await animate(lineTime(a.text))
+      else if(a.ms)await animate(a.ms)
+    }
+  }
+  const director=new Director({...row.film,textMode:true,scenes:[{
+    ...adventure,actions:adventure.actions.slice(index),next:null
+  }]},stage)
+  const done=director.start('adventure')
+  const atGoal=()=>Math.hypot(hero.x-goal.x,hero.y-goal.y)<22
+  hero.tick(.016,3,[])
+  assert.equal(atGoal(),false)
+  director.tick(16)
+  await flush()
+  assert.deepEqual(events.map(a=>a.op),['control'])
+  for(let i=0;i<120&&!atGoal();i++)hero.tick(.016,3,[])
+  assert.ok(atGoal())
+  director.skip()
+  for(let i=0;i<200;i++){
+    director.tick(100)
+    await flush()
+  }
+  await done
+  assert.deepEqual(events.slice(0,5).map(a=>a.op),['control','move','camera','face','say'])
+  assert.match(events[4].text,/^Но на пути оказался/)
+  const camera=events.slice(5).filter(a=>a.op==='camera')
+  assert.ok(camera.length>1)
+  // The narration track includes a pause, so it bounds the time spent panning.
+  assert.ok(camera.reduce((sum,a)=>sum+a.ms,0)<lineTime(events[4].text))
 })
 test('full episode waits at both interactions, completes after skip, and resets mid-gather',async()=>{
   const events=[]
