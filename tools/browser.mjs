@@ -163,7 +163,7 @@ try{
         await film.getByText((i+1)+'/3',{exact:true}).waitFor()
       }
       await film.getByText('Восстановить мост',{exact:true}).tap()
-    }else await film.getByText('Пропустить',{exact:true}).click()
+    }else await film.locator('#answers').getByRole('button',{name:'Пропустить',exact:true}).click()
     await film.locator('#screen[data-prop="bridge_repaired"]').waitFor({state:'attached'})
     await advanceReading(film,lines(episode.scenes.find(s=>s.id==='deed').actions)[1])
     await film.locator('#screen[data-action="spark"][data-scene="deed"]').waitFor({state:'attached'})
