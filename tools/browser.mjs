@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright'
 import {existsSync} from 'node:fs'
-import {readingPages} from '../src/story/reading.ts'
+import {continueLabel,readingPages,readingTime} from '../src/story/reading.ts'
 import {resolve,sep} from 'node:path'
 import {standalone} from './standalone.mjs'
 import {catalog} from './catalog.mjs'
@@ -22,16 +22,21 @@ async function advanceReading(page,text){
   for(const part of readingPages(text)){
     const line=subtitles.getByText(part.trim(),{exact:true})
     await line.waitFor()
-    await subtitles.getByRole('button',{name:'Дальше ›',exact:true}).click()
+    await subtitles.getByRole('button',{name:continueLabel,exact:true}).click()
     // The reader ignores repeated presses within 340 ms.
     await page.waitForTimeout(350)
+  }
+}
+async function readScene(page,film,id,from=0){
+  for(const line of lines(film.scenes.find(scene=>scene.id===id).actions).slice(from)){
+    await advanceReading(page,line)
   }
 }
 async function advancePanel(page,line,button,text,lastLabel){
   const parts=readingPages(text)
   for(const [index,part] of parts.entries()){
     await page.locator('#'+line).and(page.getByText(part.trim(),{exact:true})).waitFor()
-    const name=index===parts.length-1?lastLabel:'Дальше ›'
+    const name=index===parts.length-1?lastLabel:continueLabel
     await page.locator('#'+button).and(page.getByRole('button',{name,exact:true})).click()
     await page.waitForTimeout(350)
   }
@@ -87,6 +92,13 @@ try{
     await scene('intro')
     assert.equal(await page.getAttribute('#screen','data-location'),'city')
     assert.ok(await page.isVisible('#snowfall'))
+    if(!mobile){
+      const firstPage=readingPages(lines(demo.scenes.find(s=>s.id==='intro').actions)[0])[0].trim()
+      const subtitle=page.locator('#subtitles.reading').getByText(firstPage,{exact:true})
+      await subtitle.waitFor()
+      await page.waitForTimeout(readingTime(firstPage)+250)
+      assert.ok(await subtitle.isVisible(),'The first subtitle must stay visible until Continue is pressed')
+    }
     await advanceLines('intro')
     await scene('intro-office')
     assert.equal(await page.getAttribute('#screen','data-location'),'office')
@@ -170,6 +182,7 @@ try{
     await episodeScene('spark')
     await film.locator('#screen[data-lights="13"]').waitFor({state:'attached'})
     await film.locator('#screen[data-lights="14"]').waitFor({state:'attached'})
+    await episodeScene('finale')
     await film.getByText('С Новым 2027 годом, Саша! =)',{exact:true}).waitFor()
     const greeting=episode.scenes.at(-1).actions.at(-1).text
     assert.equal(await film.getAttribute('#message','data-text'),greeting)
@@ -208,9 +221,12 @@ try{
     await bus.locator('#bubble').waitFor()
     assert.equal(await bus.textContent('#bubble'),'Аминь!')
     assert.equal(await bus.getAttribute('#screen','data-vehicle'),'power')
+    await bus.locator('#answers').getByRole('button',{name:continueLabel,exact:true}).click()
     for(const state of ['open','close','gone'])
       await bus.locator('#screen[data-vehicle="'+state+'"]').waitFor({state:'attached'})
+    await readScene(bus,transit,'spark')
     for(const n of [13,14])await bus.locator('#screen[data-lights="'+n+'"]').waitFor({state:'attached'})
+    await readScene(bus,transit,'finale')
     await bus.getByText('С Новым 2027 годом, Витя!',{exact:true}).waitFor()
     assert.equal(await bus.getAttribute('#message','data-text'),transit.scenes.at(-1).actions.at(-1).text)
     await bus.click('#replay')
@@ -234,9 +250,11 @@ try{
       }
     }else await festival.getByRole('button',{name:'Пропустить',exact:true}).click()
     await festival.getByText('Релиз успешно завершён',{exact:true}).waitFor()
+    await readScene(festival,third,'spark')
     await festival.getByText('Не беспокоить',{exact:true}).waitFor()
     await festival.locator('#cutaway').waitFor()
     await festival.locator('#screen[data-lights="14"]').waitFor({state:'attached'})
+    await readScene(festival,third,'finale')
     await festival.getByText('Алоха, Костя! С Новым 2027 годом!',{exact:true}).waitFor()
     assert.ok(await festival.isVisible('#greetingWave'))
     await festival.click('#replay')
@@ -273,6 +291,7 @@ try{
       for(const line of lines(fourth.scenes.find(s=>s.id===id).actions))await advanceReading(classroom,line)
     }
     await classroom.locator('#screen[data-scene="finale"][data-lights="14"]').waitFor({state:'attached'})
+    await readScene(classroom,fourth,'finale')
     await classroom.getByText('С Новым 2027 годом, Саша!',{exact:true}).waitFor()
     assert.equal(await classroom.textContent('#signature'),'Твой коллега, Никита')
     await finishFilm(classroom)
@@ -306,7 +325,9 @@ try{
       await dinner.getByRole('button',{name:'Пропустить',exact:true}).click()
       await progress(3)
     }
+    await readScene(dinner,fifth,'spark')
     await dinner.locator('#screen[data-scene="finale"][data-lights="14"]').waitFor({state:'attached'})
+    await readScene(dinner,fifth,'finale')
     await dinner.getByText('С Новым 2027 годом, Лёша!',{exact:true}).waitFor()
     assert.equal(await dinner.textContent('#signature'),'Твой коллега, Никита')
     await finishFilm(dinner)
@@ -332,8 +353,10 @@ try{
       await mountain.setViewportSize({width:844,height:390})
       for(const name of ['◆ Каменный выступ','● Левый уступ','◆ Выступ у гребня'])await mountainButton(name).tap()
     }else await mountainButton('Пропустить').click()
+    await readScene(mountain,sixth,'spark')
     await mountain.locator('#screen[data-scene="spark"][data-action="spark"]').waitFor({state:'attached'})
     await mountain.locator('#screen[data-scene="finale"][data-lights="14"]').waitFor({state:'attached'})
+    await readScene(mountain,sixth,'finale')
     await mountain.getByText('С Новым 2027 годом, Стёпа! К новым вершинам!',{exact:true}).waitFor()
     assert.equal(await mountain.textContent('#signature'),'Твой коллега, Никита')
     await finishFilm(mountain)
@@ -357,9 +380,12 @@ try{
       for(const name of ['Ведущая шестерня','Передаточная шестерня','Шестерня стрелок'])await clockButton(name).tap()
     }else await clockButton('Пропустить').click()
     await clock.getByText(/^Оказалось, что вовсе не нужно менять весь механизм/).waitFor()
+    await readScene(clock,seventh,'deed')
     await clock.locator('#screen[data-scene="spark"][data-action="rotate"]').waitFor({state:'attached'})
+    await readScene(clock,seventh,'spark')
     await clock.locator('#screen[data-scene="spark"][data-action="spark"]').waitFor({state:'attached'})
     await clock.locator('#screen[data-scene="finale"][data-lights="14"]').waitFor({state:'attached'})
+    await readScene(clock,seventh,'finale')
     await clock.getByText('С Новым 2027 годом, Сергей!',{exact:true}).waitFor()
     assert.equal(await clock.textContent('#signature'),'Твой коллега, Никита')
     await finishFilm(clock)
@@ -397,6 +423,7 @@ try{
     await park.locator('#screen[data-scene="spark"][data-action="spark"]').waitFor({state:'attached'})
     assert.ok(await park.isHidden('#subtitles'))
     await park.locator('#screen[data-scene="finale"][data-lights="14"]').waitFor({state:'attached'})
+    await readScene(park,eighth,'finale')
     await park.getByText('С Новым 2027 годом, Женя!',{exact:true}).waitFor()
     assert.ok(await park.isVisible('#greetingBadge.steaming'))
     assert.equal(await park.textContent('#signature'),'Твой коллега, Никита')
@@ -429,10 +456,16 @@ try{
       await chain.getByRole('button',{name:'Пропустить',exact:true}).click()
     }
     await chain.getByText('Спасибо тебе большое! Ты меня очень выручил',{exact:true}).waitFor()
+    await readScene(chain,ninth,'adventure',2)
     await chain.locator('#screen[data-scene="deed"][data-action="rotate"]').waitFor({state:'attached'})
+    const chainDeedLines=lines(ninth.scenes.find(s=>s.id==='deed').actions)
+    await advanceReading(chain,chainDeedLines[0])
     await chain.locator('#screen[data-scene="deed"][data-location="plaza"]').waitFor({state:'attached'})
+    await readScene(chain,ninth,'deed',1)
+    await readScene(chain,ninth,'spark')
     await chain.locator('#screen[data-scene="spark"][data-action="spark"]').waitFor({state:'attached'})
     await chain.locator('#screen[data-scene="finale"][data-lights="14"]').waitFor({state:'attached'})
+    await readScene(chain,ninth,'finale')
     await chain.getByText('С Новым 2027 годом, Вадим!',{exact:true}).waitFor()
     await finishFilm(chain)
 
@@ -502,6 +535,7 @@ try{
     }else await select('Пропустить')
     for(const id of ['deed','resolution','spark'])await advance(fairScene(id).actions)
     await fair.locator('#screen[data-scene="finale"][data-lights="14"]').waitFor({state:'attached'})
+    await readScene(fair,tenth,'finale')
     await fair.getByText('С Новым 2027 годом, Влад!',{exact:true}).waitFor()
     await fair.click('#replay')
     await fair.locator('#screen[data-scene="intro"][data-lights="0"]').waitFor({state:'attached'})
@@ -550,6 +584,7 @@ try{
       await baikal.locator('#progress').filter({hasText:'Сигнал ▰▱▱▱'}).waitFor()
       await pressBaikal('Над открытым озером')
     }else await pressBaikal('Пропустить')
+    await readBaikal(baikalScene('deed'))
     await baikal.getByText('Соединение установлено',{exact:true}).waitFor()
     await readBaikal(baikalScene('connection'))
     await baikal.locator('#screen[data-scene="resolution"][data-location="baikal_overlook"]').waitFor({state:'attached'})
@@ -557,6 +592,7 @@ try{
     await readBaikal(baikalScene('resolution'))
     await readBaikal(baikalScene('spark'))
     await baikal.locator('#screen[data-scene="finale"][data-lights="14"]').waitFor({state:'attached'})
+    await readBaikal(baikalScene('finale'))
     await baikal.getByText('С Новым 2027 годом, Данил!',{exact:true}).waitFor()
     await baikal.click('#replay')
     await baikal.locator('#screen[data-scene="intro"][data-lights="0"]').waitFor({state:'attached'})
@@ -615,6 +651,7 @@ try{
     await party.getByText('Победа! Вместе',{exact:true}).waitFor()
     for(const id of ['victory','resolution','departure','spark'])await readParty(partyScene(id).actions)
     await party.locator('#screen[data-scene="finale"][data-lights="14"]').waitFor({state:'attached'})
+    await readParty(partyScene('finale').actions)
     await party.getByText('С Новым 2027 годом, Лёша!',{exact:true}).waitFor()
     await party.click('#replay')
     await party.locator('#screen[data-scene="intro"][data-lights="0"]').waitFor({state:'attached'})
@@ -678,6 +715,7 @@ try{
     await advance(scene('festival').actions)
     await advance(scene('spark').actions)
     await rita.locator('#screen[data-scene="finale"][data-lights="14"]').waitFor({state:'attached'})
+    await advance(scene('finale').actions)
     await rita.getByText('С Новым 2027 годом, Рита!',{exact:true}).waitFor()
     await rita.click('#replay')
     await rita.locator('#screen[data-scene="intro"][data-lights="0"]').waitFor({state:'attached'})
@@ -740,9 +778,14 @@ try{
     await egor.locator('#courtScore').filter({hasText:'4 : 4'}).waitFor()
     // The global skip carries through to the assist but the child still shoots.
     await advance(scene('deed').actions)
+    const celebration=film.scenes.find(entry=>entry.actions.some(a=>a.op==='photo'))
+    const photo=celebration.actions.findIndex(a=>a.op==='photo')
+    await advance(celebration.actions.slice(0,photo))
     await egor.locator('#teamPhoto figcaption').getByText('Команда мечты',{exact:true}).or(egor.locator('#teamPhoto figcaption').filter({hasText:'Команда мечты'})).waitFor()
-    for(const id of ['celebration','resolution','spark'])await advance(scene(id).actions.filter(a=>a.text!=='Держи. А теперь все вместе на фото!'))
+    await advance(celebration.actions.slice(photo+1))
+    for(const id of ['resolution','spark'])await advance(scene(id).actions)
     await egor.locator('#screen[data-scene="finale"][data-lights="14"]').waitFor({state:'attached'})
+    await advance(scene('finale').actions)
     await egor.getByText('С Новым 2027 годом, Егор!',{exact:true}).waitFor()
     await egor.click('#replay')
     await egor.locator('#screen[data-scene="intro"][data-lights="0"]').waitFor({state:'attached'})

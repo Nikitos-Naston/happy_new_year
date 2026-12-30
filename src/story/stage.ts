@@ -13,7 +13,7 @@ import {CourtStage} from './court-stage.ts'
 import {courtChoice,measureShot} from './court-controls.ts'
 import {cameraFrame,cameraPan} from './camera.ts'
 import {epilogue,epilogueTitles} from './epilogue.ts'
-import {nextPageGate,readingPages,readingTime} from './reading.ts'
+import {continueLabel,nextPageGate,readingPages} from './reading.ts'
 import {teamFormation,treeLamps,treeStar,type TeamMember} from './team.ts'
 import {paintPostcard,postcardName} from './postcard.ts'
 import type {ShotResult} from './basketball.ts'
@@ -618,14 +618,13 @@ export class Theatre implements Stage {
     last?:{label:string}){
     const parts=readingPages(text)
     for(const [index,part] of parts.entries()){
-      const hold=!!last&&index===parts.length-1
       const advance=new AbortController()
       const forward=()=>{if(this.allowPage())advance.abort()}
       this.advanceText=forward
-      button.textContent=hold?last.label:'Дальше ›'
+      button.textContent=last&&index===parts.length-1?last.label:continueLabel
       button.onclick=forward
       draw(part.trim(),index,parts.length)
-      try{await animate(hold?Infinity:readingTime(part),undefined,advance.signal)}
+      try{await animate(Infinity,undefined,advance.signal)}
       finally{
         if(this.advanceText===forward)this.advanceText=undefined
         if(button.onclick===forward)button.onclick=null
@@ -1084,7 +1083,7 @@ export class Theatre implements Stage {
       }
       case 'say':case 'caption':case 'greet':{
         const final=a.op==='greet'
-        const duration=this.film.textMode?0:this.mixer.play('speech',a.voice)
+        if(!this.film.textMode)this.mixer.play('speech',a.voice)
         if(final){
           el('greetingWave').hidden=a.mark!=='wave'
           const badge=el('greetingBadge')
@@ -1110,25 +1109,16 @@ export class Theatre implements Stage {
           }else el('message').textContent=a.text
           break
         }
-        if(this.film.textMode&&!a.bubble){
-          const subtitles=el('subtitles')
-          subtitles.classList.add('reading')
-          const next=this.button('Дальше ›')
-          await this.pages(a.text,animate,next,part=>this.prompt(part,a.speaker??this.film.names[id]))
-          subtitles.classList.remove('reading')
-          this.clearLine()
-          break
-        }
-        const advance=new AbortController()
-        if(a.bubble){
-          this.bubble=actor
-          el('bubble').textContent=a.text
-          el('bubble').hidden=false
-        }else{
-          this.prompt(a.text,a.speaker??this.film.names[id])
-          this.button('Дальше ›').onclick=()=>advance.abort()
-        }
-        await animate(this.film.textMode?readingTime(a.text):Math.max(2600,a.text.length*64,duration+250),undefined,advance.signal)
+        el('subtitles').classList.add('reading')
+        const next=this.button(continueLabel)
+        await this.pages(a.text,animate,next,part=>{
+          if(a.bubble){
+            this.bubble=actor
+            el('bubble').textContent=part
+            el('bubble').hidden=false
+            this.prompt('')
+          }else this.prompt(part,a.speaker??this.film.names[id])
+        })
         this.mixer.stop('speech')
         this.clearLine()
         break

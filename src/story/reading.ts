@@ -1,5 +1,6 @@
 const segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('ru',{granularity:'sentence'}):undefined
 const pageLimit=152
+export const continueLabel='Продолжить'
 
 export function readingPages(text:string,limit=pageLimit):string[]{
   const pages:string[]=[]
