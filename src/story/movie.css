@@ -187,6 +187,12 @@ b,.stars{color:var(--gold);display:block}
 @media(orientation:portrait) and (max-height:700px){
   #screen[data-location="winter_park"][data-scene="deed"]~#pad,
   #items:has(.pickup.proximity,.fair-marker)~#pad{top:12vh;right:10px;bottom:auto;left:auto}
+  #screen[data-location="boardgame_cafe"][data-scene="meeting"]~#pad{top:auto;right:auto;bottom:26vh;left:10px}
+}
+@media(max-width:600px),(max-height:540px){
+  #screen[data-location="boardgame_cafe"][data-scene="meeting"]~#subtitles.compact{
+    top:calc(max(12px,env(safe-area-inset-top)) + 48px);bottom:auto
+  }
 }
 @media(prefers-reduced-motion:reduce){#snowfall i{animation-play-state:paused}}
 @media(prefers-reduced-motion:reduce){#stormfall.active i{animation-play-state:paused;opacity:.5}}

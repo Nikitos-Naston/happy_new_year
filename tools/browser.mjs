@@ -576,23 +576,29 @@ try{
       const target=party.getByRole('button',{name,exact:true})
       return mobile?target.tap():target.click()
     }
-    for(const scene of twelfth.scenes.slice(0,5)){
+    for(const scene of twelfth.scenes){
+      if(scene.id==='meeting')break
       if(scene.id==='arrival')await party.getByText(twelfth.title,{exact:true}).waitFor()
       await readParty(scene.actions)
     }
-    await party.locator('#progress').filter({hasText:'0/3'}).waitFor()
-    await readParty(partyScene('arrival').actions)
+    const meetingActions=partyScene('meeting').actions
+    const guestSelection=meetingActions.findIndex(action=>action.op==='gather')
+    assert.ok(guestSelection>=0)
+    const meeting=meetingActions[guestSelection]
+    await readParty(meetingActions.slice(0,guestSelection))
+    const guestProgress=party.locator('#progress:not([hidden])')
+    await guestProgress.getByText('0/3',{exact:true}).waitFor()
     if(mobile){
-      const meeting=partyScene('meeting').actions.find(a=>a.op==='gather')
-      for(const index of [1,2,0]){
+      for(const [count,index] of [1,2,0].entries()){
         await controlsActive(party)
         await partyButton(meeting.points[index].label)
         await readParty(meeting.points[index].actions)
-        await party.locator('#progress').filter({hasText:(index===1?1:index===2?2:3)+'/3'}).waitFor()
+        await guestProgress.getByText((count+1)+'/3',{exact:true}).waitFor()
       }
-      await partyButton('Пригласить за стол')
+      await partyButton(meeting.confirm)
     }else await partyButton('Пропустить')
-    for(const id of ['meeting','preparation','adventure'])await readParty(partyScene(id).actions)
+    await readParty(meetingActions.slice(guestSelection+1))
+    for(const id of ['preparation','adventure'])await readParty(partyScene(id).actions)
     const play=party.locator('#boardPlay[data-mode="play"]')
     await play.waitFor()
     if(mobile){
