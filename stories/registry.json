@@ -110,5 +110,14 @@
     "lamp": 14,
     "status": "ready",
     "localPreview": true
+  },
+  {
+    "id": "story-00",
+    "hero": "00_stas",
+    "publicId": "first-spark",
+    "lamp": 0,
+    "status": "draft",
+    "localPreview": true,
+    "author": true
   }
 ]

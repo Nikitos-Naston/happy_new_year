@@ -121,8 +121,9 @@ test('one-scene intro and legacy locations still compile',()=>{
   assert.deepEqual(film.scenes.map(s=>s.id),['intro','arrival','adventure','deed','spark','finale','greeting'])
   assert.equal(film.locations.alley.snow,true)
 })
-test('all 14 previews enter their own arrival and keep their lamp after the common intro',()=>{
-  assert.equal(rows.length,15)
+test('all 14 previews and the author film enter their own arrival after the common intro',()=>{
+  assert.equal(rows.length,16)
+  assert.equal(rows.filter(row=>!row.author).slice(1).length,14)
   for(const {film,hero,lamp,publicId} of rows.slice(1)){
     assert.equal(film.hero,hero)
     assert.equal(film.lamp,lamp)
@@ -132,6 +133,10 @@ test('all 14 previews enter their own arrival and keep their lamp after the comm
     assert.deepEqual(film.scenes.slice(0,arrival).map(s=>s.id),env.common.slice(0,-1).map(s=>s.id))
     assert.equal(film.scenes[arrival].id,'arrival')
   }
+  const author=rows.find(row=>row.author).film
+  assert.equal(author.hero,'00_stas')
+  assert.equal(author.lamp,0)
+  assert.equal(author.scenes.find(scene=>scene.id==='finale').actions.filter(action=>action.op==='show'&&action.actor==='narrator').length,0)
 })
 test('a new intro scene works with only a JSON edit and may have two lines in sequence',()=>{
   const extended=structuredClone(env)

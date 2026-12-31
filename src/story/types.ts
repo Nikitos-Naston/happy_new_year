@@ -5,7 +5,7 @@ export type MusicPhase='intro'|'adventure'|'finale'
 export type Texture={w:number,h:number,frames:number}
 export type Closing={invitation:string,message:string,cast:string[],textures:Record<string,Texture>}
 export type Landmark=Point&{icon:string,label:string}
-type GatherPoint=Point&{recipient?:string,label?:string,actions?:Action[],icon?:string}
+type GatherPoint=Point&{recipient?:string,label?:string,button?:string,actions?:Action[],icon?:string}
 export type BoardAction={op:'board',mode:'setup'|'play'|'victory'|'pack',actor:string,image:string,clip:string,die:string,box:string,
   sounds:{roll:string,step:string,card:string,win:string}}
 export type TaskBoardAction={op:'taskBoard',people:{actor:string,label:string,icon:string}[],
@@ -52,7 +52,7 @@ export type Action=
  | {op:'animate',actor:string,name:string,ms:number,hold?:boolean,fps?:number}
  | {op:'item',name:string}&Point
  | {op:'collect'|'control',actor:string,text:string,name?:string,goal?:Point,area?:Area}
- | {op:'gather',actor:string,name?:string,source?:'item',highlight?:boolean,mode?:'interview'|'conversation'|'signs',landmarks?:Landmark[],points:GatherPoint[],area:Area,text:string,confirm:string}
+ | {op:'gather',actor:string,name?:string,source?:'item',highlight?:boolean,quick?:boolean,mode?:'interview'|'conversation'|'signs',landmarks?:Landmark[],points:GatherPoint[],area:Area,text:string,confirm:string}
  | {op:'prop',id:string,name:string,x:number,y:number,ms?:number,actor?:string,opacity?:number,height?:number,foreground?:boolean,angle?:number,depth?:number}
  | {op:'opacity',id:string,to:number,ms:number}
  | {op:'rotate',id:string,by:number,ms:number}

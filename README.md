@@ -1,6 +1,6 @@
 # Hello, Kind World!
 
-Интерактивный новогодний мультфильм на TypeScript, Phaser и Vite. В проекте 14 персональных историй и отдельный демонстрационный фильм. У персональных историй общий финал со снимком 15 персонажей и открыткой, которую можно сохранить в PNG. Итоги проверки и порядок выпуска собраны в [отчёте](reports/FINAL-INTEGRATION.md).
+Интерактивный новогодний мультфильм на TypeScript, Phaser и Vite. В проекте 15 персональных историй с локальной ссылкой и отдельный демонстрационный фильм. У персональных историй общий финал со снимком 15 персонажей и открыткой, которую можно сохранить в PNG. Итоги проверки и порядок выпуска собраны в [отчёте](reports/FINAL-INTEGRATION.md).
 
 ## Персональные ссылки
 
@@ -26,6 +26,8 @@
 | Алексей Пустовит | [Открыть](http://localhost:5173/?story=frost-bell) | [frost-bell](https://nikitos-naston.github.io/happy_new_year/?story=frost-bell) |
 | Рита Петрова | [Открыть](http://localhost:5173/?story=pine-glow) | [pine-glow](https://nikitos-naston.github.io/happy_new_year/?story=pine-glow) |
 | Егор Морозов | [Открыть](http://localhost:5173/?story=northern-sky) | [northern-sky](https://nikitos-naston.github.io/happy_new_year/?story=northern-sky) |
+| Никита Стась | [Открыть](http://localhost:5173/?story=first-spark) | [northern-sky](https://nikitos-naston.github.io/happy_new_year/?story=first-spark) |
+
 
 ## Эпизод 01 · Дорога к звёздам
 

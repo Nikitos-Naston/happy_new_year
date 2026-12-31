@@ -731,6 +731,7 @@
               }
             },
             "highlight": {"type":"boolean"},
+            "quick": {"type":"boolean"},
             "source": {"const":"item"},
             "actor": {"$ref":"#/definitions/key"},
             "name": {"$ref":"#/definitions/key"},
@@ -744,6 +745,7 @@
                   "recipient": {"$ref":"#/definitions/key"},
                   "icon": {"$ref":"#/definitions/key"},
                   "label": {"$ref":"#/definitions/str"},
+                  "button": {"$ref":"#/definitions/str"},
                   "actions": {"$ref":"#/definitions/actions"}
                 },
                 "required": ["x","y"],
