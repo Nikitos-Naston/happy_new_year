@@ -15,6 +15,7 @@ import {Mixer,musicPhase,blendLoop} from '../src/story/sound.ts'
 const json=path=>JSON.parse(fs.readFileSync(path,'utf8'))
 const rows=catalog()
 const stories=rows.slice(1)
+const personal=stories.filter(row=>!row.author)
 const playback=json('stories/playback.json')
 const walk=actions=>actions.flatMap(action=>[action,...walk(action.actions??[]),
   ...(action.options??[]).flatMap(option=>walk(option.actions)),
@@ -30,11 +31,11 @@ test('all fourteen local links and prospective Pages files preserve each origina
     middleware({url:path},{setHeader(){},end(data){result=JSON.parse(data)}},assert.fail)
     return result
   }
-  assert.equal(stories.length,14)
+  assert.equal(personal.length,14)
   const shared=json('stories/closing.json')
   const published=publicFiles(rows)
   const release=publicFiles(stories.map(row=>({...row,status:'ready'})))
-  for(const [index,row] of stories.entries()){
+  for(const [index,row] of personal.entries()){
     const key=route('?story='+row.publicId)
     assert.equal(key,row.publicId)
     const live=get('/films/'+key+'.json')
@@ -56,6 +57,11 @@ test('all fourteen local links and prospective Pages files preserve each origina
     assert.ok(Object.keys(live.textures).every(key=>!Object.hasOwn(live.closing.textures,key)))
     for(const track of Object.values(playback.soundtrack))assert.ok(row.resources.includes('media/'+track.file))
   }
+  // The author's draft stays on the local preview link and out of the built site.
+  const author=stories.find(row=>row.author)
+  assert.equal(get('/films/'+author.publicId+'.json').lamp,0)
+  assert.ok(!published.has('films/'+author.publicId+'.json'))
+  assert.ok(release.has('films/'+author.publicId+'.json'))
   const excluded=stories[0]
   const partial=publicFiles(stories.map(row=>({...row,status:row===excluded?'draft':'ready'})))
   assert.ok(!partial.has('films/'+excluded.publicId+'.json'))
@@ -80,6 +86,25 @@ test('the text release neither checks nor emits voices, and missing music stays 
   assert.deepEqual(compiled.film.soundtrack,{})
   assert.equal(compiled.warnings.filter(w=>w.startsWith('Саундтрек')).length,3)
   assert.ok(commands(compiled.film).some(command=>command.op==='greet'))
+})
+
+test('the author film gives all fourteen colleagues their stories and lights the star without taking a lamp',()=>{
+  const author=stories.find(row=>row.author)
+  assert.ok(author?.film)
+  assert.equal(author.film.lamp,0)
+  assert.equal(author.film.hero,'00_stas')
+  const all=commands(author.film)
+  const gather=all.filter(action=>action.op==='gather')
+  assert.equal(gather.length,1)
+  assert.deepEqual(gather[0].points.map(point=>point.recipient),
+    json('src/cast.json').slice(1).map(person=>person.id))
+  assert.ok(all.some(action=>action.op==='spark'&&action.actor==='hero'))
+  const finale=author.film.scenes.find(scene=>scene.id==='finale')
+  assert.deepEqual(finale.actions.filter(action=>action.op==='show').map(action=>action.actor),['hero'])
+  assert.ok(all.some(action=>action.op==='light'&&action.actor==='hero'))
+  const team=teamFormation(author.film.closing.cast,author.film.hero)
+  assert.equal(new Set(team.map(member=>member.id)).size,15)
+  assert.ok(team.some(member=>member.id==='00_stas'))
 })
 
 test('every story can traverse the production epilogue after its own spark and greeting, then replay',async()=>{

@@ -19,7 +19,7 @@ const clips=['01_arrival','02_idea','03_team','04_preparation','05_warmup','06_m
   '09_resolution','10_spark','11_greeting']
 
 test('all fourteen episodes compile and northern-sky opens in the studio with lamp fourteen',()=>{
-  const episodes=rows.filter(entry=>entry.status!=='demo')
+  const episodes=rows.filter(entry=>entry.status!=='demo'&&!entry.author)
   assert.deepEqual(episodes.map(entry=>entry.film?.lamp),Array.from({length:14},(_,index)=>index+1))
   assert.ok(episodes.every(entry=>entry.film&&!entry.placeholder&&!entry.error))
   let handler

@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "id": "story-00",
+  "title": "Как появился Hello, Kind World!",
+  "hero": "00_stas",
+  "scenes": [
+    {
+      "id": "arrival",
+      "next": "idea",
+      "actions": [
+        {"op":"location","name":"city","x":470,"y":320},
+        {"op":"show","actor":"hero","x":470,"y":360,"dir":3},
+        {"op":"companion","actor":"lantern","name":"radio_lantern","source":"image","height":16,"x":480,"y":340,"follow":"hero"},
+        {"op":"camera","x":466,"y":318,"ms":0,"zoom":96},
+        {"op":"fade","to":0,"ms":700},
+        {"op":"sound","file":"personal/11_shakirov/fx/snow_steps.wav"},
+        {"op":"parallel","sync":"voice","actions":[
+          {"op":"say","actor":"narrator","text":"В декабре я задумал подарок для нашей команды."},
+          {"op":"sequence","actions":[
+            {"op":"camera","x":452,"y":306,"ms":2400,"zoom":88},
+            {"op":"camera","x":432,"y":294,"ms":2600,"zoom":92}
+          ]},
+          {"op":"sequence","actions":[
+            {"op":"move","actor":"hero","x":456,"y":346,"ms":2200},
+            {"op":"move","actor":"hero","x":438,"y":330,"ms":1800}
+          ]}
+        ]},
+        {"op":"parallel","sync":"voice","actions":[
+          {"op":"say","actor":"narrator","text":"Мне хотелось, чтобы у каждого коллеги появилась своя маленькая новогодняя история."},
+          {"op":"camera","x":448,"y":310,"ms":3900,"zoom":90},
+          {"op":"move","actor":"hero","x":446,"y":334,"ms":3900}
+        ]},
+        {"op":"parallel","sync":"voice","actions":[
+          {"op":"say","actor":"narrator","text":"Не открытка, которую прочитают один раз, а мир, в который можно зайти вместе."},
+          {"op":"camera","x":452,"y":316,"ms":3800,"zoom":94},
+          {"op":"move","actor":"hero","x":454,"y":340,"ms":3800}
+        ]},
+        {"op":"fade","to":1,"ms":600}
+      ]
+    },
+    {
+      "id": "idea",
+      "next": "meeting",
+      "actions": [
+        {"op":"location","name":"office","x":272,"y":214},
+        {"op":"show","actor":"hero","x":272,"y":216,"dir":2},
+        {"op":"prop","id":"lamp","name":"radio_lantern","x":300,"y":205,"height":14,"depth":210,"opacity":0},
+        {"op":"camera","x":272,"y":214,"ms":0,"zoom":106},
+        {"op":"fade","to":0,"ms":600},
+        {"op":"parallel","sync":"voice","actions":[
+          {"op":"say","actor":"narrator","text":"Однажды вечером я открыл редактор и представил целый мир: заснеженный город, ёлку на площади и золотые огоньки за добрые поступки."},
+          {"op":"camera","x":276,"y":212,"ms":5400,"zoom":112},
+          {"op":"animate","actor":"hero","name":"typing","hold":true,"ms":5400}
+        ]},
+        {"op":"parallel","sync":"voice","actions":[
+          {"op":"say","actor":"narrator","text":"Так появился Hello, Kind World! — игра, в которой каждый может стать героем доброй истории."},
+          {"op":"camera","x":284,"y":210,"ms":3900,"zoom":108},
+          {"op":"animate","actor":"hero","name":"typing","hold":true,"ms":3900}
+        ]},
+        {"op":"parallel","actions":[
+          {"op":"opacity","id":"lamp","to":1,"ms":900},
+          {"op":"effect","x":300,"y":205,"color":"#ffde9a","ms":900}
+        ]},
+        {"op":"lantern","x":300,"y":205,"radius":18,"ms":700},
+        {"op":"wait","ms":600},
+        {"op":"fade","to":1,"ms":600}
+      ]
+    },
+    {
+      "id": "meeting",
+      "next": "adventure",
+      "actions": [
+        {"op":"location","name":"alley","x":480,"y":330},
+        {"op":"show","actor":"hero","x":480,"y":360,"dir":3},
+        {"op":"companion","actor":"lantern","name":"radio_lantern","source":"image","height":16,"x":490,"y":340,"follow":"hero"},
+        {"op":"camera","x":480,"y":330,"ms":0,"zoom":92},
+        {"op":"fade","to":0,"ms":600},
+        {"op":"sound","file":"personal/11_shakirov/fx/snow_steps.wav"},
+        {"op":"parallel","sync":"voice","actions":[
+          {"op":"say","actor":"narrator","text":"Оставалось собрать всех вместе. К вечеру я обошёл коллег и пригласил их в новогоднюю деревню."},
+          {"op":"sequence","actions":[
+            {"op":"camera","x":480,"y":322,"ms":2800,"zoom":96},
+            {"op":"camera","x":480,"y":300,"ms":2800,"zoom":88}
+          ]},
+          {"op":"sequence","actions":[
+            {"op":"move","actor":"hero","x":480,"y":340,"ms":1900},
+            {"op":"move","actor":"hero","x":480,"y":318,"ms":2300}
+          ]}
+        ]},
+        {"op":"wait","ms":400},
+        {"op":"fade","to":1,"ms":550}
+      ]
+    },
+    {
+      "id": "adventure",
+      "next": "deed",
+      "actions": [
+        {"op":"location","name":"winter_fair","x":345,"y":224},
+        {"op":"show","actor":"hero","x":262,"y":292,"dir":3},
+        {"op":"companion","actor":"lantern","name":"radio_lantern","source":"image","height":16,"x":272,"y":272,"follow":"hero"},
+        {"op":"show","actor":"01_khvostov","x":300,"y":160,"dir":0},
+        {"op":"show","actor":"02_snurinitsyn","x":350,"y":160,"dir":0},
+        {"op":"show","actor":"03_vereshchagin","x":400,"y":160,"dir":0},
+        {"op":"show","actor":"04_dyakova","x":300,"y":192,"dir":0},
+        {"op":"show","actor":"05_tsybulnikov","x":350,"y":192,"dir":0},
+        {"op":"show","actor":"06_legachev","x":400,"y":192,"dir":0},
+        {"op":"show","actor":"07_khisamov","x":300,"y":224,"dir":0},
+        {"op":"show","actor":"08_grigoriev","x":350,"y":224,"dir":0},
+        {"op":"show","actor":"09_zhurmilov","x":400,"y":224,"dir":0},
+        {"op":"show","actor":"10_verminsky","x":300,"y":256,"dir":0},
+        {"op":"show","actor":"11_shakirov","x":350,"y":256,"dir":0},
+        {"op":"show","actor":"12_pustovit","x":400,"y":256,"dir":0},
+        {"op":"show","actor":"13_petrova","x":300,"y":288,"dir":0},
+        {"op":"show","actor":"14_morozov","x":350,"y":288,"dir":0},
+        {"op":"camera","x":345,"y":224,"ms":0,"zoom":78},
+        {"op":"fade","to":0,"ms":650},
+        {"op":"parallel","sync":"voice","actions":[
+          {"op":"say","actor":"narrator","text":"В деревне уже горели огни, катались на коньках и пили чай у прилавков."},
+          {"op":"camera","x":352,"y":220,"ms":3000,"zoom":80},
+          {"op":"sequence","actions":[
+            {"op":"move","actor":"hero","x":270,"y":286,"ms":1400},
+            {"op":"move","actor":"hero","x":280,"y":282,"ms":1400}
+          ]}
+        ]},
+        {"op":"parallel","sync":"voice","actions":[
+          {"op":"say","actor":"narrator","text":"А у меня в руках был фонарик, в котором прятались четырнадцать историй."},
+          {"op":"camera","x":342,"y":216,"ms":3600,"zoom":82},
+          {"op":"move","actor":"hero","x":286,"y":280,"ms":3600}
+        ]},
+        {"op":"parallel","actions":[
+          {"op":"react","actor":"01_khvostov","kind":"joy","ms":850},
+          {"op":"react","actor":"07_khisamov","kind":"joy","ms":850},
+          {"op":"react","actor":"13_petrova","kind":"joy","ms":850},
+          {"op":"react","actor":"14_morozov","kind":"joy","ms":850},
+          {"op":"effect","x":300,"y":244,"color":"#ffde9a","ms":900}
+        ]},
+        {"op":"wait","ms":450},
+        {"op":"fade","to":1,"ms":550}
+      ]
+    },
+    {
+      "id": "deed",
+      "next": "spark",
+      "actions": [
+        {"op":"location","name":"winter_fair","x":345,"y":224},
+        {"op":"show","actor":"hero","x":262,"y":292,"dir":3},
+        {"op":"companion","actor":"lantern","name":"radio_lantern","source":"image","height":16,"x":272,"y":272,"follow":"hero"},
+        {"op":"show","actor":"01_khvostov","x":300,"y":160,"dir":0},
+        {"op":"show","actor":"02_snurinitsyn","x":350,"y":160,"dir":0},
+        {"op":"show","actor":"03_vereshchagin","x":400,"y":160,"dir":0},
+        {"op":"show","actor":"04_dyakova","x":300,"y":192,"dir":0},
+        {"op":"show","actor":"05_tsybulnikov","x":350,"y":192,"dir":0},
+        {"op":"show","actor":"06_legachev","x":400,"y":192,"dir":0},
+        {"op":"show","actor":"07_khisamov","x":300,"y":224,"dir":0},
+        {"op":"show","actor":"08_grigoriev","x":350,"y":224,"dir":0},
+        {"op":"show","actor":"09_zhurmilov","x":400,"y":224,"dir":0},
+        {"op":"show","actor":"10_verminsky","x":300,"y":256,"dir":0},
+        {"op":"show","actor":"11_shakirov","x":350,"y":256,"dir":0},
+        {"op":"show","actor":"12_pustovit","x":400,"y":256,"dir":0},
+        {"op":"show","actor":"13_petrova","x":300,"y":288,"dir":0},
+        {"op":"show","actor":"14_morozov","x":350,"y":288,"dir":0},
+        {"op":"camera","x":345,"y":224,"ms":0,"zoom":78},
+        {"op":"fade","to":0,"ms":550},
+        {"op":"parallel","sync":"voice","actions":[
+          {"op":"say","actor":"narrator","text":"Я решил подарить каждому его собственную историю — маленький тёплый огонёк."},
+          {"op":"camera","x":344,"y":222,"ms":3600,"zoom":79},
+          {"op":"move","actor":"hero","x":262,"y":292,"ms":3600}
+        ]},
+        {"op":"gather","actor":"hero","name":"radio_lantern","highlight":true,"quick":true,"text":"Подари каждому его историю","confirm":"Зажечь огонёк","area":{"minX":250,"minY":150,"maxX":420,"maxY":300},"points":[
+          {"x":282,"y":160,"recipient":"01_khvostov","button":"Подарить огонёк Саше"},
+          {"x":332,"y":160,"recipient":"02_snurinitsyn","button":"Подарить огонёк Вите"},
+          {"x":382,"y":160,"recipient":"03_vereshchagin","button":"Подарить огонёк Косте"},
+          {"x":282,"y":192,"recipient":"04_dyakova","button":"Подарить огонёк Саше"},
+          {"x":332,"y":192,"recipient":"05_tsybulnikov","button":"Подарить огонёк Лёше"},
+          {"x":382,"y":192,"recipient":"06_legachev","button":"Подарить огонёк Стёпе"},
+          {"x":282,"y":224,"recipient":"07_khisamov","button":"Подарить огонёк Сергею"},
+          {"x":332,"y":224,"recipient":"08_grigoriev","button":"Подарить огонёк Жене"},
+          {"x":382,"y":224,"recipient":"09_zhurmilov","button":"Подарить огонёк Вадиму"},
+          {"x":282,"y":256,"recipient":"10_verminsky","button":"Подарить огонёк Владу"},
+          {"x":332,"y":256,"recipient":"11_shakirov","button":"Подарить огонёк Данилу"},
+          {"x":382,"y":256,"recipient":"12_pustovit","button":"Подарить огонёк Лёше"},
+          {"x":282,"y":288,"recipient":"13_petrova","button":"Подарить огонёк Рите"},
+          {"x":332,"y":288,"recipient":"14_morozov","button":"Подарить огонёк Егору"}
+        ]},
+        {"op":"parallel","actions":[
+          {"op":"react","actor":"01_khvostov","kind":"joy","ms":900},
+          {"op":"react","actor":"02_snurinitsyn","kind":"joy","ms":900},
+          {"op":"react","actor":"03_vereshchagin","kind":"joy","ms":900},
+          {"op":"react","actor":"04_dyakova","kind":"joy","ms":900},
+          {"op":"react","actor":"05_tsybulnikov","kind":"joy","ms":900},
+          {"op":"react","actor":"06_legachev","kind":"joy","ms":900},
+          {"op":"react","actor":"07_khisamov","kind":"joy","ms":900},
+          {"op":"react","actor":"08_grigoriev","kind":"joy","ms":900},
+          {"op":"react","actor":"09_zhurmilov","kind":"joy","ms":900},
+          {"op":"react","actor":"10_verminsky","kind":"joy","ms":900},
+          {"op":"react","actor":"11_shakirov","kind":"joy","ms":900},
+          {"op":"react","actor":"12_pustovit","kind":"joy","ms":900},
+          {"op":"react","actor":"13_petrova","kind":"joy","ms":900},
+          {"op":"react","actor":"14_morozov","kind":"joy","ms":900},
+          {"op":"effect","x":300,"y":134,"color":"#ffe7a4","ms":1200},
+          {"op":"effect","x":400,"y":134,"color":"#c7c0ff","ms":1200},
+          {"op":"effect","x":300,"y":314,"color":"#b4e8d8","ms":1200},
+          {"op":"effect","x":400,"y":314,"color":"#ffc090","ms":1200}
+        ]},
+        {"op":"parallel","sync":"voice","actions":[
+          {"op":"say","actor":"narrator","text":"У каждого огонька был свой характер: дорога, автобус, чай, музыка, баскетбол… Но все они были про заботу о людях рядом."},
+          {"op":"camera","x":350,"y":218,"ms":4400,"zoom":80}
+        ]},
+        {"op":"parallel","sync":"voice","actions":[
+          {"op":"say","actor":"narrator","text":"Наверное, именно так и рождается праздник — когда кто-то рядом загорается от твоей идеи."},
+          {"op":"camera","x":338,"y":224,"ms":3900,"zoom":86}
+        ]},
+        {"op":"spark","actor":"hero","ms":1700},
+        {"op":"wait","ms":600},
+        {"op":"fade","to":1,"ms":600}
+      ]
+    },
+    {
+      "id": "spark",
+      "next": "finale",
+      "actions": [
+        {"op":"location","name":"winter_fair","x":338,"y":224},
+        {"op":"show","actor":"hero","x":330,"y":280,"dir":3},
+        {"op":"camera","x":338,"y":224,"ms":0,"zoom":88},
+        {"op":"fade","to":0,"ms":600},
+        {"op":"parallel","sync":"voice","actions":[
+          {"op":"say","actor":"narrator","text":"И тогда мой фонарик тоже загорелся."},
+          {"op":"camera","x":330,"y":210,"ms":2600,"zoom":86},
+          {"op":"move","actor":"hero","x":324,"y":272,"ms":2600}
+        ]},
+        {"op":"parallel","sync":"voice","actions":[
+          {"op":"say","actor":"narrator","text":"Самое лучшее, что можно сделать с идеей, — подарить её другим."},
+          {"op":"camera","x":320,"y":196,"ms":3600,"zoom":84},
+          {"op":"move","actor":"hero","x":322,"y":274,"ms":3600}
+        ]},
+        {"op":"silence"},
+        {"op":"sound","file":"personal/11_shakirov/fx/spark.wav"},
+        {"op":"spark","actor":"hero","to":{"x":330,"y":50},"ms":3000},
+        {"op":"wait","ms":700},
+        {"op":"fade","to":1,"ms":600}
+      ]
+    },
+    {
+      "id": "greeting",
+      "next": null,
+      "actions": [
+        {"op":"location","name":"plaza","x":414,"y":290},
+        {"op":"show","actor":"hero","x":420,"y":336,"dir":0,"base":true},
+        {"op":"camera","x":421,"y":296,"ms":3000,"zoom":113},
+        {"op":"greet","text":"Никита, эта история - для тебя.\n\nСпасибо, что стал частью моей истории в этом году. С Новым годом!","closing":"С Новым 2027 годом!","signature":"Ваш Саша"}
+      ]
+    }
+  ]
+}

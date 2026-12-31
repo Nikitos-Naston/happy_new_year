@@ -70,6 +70,8 @@ export class Theatre implements Stage {
   private court?:CourtStage
   private courtSkip={practice:false,match:false}
   private lights=0
+  private starLit=false
+  private currentScene=''
   private teamReady?:()=>Promise<void>
   private formation?:TeamMember[]
   private photo?:HTMLCanvasElement
@@ -291,6 +293,7 @@ export class Theatre implements Stage {
     el('festivalPlan').replaceChildren()
     this.lights=0
     el('snowfall').hidden=false
+    this.starLit=false
     this.clearMap()
   }
   private clearMap(){
@@ -321,8 +324,10 @@ export class Theatre implements Stage {
     const closing=Object.hasOwn(epilogueTitles,id)
     if(!closing||!previous||!Object.hasOwn(epilogueTitles,previous)&&previous!=='greeting')this.clearMap()
     el('screen').dataset.scene=id
+    this.currentScene=id
     this.continueSpark=id==='spark'&&this.film.scenes.find(s=>s.id===id)!.actions.some(a=>a.op==='spark'&&a.to)
-    this.lights=id==='greeting'||closing?14:id==='finale'?13:0
+    // The author's lamp-less film starts its finale with all fourteen lamps lit.
+    this.lights=id==='greeting'||closing?14:id==='finale'?this.film.lamp===0?14:13:0
     el('screen').dataset.lights=String(this.lights)
     const phase=musicPhase(id)
     const tracks=this.film.soundtrack
@@ -381,9 +386,12 @@ export class Theatre implements Stage {
     if(loc.tree&&this.lights){
       const [tx,ty]=loc.tree
       this.bulbs=treeLamps.map(([dx,dy],i)=>this.glow(tx+dx,ty+dy).setVisible(this.lights===14||i+1!==this.film.lamp))
-      this.crown=s.add.graphics().setDepth(1101).setVisible(this.lights===14)
+      // Without a lamp the author's spark becomes the star: keep it dark until "light".
+      const finalState=Object.hasOwn(epilogueTitles,this.currentScene)||this.currentScene==='greeting'
+      const starVisible=this.lights===14&&(this.film.lamp!==0||this.starLit||finalState)
+      this.crown=s.add.graphics().setDepth(1101).setVisible(starVisible)
       this.festiveTime=0
-      if(this.lights===14)this.drawFestiveTree()
+      if(starVisible)this.drawFestiveTree()
     }
   }
   private prompt(text:string,speaker=''){
@@ -488,6 +496,8 @@ export class Theatre implements Stage {
     const update=()=>{progress.textContent=(a.points.length-remaining.size)+'/'+a.points.length}
     let selected:Item|undefined
     let automatic=false
+    // A skipped mass delivery may shorten its staged moves and reactions.
+    const pace=()=>automatic&&a.quick?.3:1
     let waiting=false
     const observed=new Set<string>()
     const landmarks=a.landmarks??[]
@@ -513,13 +523,20 @@ export class Theatre implements Stage {
       node.className='object pickup'
       if(a.mode)node.classList.add('fair-marker',a.mode)
       if(a.highlight)node.classList.add('proximity')
-      node.setAttribute('aria-label',point.label??a.text+' · '+(i+1))
-      if(point.label){
-        const label=document.createElement('span')
-        label.textContent=point.label
-        node.append(label)
+      if(point.button&&!a.mode){
+        // A plain text button names the gift and its recipient instead of an icon.
+        node.classList.add('word')
+        node.textContent=point.button
+        node.setAttribute('aria-label',point.button)
+      }else{
+        node.setAttribute('aria-label',point.label??a.text+' · '+(i+1))
+        if(point.label){
+          const label=document.createElement('span')
+          label.textContent=point.label
+          node.append(label)
+        }
+        if(a.name)node.style.backgroundImage='url("'+localFile('./'+folder+'/'+a.name+'.png')+'")'
       }
-      if(a.name)node.style.backgroundImage='url("'+localFile('./'+folder+'/'+a.name+'.png')+'")'
       const item={...point,node}
       node.onclick=()=>{
         if(!waiting)return
@@ -551,7 +568,7 @@ export class Theatre implements Stage {
       el('pad').hidden=true
       if(item.recipient||a.mode==='signs'){
         const distance=Math.hypot(actor.body.x-item.x,actor.body.y-item.y)
-        if(distance>3)await this.act({op:'move',actor:a.actor,x:item.x,y:item.y,ms:Math.min(1900,distance*12)},animate)
+        if(distance>3)await this.act({op:'move',actor:a.actor,x:item.x,y:item.y,ms:Math.min(1900,distance*12)*pace()},animate)
         if(item.recipient){
           const recipient=this.actors.get(this.person(item.recipient))!
           const dx=recipient.body.x-actor.body.x,dy=recipient.body.y-actor.body.y
@@ -592,16 +609,16 @@ export class Theatre implements Stage {
         const key=a.source==='item'?a.name!:'art-'+a.name
         const gift=this.sceneRef.add.image(item.x,item.y-18,key).setDepth(1100)
         if(a.source==='item')gift.setScale(16/gift.height)
-        await animate(340,t=>gift.setPosition(
+        await animate(340*pace(),t=>gift.setPosition(
           lerp(item.x,recipient.body.x,ease(t)),
           lerp(item.y-18,recipient.body.y-18,ease(t))-Math.sin(t*Math.PI)*8))
         gift.destroy()
         update()
-        await this.act({op:'react',actor:item.recipient,kind:'joy',ms:370},animate)
-        await this.act({op:'react',actor:item.recipient,kind:'thanks',ms:730},animate)
+        await this.act({op:'react',actor:item.recipient,kind:'joy',ms:370*pace()},animate)
+        await this.act({op:'react',actor:item.recipient,kind:'thanks',ms:730*pace()},animate)
       }else{
         update()
-        if(automatic)await animate(210)
+        if(automatic)await animate(210*pace())
       }
       if(item.actions)await run!(item.actions)
     }
@@ -1215,8 +1232,9 @@ export class Theatre implements Stage {
       }
       case 'spark':case 'light':{
         const {x,y}=actor.body,flight=a.op==='light'
+        const starFlight=this.film.lamp===0
         const bulb=this.bulbs[this.film.lamp-1]
-        const dest=flight?bulb:a.to??{x:x+16,y:y-49}
+        const dest=flight?(starFlight?{x:treeStar.x,y:treeStar.y}:{x:bulb.x,y:bulb.y}):a.to??{x:x+16,y:y-49}
         const star=this.carried??this.glow(a.from?.x??x+9,a.from?.y??y-20,true)
         const start={x:star.x,y:star.y}
         this.carried=undefined
@@ -1226,8 +1244,17 @@ export class Theatre implements Stage {
           star.setScale((.8+.22*Math.sin(13*t))*(a.to?1-.6*t:1))
         })
         if(flight){
-          bulb.setVisible(true)
-          this.crown?.setVisible(true)
+          if(starFlight){
+            this.starLit=true
+            this.bulbs.forEach(item=>item.setVisible(true))
+            this.crown??=s.add.graphics().setDepth(1101)
+            this.crown.setVisible(true)
+            this.festiveTime=0
+            this.drawFestiveTree()
+          }else{
+            bulb.setVisible(true)
+            this.crown?.setVisible(true)
+          }
           star.destroy()
           this.lights=14
           el('screen').dataset.lights='14'

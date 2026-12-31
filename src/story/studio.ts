@@ -52,7 +52,7 @@ export function studio(controls:Controls){
       design:'Эскизы',problem:'Потерянная связь',diagnosis:'Диагностика',connection:'Звонки',
       meeting:'Знакомство',preparation:'Открываем коробку',victory:'Общая победа',departure:'На рассвете',
       chaos:'Мелочи',investigation:'Новый план',planning:'Доска задач',surprise:'Отдохнуть',yoga:'Зимний сад',festival:'Праздник',
-      idea:'А давай сыграем',recruitment:'Собираем команду',warmup:'Разминка',match:'Турнир',celebration:'Командный снимок',
+      idea:r.publicId==='first-spark'?'Идея игры':'А давай сыграем',recruitment:'Собираем команду',warmup:'Разминка',match:'Турнир',celebration:'Командный снимок',
       resolution:r.publicId==='snowy-path'?'После метели':'Ярмарка оживает',
       arrival:'Начало истории · смена музыки',finale:'Ёлка · финальная музыка',greeting:'Личное поздравление',
       ...epilogueTitles}

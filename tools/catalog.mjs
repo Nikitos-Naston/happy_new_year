@@ -50,15 +50,25 @@ function audioExists(name){
   return stat?.isFile()&&stat.size>0
 }
 export function registryCheck(cast,registry){
-  requireThat(cast.length===15&&cast[0].id==='00_stas'&&registry.length===14,'Нужны рассказчик и 14 историй')
+  const personal=registry.filter(row=>!row.author)
+  const authors=registry.filter(row=>row.author)
+  requireThat(cast.length===15&&cast[0].id==='00_stas'&&personal.length===14&&authors.length<=1,
+    'Нужны рассказчик, 14 историй и не более одной авторской')
   unique(cast,'id')
   for(const c of cast)requireThat(key.test(c.id)&&c.name?.trim(),'Ошибка реестра героев')
   for(const k of ['id','hero','lamp','publicId'])unique(registry,k)
   const ids=new Set([...cast,...registry].map(r=>r.id))
   for(const row of registry){
     if('localPreview' in row)requireThat(typeof row.localPreview==='boolean','Неверный флаг локального просмотра')
-    requireThat(cast.slice(1).some(c=>c.id===row.hero),'Неизвестный герой '+row.hero)
-    requireThat(['ready','draft'].includes(row.status)&&Number.isInteger(row.lamp)&&row.lamp>=1&&row.lamp<=14,'Неверный статус или огонёк')
+    if('author' in row)requireThat(row.author===true,'Неверный флаг авторской истории')
+    if(row.author){
+      // The author's own film stars the narrator: no separate lamp slot is taken.
+      requireThat(row.hero===cast[0].id&&row.lamp===0,'Авторская история — герой-рассказчик без лампы')
+    }else{
+      requireThat(cast.slice(1).some(c=>c.id===row.hero),'Неизвестный герой '+row.hero)
+      requireThat(Number.isInteger(row.lamp)&&row.lamp>=1&&row.lamp<=14,'Неверный огонёк '+row.lamp)
+    }
+    requireThat(['ready','draft'].includes(row.status),'Неверный статус '+row.status)
     for(const k of ['id','publicId'])requireThat(typeof row[k]==='string'&&key.test(row[k])&&row[k]!=='demo','Недопустимый '+k)
     requireThat(!ids.has(row.publicId)&&!cast.some(c=>c.id===row.id),'Пересечение публичного и внутреннего ключа')
   }
@@ -82,6 +92,7 @@ function graphic(file,w,h,opaque=false){
 export function compile(doc,row,{cast,common,locations,sheets,playback,closing=false}){
   check(doc)
   requireThat(doc.id===row.id&&doc.hero===row.hero,'Несовпадение сценария и записи реестра')
+  if(row.author)requireThat(row.hero===cast[0].id&&row.lamp===0,'Авторская история — герой-рассказчик без лампы')
   check(common,commonSchema,'common')
   check(locations,locationsSchema,'locations')
   requireThat(common[0].id==='intro'&&common.at(-1).id==='finale','Нужны общие intro и finale')
@@ -97,6 +108,9 @@ export function compile(doc,row,{cast,common,locations,sheets,playback,closing=f
     ...optional('celebration'),...optional('resolution'),...optional('departure'),...optional('surprise'),...optional('yoga'),...optional('festival'),
     'spark','finale','greeting']
   const scenes=structuredClone([...common,...doc.scenes])
+  // In the author's film the narrator is the hero, so the shared finale must not place him twice.
+  if(row.hero===cast[0].id)for(const scene of scenes)
+    if(scene.id==='finale')scene.actions=scene.actions.filter(action=>!(action.op==='show'&&action.actor==='narrator'))
   unique(scenes,'id')
   const order=[]
   let next='intro'
